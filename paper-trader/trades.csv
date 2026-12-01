@@ -1,6 +1,4 @@
 date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,equity_after,reason
-2026-07-30,swing_10k,swing,GEHC,BUY,57.0,71.5357,1.0,73.69,9344.97,"פריצה #1 +9.5% מעל הרף, RSI 69"
-2026-07-30,pullback_10k,pullback,DELL,SELL,2.0,384.6976,1.0,1027.68,9383.28,התמיכה נשברה — מתחת לממוצע 50
 2026-07-30,pullback_10k,pullback,FFIV,SELL,5.0,390.4047,1.0,2978.7,9390.56,התמיכה נשברה — מתחת לממוצע 50
 2026-07-30,pullback_10k,pullback,IRM,SELL,17.0,122.9785,1.0,5068.33,9361.31,התמיכה נשברה — מתחת לממוצע 50
 2026-07-30,pullback_10k,pullback,HPE,BUY,37.0,46.3131,1.0,3353.75,9390.91,משיכה #1 — חוזק יחסי 100% · מרחק מממוצע 50 -1.9%
@@ -299,3 +297,5 @@ date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,e
 2026-11-23,swing_10k,swing,DIS,SELL,24.0,118.011,1.0,5228.98,8256.4,המהלך נגמר — מתחת לממוצע 10
 2026-11-23,pullback_10k,pullback,RVTY,SELL,18.0,152.4537,1.0,2952.26,10815.49,התמיכה נשברה — מתחת לממוצע 50
 2026-11-23,pullback_10k,pullback,CRL,BUY,8.0,332.9664,1.0,287.53,10856.84,משיכה #1 — חוזק יחסי 100% · מרחק מממוצע 50 -0.5%
+2026-12-01,rsi2_100,rsi2,SPYM,SELL,1.0,86.5367,0.8654,90.97,90.97,exit
+2026-12-01,rsi2_10k,rsi2,SPY,SELL,13.0,735.1523,1.0,10244.91,10244.91,close>5SMA (722.29>718.12)
