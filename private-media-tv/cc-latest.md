@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 303 delivered; device installation pending
+
+Build 303 (0.7.255) passed Android CI 46875319363 at 67017795d07ede32d01fa0a149081590265bbd7a. The signed APK in the phone Download/private-media-tv folder has SHA-256 7c9738aeefc853d8b75387eb232fc5a825c20b731de0f43893bbc63e01e8d64c. The delivered native archive equals build 302 byte-for-byte. The original producer and actual verifier used the same tool fingerprint. The separately approved updated-runner path still awaits its first matching hosted run. The last verified installations on both devices are build 302. The ADB server showed zero online devices and the Shield connection timed out. The owner received a selectable reconnect request.
+
+Files with multiple audio tracks now prefer the original language when known. Explicit or remembered track choices and Hebrew-dubbed playback retain priority. Normal multilingual playback is still pending.
+
 ## Build 302 installed on phone and Shield
 
 Build 302 (0.7.254) passed Android CI 46845562904 at c2561bf1e4ddd5d34d3ea59fa8fa5aa4ae5d0889. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 cb553e02ca93ce8dc0cf3987858e35df359ceb883437bb8777cca3bfa252d0f7 on phone and Shield. Both updates preserved first-install time.
