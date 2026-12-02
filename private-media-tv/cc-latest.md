@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 302 installed on phone and Shield
+
+Build 302 (0.7.254) passed Android CI 46845562904 at c2561bf1e4ddd5d34d3ea59fa8fa5aa4ae5d0889. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 cb553e02ca93ce8dc0cf3987858e35df359ceb883437bb8777cca3bfa252d0f7 on phone and Shield. Both updates preserved first-install time.
+
+Continue Watching and the player use the scheduled instant of the next regular episode. Ending before that instant returns to the episode just watched. The device preserves a verified broadcast time for the same episode and date across restarts. Physical behavior at a real broadcast boundary remains pending.
+
 ## Build 301 installed on phone and Shield
 
 Build 301 (0.7.253) passed Android CI 45323879157 at 9164f77ed7854d97cf00a41ae0dfc3cc0361bd1c. The authenticated inventory passed all 18 new Home cases. Separate installed-package reads matched the delivered SHA-256 21323a86c0c08313485c3a102be15d6622dee110bd8c192ad805d9e2d9710ec7 on phone and Shield. Both updates preserved first-install time.
