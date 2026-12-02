@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 305 installed on phone and Shield
+
+Build 305 (0.7.257) passed Android CI 46921676366 at 16330bb14959b6736be10e5c15bad1fa449610c0. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 eed61f4722e45b506d8681caf0856a82141c9b8a7cd6b76f489c765d2f9ee67e on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 46921676366), acquired via original-producer-cache.
+
+Shield Home starts on a playable card, keeps its artwork visible above compact Continue Watching and Sports cards, and can move down as rows load. Confirmed live matches stay in Live Now even when Recommended also shows them. Matches timed only from kickoff follow the existing waiting rule. All Sports restores its navigation position. Ordinary navigation and actual appearance on each device remain to be checked.
+
 ## Build 304 installed on phone and Shield
 
 Build 304 (0.7.256) passed Android CI 46895590678 at a69d89e3e578370e6c786c5f6e3005d714e6de52. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 b2629408a3df9c527d6ffb7cb8e07e3fb24e23cbc95319f0e8457092a5b922ca on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 46895590678), acquired via original-producer-cache.
