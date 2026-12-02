@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 304 installed on phone and Shield
+
+Build 304 (0.7.256) passed Android CI 46895590678 at a69d89e3e578370e6c786c5f6e3005d714e6de52. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 b2629408a3df9c527d6ffb7cb8e07e3fb24e23cbc95319f0e8457092a5b922ca on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 46895590678), acquired via original-producer-cache.
+
+When continuing a series from a Telegram file, PMTV tries the channel you last watched before other indexed copies. This applies to the player and Continue Watching. If that channel has no usable episode, the next available source can still play. Ordinary playback on both devices remains to be checked.
+
 ## Build 303 delivered; device installation pending
 
 Build 303 (0.7.255) passed Android CI 46875319363 at 67017795d07ede32d01fa0a149081590265bbd7a. The signed APK in the phone Download/private-media-tv folder has SHA-256 7c9738aeefc853d8b75387eb232fc5a825c20b731de0f43893bbc63e01e8d64c. The delivered native archive equals build 302 byte-for-byte. The original producer and actual verifier used the same tool fingerprint. The separately approved updated-runner path still awaits its first matching hosted run. The last verified installations on both devices are build 302. The ADB server showed zero online devices and the Shield connection timed out. The owner received a selectable reconnect request.
