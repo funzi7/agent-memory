@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 309 installed on phone and Shield
+
+Build 309 (0.7.261) passed Android CI 47122838868 at 9d1c649c2a6ca3d41042069942902889e4b424b3. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 5797c4c1fa461e1ca1bcfaabdb7a9e221eb8b2476101379aa0b63ec2a8ae8c9d on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier 70b57855e61c (run 47122838868), acquired via paired-cache.
+
+Shield checks the recent posts in the Telegram chats selected for חדש בטלגרם. Index copy from a paired phone can also bring its recent חדש בישראל arrivals to Shield. On-device behavior still needs confirmation during normal use.
+
 ## Build 308 installed on phone and Shield
 
 Build 308 (0.7.260) passed Android CI 47098701368 at fb6d3d088d03d420e613d52e7fd2fa89d5bb9512. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 1a732a1010e2e8f7dd8af002347f0383acac8dd49606b20b0c06d0e64eaa96fb on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 47098701368), acquired via original-producer-cache.
