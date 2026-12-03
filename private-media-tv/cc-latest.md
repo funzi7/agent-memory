@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 308 installed on phone and Shield
+
+Build 308 (0.7.260) passed Android CI 47098701368 at fb6d3d088d03d420e613d52e7fd2fa89d5bb9512. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 1a732a1010e2e8f7dd8af002347f0383acac8dd49606b20b0c06d0e64eaa96fb on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 47098701368), acquired via original-producer-cache.
+
+Series search groups repeated results for the same catalogue identity. Season selection keeps the confirmed episode list and offers Retry when the selected season has no confirmed list. On-device behavior still needs confirmation during normal use.
+
 ## Build 307 installed on phone and Shield
 
 Build 307 (0.7.259) passed Android CI 47080427198 at 239b6010f2d6ca59540cfde8087e99534c7af141. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 b970c7e4f3f1b064348a51fa6461ee25f4b3197b1e93bf4990fe89b2703176ba on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 47080427198), acquired via original-producer-cache.
