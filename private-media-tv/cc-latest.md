@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 307 installed on phone and Shield
+
+Build 307 (0.7.259) passed Android CI 47080427198 at 239b6010f2d6ca59540cfde8087e99534c7af141. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 b970c7e4f3f1b064348a51fa6461ee25f4b3197b1e93bf4990fe89b2703176ba on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 47080427198), acquired via original-producer-cache.
+
+Real-Debrid search reads the account file list. Torrent and Real-Debrid controls and results appear together with a source icon. Opening a series episode keeps both searches on that episode. Shield protects account filenames while they are on screen. On-device behavior still needs confirmation during normal use.
+
 ## Build 305 installed on phone and Shield
 
 Build 305 (0.7.257) passed Android CI 46921676366 at 16330bb14959b6736be10e5c15bad1fa449610c0. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 eed61f4722e45b506d8681caf0856a82141c9b8a7cd6b76f489c765d2f9ee67e on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 46921676366), acquired via original-producer-cache.
