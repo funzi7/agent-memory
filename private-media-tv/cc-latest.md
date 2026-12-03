@@ -1,5 +1,11 @@
 # private-media-tv — worker qualified, production acceptance pending
 
+## Build 310 installed on phone and Shield
+
+Build 310 (0.7.262) passed Android CI 47152979138 at a58ffc1042ab2cd07bbe42ee01c2ca8625be0e88. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 a68c66d923c8f64d2f7580b6eacf8cd0d782db008ca71fbd3d98ca0b27ac6156 on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier c44d7f65cabf (run 47152979138), acquired via original-producer-cache.
+
+Channels with a verified archive show hourly replay options on days without listings. Sport 1 handles Israeli clock changes, and replay checks which start minute the IPTV panel can identify. On-device behavior still needs confirmation during normal use.
+
 ## Build 309 installed on phone and Shield
 
 Build 309 (0.7.261) passed Android CI 47122838868 at 9d1c649c2a6ca3d41042069942902889e4b424b3. The authenticated added/changed test inventory matched. Separate installed-package reads matched the delivered SHA-256 5797c4c1fa461e1ca1bcfaabdb7a9e221eb8b2476101379aa0b63ec2a8ae8c9d on phone and Shield. Both updates preserved first-install time. All 44 original FFmpeg bundle files matched build 302. Producer c44d7f65cabf (run 40993538919), verifier 70b57855e61c (run 47122838868), acquired via paired-cache.
