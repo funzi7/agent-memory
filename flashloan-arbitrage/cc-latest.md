@@ -1,113 +1,134 @@
-# flashloan-arbitrage — cc-latest handoff
+# flashloan-arbitrage — current handoff
 
-Last updated: 2026-12-07 (UTC). Agent: OpenCode, model `opencode/tinsel-alpha-free#max`
-(strongest free model available; four non-overlapping subagents used for this pass).
+Last updated: 2026-12-07 UTC. Agent: GitHub Copilot CLI (Auto mode selected the model and
+reasoning effort; Gemini 4 Hydrogen was not selectable in this session).
 
 ## Verified Git state
-- Project: `funzi7/flashloan-arbitrage`, branch `main`, local and remote HEAD both
-  `b68287398927f6760445a3fb0172ea6eb24d385b` (verified with `git rev-parse HEAD` and
-  `git rev-parse origin/main` after push).
-- CI run `47739450872` for that exact SHA: **success** (`typescript` and `solidity` jobs; only the
-  Node-20-on-runner deprecation annotation).
-- Baseline for this pass: project `cfb7cf0bfa33aeb0ea6bc0380eb9465d82b8af5c` (CI `47723665280`),
-  agent-memory `cd995869ec1ef0d1190e7c1cf9c89135ea76b9e9` — superseded; never quote as current.
-- This file is finalized only through `/root/work/bin/agent-memory-finalize`; no direct
-  state-changing Git command is run in the agent-memory repository.
 
-## Approved requirements preserved
-Read-only flash-loan arbitrage research/paper-trading platform: no funded wallets or private keys,
-no real broadcasting, no mainnet deployment, no live Flashbots submission, no paid infrastructure,
-no VPS deployment; transactions only inside isolated local Anvil forks (chainId 31337, loopback).
-Ethereum first with extensible EVM adapters; verified addresses/ABIs at pinned blocks; allowlisted
-WETH/USDC/USDT/DAI/WBTC; integer-only settlement; absolute net profit including flash fee, gas,
-priority fee and builder payment without double counting; no look-ahead bias; full read-only
-simulation plus fork-only atomic executor; persistent deduplicated paper analytics; three-line
-final response with real post-push SHAs. No reset/clean/restore/stash/force-push/worktree bypass.
+- Project: `funzi7/flashloan-arbitrage`, branch `main`.
+- Final project HEAD: `9a740f79c23df2309262d1d39fb2e799b3acd947`.
+- Remote `origin/main` was verified at the same SHA after push; project worktree was clean.
+- CI run `47762984915` for that exact SHA: **success**, both TypeScript and Solidity jobs.
+- Implementation commit `a4481df78525bd68088e1028e67bbd9f0c812703` also passed CI run
+  `47762692834`. Final docs-only commit: `9a740f79c23df2309262d1d39fb2e799b3acd947`.
+- Agent-memory base HEAD before finalization: `088cf7d51a4f1482f4547820b0377cebb6ba0d76`.
+- This file may be finalized only with `/root/work/bin/agent-memory-finalize`; do not run direct
+  state-changing Git operations in agent-memory.
+- Copilot CLI was used in Auto mode; the requested Gemini model could not be selected. Prior
+  Google/Gemini-specific instructions were replaced with Copilot equivalents. Independent Codex QA
+  remains mandatory and was **not** performed.
 
-## Completed in this pass
-- **Part 2 canonical state/events:** V3 Mint/Burn now update ACTIVE liquidity when the current tick
-  is inside the position range; fixed Mint data-word decoding (`[sender, amount, ...]`), Burn
-  indexed topic indices, signed int24, tick initialization/deinitialization, zero-liquidity ticks,
-  bitmap/window completeness, Swap state replacement, unknown tick-net invalidation (never
-  fabricated); corrected PairCreated/PoolCreated ABI. Atomic state/cursor reconciliation: per-pool
-  verified snapshot boundaries, events at/before a boundary skipped, dedupe by block hash + tx +
-  log index, removed logs, canonical ancestry/ambiguity rejection with no cursor advancement,
-  `safeBackfillStart` wired into the watcher.
-- **Part 3/4 incremental scanning and reuse:** persistent route dependency index with content-based
-  fingerprints (pool state, lender liquidity/fees, gas, valuation, topology, config); reuse only on
-  proven equivalence; FAST/DEEP/RECONCILIATION lanes; every enumerated route classified
-  evaluated/reused/safely-rejected/deferred/unsupported/incomplete; deferred work visible and never
-  counted complete; periodic full-universe reconciliation. DEX leg outputs shared across lender
-  evaluations at one pinned block (provider bounds/fees/repayment/net profit stay per lender);
-  in-flight V3 tick dedupe; bounded prefilter concurrency; logical vs network RPC accounting with
-  per-method/caller stats; `eth_getCode` per-block cache-key canonicalization (no cross-block code
-  caching).
-- **Part 5 local math / RPC infrastructure:** Curve, Balancer and Sushi V3 investigated and NOT
-  promoted to local-exact (Sushi V3 measured divergence; Curve/Balancer per-pool invariants
-  unverified) — ADR-009. Free-RPC capability matrix remeasured; key-required free tiers documented
-  without registration and without claiming they were tested.
-- **Part 6 coverage/freshness/runtime:** migration v4 per-dimension evaluation tallies (asset, DEX,
-  length, provider, lane, provenance, rejection/failure reason); RPC errors never stored as proven
-  unprofitable; material missing data cannot finalize as success; invalidated data excluded from
-  financials but preserved; layered health readiness (liveness, state, fast lane, deep lane, full
-  universe, performance gate) verified over real loopback HTTP; next-block evaluation ledger with
-  durable misses; five-way simulation economics with exact-candidate isolation and a bounded
-  simulation queue.
-- **Part 7/8 benchmark/validation/docs:** 120-head acceptance at production freshness; full sweep;
-  docs reconciled (README, TODO, PROJECT_STATE, HANDOFF, acceptance C-series, architecture,
-  security, deployment, RPC capabilities, release notes); historical records preserved.
+## Approved safety boundaries
 
-## Validation (actual, not invented)
-- `npm run typecheck`, `npm run build`, `git diff --check`: PASS.
-- `npm test`: **38 files (37 passed + 1 skipped), 384 passed / 4 skipped** (skips are RPC-gated).
-- Local-vs-on-chain quote parity: **32/32 exact, delta 0** at a pinned block.
-- Event-derived vs on-chain state over **16 consecutive canonical blocks**: 288 rows, **every
-  delta 0** (`evidence/event-state-parity.json`).
-- Foundry with `ETH_RPC_URL` via heavy-run: **53 passed** (38 unit + 15 mainnet-fork), 0 failed.
-- Profile (production path, one pinned block): 89,680 ms baseline → cold 84,525 ms / warm 3,743 ms.
-- `npm run smoke:real`: PASS block 26,574,747 (9/9 checks; 3 lenders, 5 tokens, 15 provider-token,
-  30 provider-amount; 12 large full-route attempts all unprofitable and recorded; no artificial cap).
-- `npm run fork:smoke`: PASS fork block 26,574,751 (zero-swap successes, expected reverts, genuine
-  probe honestly reverts `insufficient repayment`, not high-confidence).
-- `npm run smoke:replay`: exit 0, 3/3 blocks successful, `complete: true`.
-- Live health endpoint: `/health`, `/readyz`, `/metrics` returned HTTP 200 on 127.0.0.1
-  (`evidence/health-endpoint-smoke.json`).
+Research and paper trading only. No funded wallets or private keys, real transaction broadcasting,
+live Flashbots submissions, mainnet contract deployment, paid infrastructure, actual VPS deployment,
+or live trading. Transactions are permitted only on isolated local Anvil forks. Realized profit
+remains exactly zero. Do not manufacture profitability with synthetic fixtures or modified real
+pool state.
 
-## Performance targets vs measured (honest)
-| Target | Result |
-|---|---|
-| Head/event detection ≤ 1 s | FAIL (HTTP polling; WS unconfigured in acceptance env) |
-| Local candidate evaluation 1–3 s | FAIL |
-| Focused RPC verification ≤ 2 s | NOT MEASURED (no selected candidates in acceptance run) |
-| Discovery + verification p95 < 8 s | **FAIL** (all-started p95 149,859 ms) |
-| Canonical-head coverage ≥ 95% | **FAIL** (0% at production freshness) |
-| Zero unbounded accumulation | PASS |
-| Zero stale candidates published as current | PASS (freshness gates; no candidates survived) |
-| Zero material local/on-chain inconsistencies | PASS (event parity 288/288 delta 0) |
+## Audit findings and changes
 
-120-head acceptance: 120 heads observed, 15 scans started, **0 completed**, 1 failed,
-105 overload-dropped (all heads accounted), all-started p50 106,535 ms / p95 149,859 ms.
-Stability PASS; **fast-lane and full-universe performance FAILED**; research deployment
-**NOT READY**. No workload was reduced and no freshness target was relaxed to manufacture a pass.
+- The original hot path coupled FAST route discovery with DEEP RPC-dependent evaluation,
+  reconciliation, and post-scan work. Route screening could trigger lazy state/tick loads or RPC
+  fallback. Scans used to be slow, stale, and inadequately attributed by stage.
+- FAST watch now hydrates initial pinned state, records startup gaps and stage wall/CPU/memory/RPC
+  metrics (including stale/failed work), disables inline DEEP route evaluation and full route-
+  universe reconciliation, and records deferred/incomplete routes. Atomic simulation and
+  publication remain on a bounded post-scan queue.
+- **Important incomplete architecture:** there is still no independent bounded DEEP worker or
+  separate reconciliation worker. Periodic pool-state reconciliation can still execute inside
+  `scanBlock`; FAST/DEEP/reconciliation are therefore not fully operationally isolated. Full-
+  universe readiness is NOT READY.
+- FAST local screening does not lazily fall back to per-probe DEX RPC. Missing/incomplete local
+  state is reported as incomplete/DEEP work. Sushi V3, Curve, and Balancer remain RPC fallback;
+  no approximate local math was promoted to exact.
+- Sampled unprofitable amounts are not global proofs. Route/cache outcomes distinguish tested-
+  amount rejection, search incompleteness, RPC failure, missing state, unsupported, and deferred
+  routes; negative cache evidence is not marked safely rejected.
+- Clean contiguous event coverage can confirm exact-block event-derived state canonical. The
+  reproducible `npm run parity:events` command exposed and fixed a carry-forward bug. Log filters
+  are bounded to 20 addresses and no more than three concurrent requests.
+- Benchmark summaries retain stage-level RPC/resource evidence for failures, stale scans, and
+  cancelled work. The replay smoke uses an isolated temporary database and requires both replay
+  execution and complete ledger coverage; an exit code of zero alone is not a pass.
+- Fork smoke logs and replay artifacts redact endpoint paths/credentials. A read-only security
+  review of current changes reported no vulnerabilities. This scoped review is not Codex QA or a
+  claim of universal security.
 
-## Known limitations / risks
-- Real-time performance gate unmet on free public RPC; measured bottleneck is RPC-bound route
-  evaluation (~100–150 s per 120-route scan vs ~12 s blocks).
-- No genuinely profitable full-route fork execution observed (ADR-004 pending).
-- 30-day archive replay unvalidated; public RPC archive/log limits vary by provider.
-- Curve/Balancer/Sushi V3 remain RPC-fallback by design (ADR-009).
-- No deployment, no funded keys, no live trading, no profit; realized profit always zero.
-- Codex QA did not run; no independent review is claimed.
+## Reproducible validation and runtime evidence
 
-## Future backlog
-1. Reach the real-time performance gate (more local-exact legs, WS heads configured, further RPC
-   reduction) without weakening correctness or freshness.
-2. Record a genuine profitable full-route fork execution when a real opportunity occurs.
-3. Validate long-horizon archive replay against a reliable archive endpoint.
-4. Independent QA when available.
-5. Re-evaluate paused Balancer V3 DEX pools; add verified chains with explicit value tokens.
+- TypeScript: `npm run typecheck` passed; `npm test -- --run`: **387 passed, 4 RPC-gated skipped**;
+  `npm run build` passed; `git diff --check` passed.
+- Foundry: through `/root/work/bin/heavy-run`, full unit + genuine mainnet-fork suite **53/53**
+  (38 unit + 15 fork). Fork tests only transact on the local fork.
+- Real quote parity: 32/32 exact at block `26576441`, for tested Uniswap V2, Sushi V2, and Uniswap
+  V3 fee tiers 500/3000, both directions and four trade sizes. This sample is not universal proof.
+- Event/state parity: 16 consecutive blocks `26576235`–`26576250`, two pools, 32/32 comparisons
+  equal. This limited run does not establish universal protocol correctness.
+- Public-RPC smoke: block `26576444`; 5 tokens, 57 discovered pools, 15 lender/token liquidity
+  pairs. Twelve large full-route attempts reverted; one executable leg chain was quoted. No
+  profitable full route was demonstrated.
+- Anvil fork smoke: fork block `26576426`; Morpho and Balancer V3 repayment paths passed, expected
+  minimum-profit revert occurred, and a genuine UniV2 round trip reverted for insufficient
+  repayment. No profitable execution was demonstrated.
+- Isolated replay on free dRPC: 3/3 replay commands completed in 316.527 s, but the fresh ledger
+  reported **3 partial blocks and 0 successfully scanned**. The corrected smoke wrapper failed the
+  coverage gate despite the replay CLI exit code 0.
+- Revised PublicNode WebSocket watcher: no artifact or completion after more than 22 minutes;
+  interrupted with SIGINT (exit 130). Head delivery and scan performance were not established.
+- Live health endpoint was not rerun in this continuation. Earlier loopback endpoint evidence is
+  historical only.
 
-## Final response required (exactly three lines)
-`flashloan-arbitrage HEAD: <full 40-char SHA>`
-`agent-memory HEAD: <full 40-char SHA from finalize output>`
-`validation: <passed/failed — concise factual summary>`
+## Performance and readiness — FAILED / NOT READY
+
+- Existing 120-head production-freshness evidence: 120 observed heads, 15 scans started, 0
+  completed, one failed, 105 overload-dropped, all-started p95 **149,859 ms**, canonical-head
+  coverage **0%**. The FAST-only revision has **not** passed a new 120-head acceptance run.
+- Earlier short HTTP watch diagnostic: startup hydration 116.642 s, both started scans stale,
+  0/2 completed, all-started p95 100.891 s. Event backfill returned HTTP 403; route screening
+  accounted for 73.299 s (717 logical / 440 network requests).
+- Cross-block three-route profile: 24.7–30.1 s per scan across two distinct blocks; all three
+  routes incomplete. This is diagnostic only.
+- Required targets remain unchanged: discovery/verification p95 <8 s, canonical-head coverage
+  >=95%, detection <=1 s where independently measurable, local evaluation 1–3 s, focused
+  verification <=2 s, no stale publication, no unbounded queues, and no material local/on-chain
+  mismatch.
+- **FAST performance: FAILED/unproven. Full-universe performance: FAILED/not ready. Research
+  deployment: NOT READY.** No profitability or deployment readiness is claimed.
+
+## Complete future backlog
+
+1. Implement independently scheduled, bounded DEEP research and periodic reconciliation workers
+   with explicit RPC budgets/priorities that cannot consume FAST-path capacity. Move periodic
+   pool-state reconciliation out of the time-critical scan while preserving conservative
+   invalidation and verified canonical snapshots.
+2. Measure the actual watcher path across distinct consecutive blocks; diagnose startup
+   hydration, event acquisition, canonicality, state reconciliation, valuation, local math,
+   optimization, candidate verification, persistence, logging, event-loop delay, CPU/memory, and
+   post-scan simulation. Count logical calls, network requests, HTTP batches, Multicall subcalls,
+   cache hits/misses, retries and provider errors for failed/stale/deferred scans too.
+3. Only after measured architectural corrections, run the mandatory >=120 consecutive canonical
+   head benchmark with normal freshness/drift and the approved route universe. Report FAST,
+   DEEP, full-universe, ingestion, verification, reconciliation, startup, and simulation gates
+   independently. Do not alter freshness, coverage denominators, loan optimization, or route
+   coverage to manufacture a pass.
+4. Re-run live loopback health readiness smoke and validate that liveness is not confused with
+   FAST/DEEP/full-universe readiness. Validate long-horizon no-look-ahead historical replay with
+   archive data and explicit gap accounting.
+5. Extend reproducible state/quote parity to additional pools, tiers, directions, sizes, Mint/Burn
+   transitions and canonical windows where feasible. Preserve RPC fallback until exact deployed
+   protocol behavior is independently validated.
+6. Preserve independent lender optimization, actual liquidity/fees, exact integer arithmetic,
+   uncapped default research, and 10M/100M+ research capability. Validate gas, priority-fee,
+   builder-payment and net-profit accounting; retain realized profit = 0.
+7. Demonstrate a genuine profitable full-route execution on an isolated fork only if a real
+   opportunity occurs; do not use synthetic fixtures as market evidence.
+8. Complete independent Codex QA of the entire project when available. Do not claim it occurred.
+9. Keep VPS deployment and 30-day observation future-only. Expand networks/protocols only after
+   verified state/math and performance gates. Flashbots execution remains future and requires
+   separate approval and successful research/security gates.
+
+Final response format requested by the task:
+`flashloan-arbitrage HEAD: <full 40-character SHA>`
+`agent-memory HEAD: <full 40-character SHA from finalize output>`
+`validation: <passed/failed — concise factual summary including performance failure>`
