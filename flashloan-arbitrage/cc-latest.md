@@ -1,24 +1,23 @@
 # flashloan-arbitrage — cc-latest handoff
 
 Last updated: 2026-12-07 (UTC). Agent: OpenCode, model `opencode/tinsel-alpha-free#max`
-(strongest free model available for this pass).
+(strongest free model available; four non-overlapping subagents used for this pass).
 
 ## Verified Git state
 - Project: `funzi7/flashloan-arbitrage`, branch `main`, local and remote HEAD both
-  `cfb7cf0bfa33aeb0ea6bc0380eb9465d82b8af5c` (verified with `git rev-parse HEAD` and
+  `b68287398927f6760445a3fb0172ea6eb24d385b` (verified with `git rev-parse HEAD` and
   `git rev-parse origin/main` after push).
-- CI run `47723665280` for that exact SHA: **success** (only the usual Node-20-on-runner
-  deprecation annotation).
-- Baseline for this pass was `404b3f2971ba7e360d4284be5f94e421a0b6c914` (CI `47704247228`) and
-  agent-memory `c477edcdcc3dc7b683d9bb1416f167e259cc253f` — superseded; never quote as current.
+- CI run `47739450872` for that exact SHA: **success** (`typescript` and `solidity` jobs; only the
+  Node-20-on-runner deprecation annotation).
+- Baseline for this pass: project `cfb7cf0bfa33aeb0ea6bc0380eb9465d82b8af5c` (CI `47723665280`),
+  agent-memory `cd995869ec1ef0d1190e7c1cf9c89135ea76b9e9` — superseded; never quote as current.
 - This file is finalized only through `/root/work/bin/agent-memory-finalize`; no direct
-  state-changing Git command is run in the agent-memory repository (it has unrelated dirty files;
-  only `flashloan-arbitrage/` is staged).
+  state-changing Git command is run in the agent-memory repository.
 
 ## Approved requirements preserved
-Read-only flash-loan arbitrage research/paper-trading platform: no funded wallet, no private keys,
+Read-only flash-loan arbitrage research/paper-trading platform: no funded wallets or private keys,
 no real broadcasting, no mainnet deployment, no live Flashbots submission, no paid infrastructure,
-no VPS deployment, transactions only inside isolated local Anvil forks (chainId 31337, loopback).
+no VPS deployment; transactions only inside isolated local Anvil forks (chainId 31337, loopback).
 Ethereum first with extensible EVM adapters; verified addresses/ABIs at pinned blocks; allowlisted
 WETH/USDC/USDT/DAI/WBTC; integer-only settlement; absolute net profit including flash fee, gas,
 priority fee and builder payment without double counting; no look-ahead bias; full read-only
@@ -26,93 +25,83 @@ simulation plus fork-only atomic executor; persistent deduplicated paper analyti
 final response with real post-push SHAs. No reset/clean/restore/stash/force-push/worktree bypass.
 
 ## Completed in this pass
-- **Part 1/3 measurement + RPC:** profiled the real production path before changes
-  (`npm run profile:scan`: 89.7 s, 91% in sequential prefilter eth_calls). RPC layer now propagates
-  AbortSignal, coalesces in-flight reads, dedupes batch calls, routes by capability, bounds batch
-  chunks, respects Retry-After, and epoch-guards reorg cache resurrection. Separated real-time,
-  reconciliation, replay and simulation workloads; bounded post-scan queue drained before SQLite
-  closes; multi-amount prefilter with bounded concurrency; configurable head poll interval.
-- **Part 2 event-driven local state:** block-consistent `PoolStateStore` keyed by exact
-  `(blockNumber, blockHash)` with version/completeness/canonicality/last-reconcile, per-hash
-  snapshots, reorg rollback, proven-coverage carry-forward and optional JSON persistence. Exact
-  local math only for verified Uniswap/Sushi V2 and Uniswap V3; explicit
-  `local-exact | rpc-fallback | unsupported` provenance (Sushi V3/Curve/Balancer RPC-fallback).
-  Event ingestion with `eth_getLogs` backfill, gap invalidation, canonical-reload fallback;
-  reverse pool→route index; look-ahead-proof discovery cache.
-- **Part 4 canonicality/freshness/coverage:** freshness distinct from canonicality with gates at
-  scan start, publish and notification; durable observed-head + terminal-outcome ledger (migration
-  v3), scheduler events, evaluation tallies, first-final-wins finalization, reorg invalidation of
-  candidates AND coverage without resurrection, live/replay provenance separation, replay exits
-  non-zero on material failures.
-- **Part 5 accounting:** complete-ledger denominators; live/replay/combined sources with separate
-  projections; invalidated/stale/unsupported excluded; retrospective upper bound, causal executable
-  selection, quote scenario, atomic gross, atomic economic net, realized=0 reported separately; one
-  shared scenario evaluation for scanner and report; live next-block profitability; large-loan
-  dimensions separated and genuine large full-route quotes attempted.
-- **Part 6 simulation economics:** five-way classification (atomic success / repayment / measured
-  gross / economic net after modeled target-chain gas, priority fee, builder payment and buffer /
-  high confidence) with exact-candidate evidence isolation; bounded simulation queue with priority,
-  deadlines, dedupe, cancellation, explicit outcomes, failure isolation and cleanup hooks.
-- **Part 7 operations/health/Telegram:** systemd/deployment reconciled (state dir, shutdown drain,
-  crash-loop guard, limits); health separates liveness from research readiness (coverage windows,
-  drift, queue pressure, simulation backlog, failed/incomplete observations); shutdown never closes
-  SQLite under active work nor releases the lock early; notifications carry the exact candidate's
-  actual simulation outcome with current-vs-historical labeling, measured-vs-modeled costs and MEV
-  assumptions, preserving dedupe/redaction/disabled-by-default.
-- **Part 8 validation/docs:** targeted regression tests per defect class; ADR-006..008; README,
-  TODO, PROJECT_STATE, HANDOFF, acceptance B-series, release notes, architecture, security,
-  deployment and RPC capabilities reconciled with history preserved; sanitized evidence committed.
+- **Part 2 canonical state/events:** V3 Mint/Burn now update ACTIVE liquidity when the current tick
+  is inside the position range; fixed Mint data-word decoding (`[sender, amount, ...]`), Burn
+  indexed topic indices, signed int24, tick initialization/deinitialization, zero-liquidity ticks,
+  bitmap/window completeness, Swap state replacement, unknown tick-net invalidation (never
+  fabricated); corrected PairCreated/PoolCreated ABI. Atomic state/cursor reconciliation: per-pool
+  verified snapshot boundaries, events at/before a boundary skipped, dedupe by block hash + tx +
+  log index, removed logs, canonical ancestry/ambiguity rejection with no cursor advancement,
+  `safeBackfillStart` wired into the watcher.
+- **Part 3/4 incremental scanning and reuse:** persistent route dependency index with content-based
+  fingerprints (pool state, lender liquidity/fees, gas, valuation, topology, config); reuse only on
+  proven equivalence; FAST/DEEP/RECONCILIATION lanes; every enumerated route classified
+  evaluated/reused/safely-rejected/deferred/unsupported/incomplete; deferred work visible and never
+  counted complete; periodic full-universe reconciliation. DEX leg outputs shared across lender
+  evaluations at one pinned block (provider bounds/fees/repayment/net profit stay per lender);
+  in-flight V3 tick dedupe; bounded prefilter concurrency; logical vs network RPC accounting with
+  per-method/caller stats; `eth_getCode` per-block cache-key canonicalization (no cross-block code
+  caching).
+- **Part 5 local math / RPC infrastructure:** Curve, Balancer and Sushi V3 investigated and NOT
+  promoted to local-exact (Sushi V3 measured divergence; Curve/Balancer per-pool invariants
+  unverified) — ADR-009. Free-RPC capability matrix remeasured; key-required free tiers documented
+  without registration and without claiming they were tested.
+- **Part 6 coverage/freshness/runtime:** migration v4 per-dimension evaluation tallies (asset, DEX,
+  length, provider, lane, provenance, rejection/failure reason); RPC errors never stored as proven
+  unprofitable; material missing data cannot finalize as success; invalidated data excluded from
+  financials but preserved; layered health readiness (liveness, state, fast lane, deep lane, full
+  universe, performance gate) verified over real loopback HTTP; next-block evaluation ledger with
+  durable misses; five-way simulation economics with exact-candidate isolation and a bounded
+  simulation queue.
+- **Part 7/8 benchmark/validation/docs:** 120-head acceptance at production freshness; full sweep;
+  docs reconciled (README, TODO, PROJECT_STATE, HANDOFF, acceptance C-series, architecture,
+  security, deployment, RPC capabilities, release notes); historical records preserved.
 
 ## Validation (actual, not invented)
 - `npm run typecheck`, `npm run build`, `git diff --check`: PASS.
-- `npm test`: **31 files (30 passed + 1 skipped), 259 passed / 4 skipped** (skips are RPC-gated).
-  With `ETH_RPC_URL`: quote parity **32/32 exact (delta 0)** at a pinned block, and the genuine
-  fork integration tests pass (53/53 Foundry separately).
-- Foundry via heavy-run with `ETH_RPC_URL`: `forge build` PASS; **38 unit + 15 mainnet-fork =
-  53 tests passed, 0 failed**.
-- Profile at one pinned block: baseline 89,680 ms → cold 92,025 ms / warm 5,292 ms.
-- `npm run smoke:real`: PASS block 26,574,747 (9/9 checks): 3 lenders, 5 tokens, 15 provider-token,
-  30 provider-amount combinations (15 liquidity-verified), 12 large full-route attempts at
-  10M/100M equivalent → 0 profitable, 12 reverted/unprofitable recorded with actual outputs; no
-  artificial research cap.
+- `npm test`: **38 files (37 passed + 1 skipped), 384 passed / 4 skipped** (skips are RPC-gated).
+- Local-vs-on-chain quote parity: **32/32 exact, delta 0** at a pinned block.
+- Event-derived vs on-chain state over **16 consecutive canonical blocks**: 288 rows, **every
+  delta 0** (`evidence/event-state-parity.json`).
+- Foundry with `ETH_RPC_URL` via heavy-run: **53 passed** (38 unit + 15 mainnet-fork), 0 failed.
+- Profile (production path, one pinned block): 89,680 ms baseline → cold 84,525 ms / warm 3,743 ms.
+- `npm run smoke:real`: PASS block 26,574,747 (9/9 checks; 3 lenders, 5 tokens, 15 provider-token,
+  30 provider-amount; 12 large full-route attempts all unprofitable and recorded; no artificial cap).
 - `npm run fork:smoke`: PASS fork block 26,574,751 (zero-swap successes, expected reverts, genuine
-  pipeline probe honestly reverting `insufficient repayment`, not high-confidence).
-- `npm run smoke:replay`: exit 0, 3/3 replay blocks successful, replay report `complete: true`.
-- `npm run rpc:capabilities`: current free-RPC probe recorded in `docs/RPC_CAPABILITIES.md`.
-- 120-head real-RPC benchmark (evidence committed): default freshness → 120 heads, 15 scans
-  started, **0 finalized as current** (all correctly stale-rejected at 45 s), 105 overload drops;
-  measurement-only 900 s limit → 1 completed scan, p50 90,799 ms, coverage 0.83%, 105 overload
-  drops. Stability PASS, **performance FAIL**.
+  probe honestly reverts `insufficient repayment`, not high-confidence).
+- `npm run smoke:replay`: exit 0, 3/3 blocks successful, `complete: true`.
+- Live health endpoint: `/health`, `/readyz`, `/metrics` returned HTTP 200 on 127.0.0.1
+  (`evidence/health-endpoint-smoke.json`).
 
 ## Performance targets vs measured (honest)
 | Target | Result |
 |---|---|
-| Head/event detection ≤ 1 s | FAIL (HTTP poll p95 ~7.3 s; WS unconfigured in bench env) |
-| Local candidate evaluation 1–3 s | FAIL (whole scan ~90 s p50) |
-| Focused RPC verification ≤ 2 s | NOT MEASURED (no selected candidates in benchmark) |
-| Discovery + verification p95 < 8 s | FAIL (~90–256 s observed) |
-| Canonical-head coverage ≥ 95% | FAIL (0–0.83%) |
-| Zero unbounded accumulation | PASS (bounded queue, overload eviction counted) |
-| Zero stale candidates published as current | PASS by gate + tests (freshness gates enforced) |
-| Zero silent inconsistencies | PASS (120 heads all accounted for in the ledger) |
+| Head/event detection ≤ 1 s | FAIL (HTTP polling; WS unconfigured in acceptance env) |
+| Local candidate evaluation 1–3 s | FAIL |
+| Focused RPC verification ≤ 2 s | NOT MEASURED (no selected candidates in acceptance run) |
+| Discovery + verification p95 < 8 s | **FAIL** (all-started p95 149,859 ms) |
+| Canonical-head coverage ≥ 95% | **FAIL** (0% at production freshness) |
+| Zero unbounded accumulation | PASS |
+| Zero stale candidates published as current | PASS (freshness gates; no candidates survived) |
+| Zero material local/on-chain inconsistencies | PASS (event parity 288/288 delta 0) |
 
-The performance gate remains an explicit readiness blocker: free public RPC cannot process
-~120-route scans faster than blocks arrive, so heads are honestly dropped and results correctly
-discarded as stale. No workload was reduced and no target reclassified.
+120-head acceptance: 120 heads observed, 15 scans started, **0 completed**, 1 failed,
+105 overload-dropped (all heads accounted), all-started p50 106,535 ms / p95 149,859 ms.
+Stability PASS; **fast-lane and full-universe performance FAILED**; research deployment
+**NOT READY**. No workload was reduced and no freshness target was relaxed to manufacture a pass.
 
-## Known limitations / risks (do not overclaim)
-- Genuinely profitable full-route fork execution not observed; remains PENDING (ADR-004).
-  Deterministic profitable fixtures are labeled synthetic.
-- 30-day archive replay unvalidated; public `eth_getLogs` limits vary; gaps are recorded.
-- Subagent C did not return result files in the shared worktree; per the specification its core
-  deliverables (five-way economics, bounded queue) were completed sequentially by the main agent.
-- Independent protocol-verification subagent failed earlier (provider limit); the verification
-  report is main-agent evidence, not independent review. Codex QA did not run.
-- No deployment, no funded keys, no live trading, no profit; realized profit is always zero.
+## Known limitations / risks
+- Real-time performance gate unmet on free public RPC; measured bottleneck is RPC-bound route
+  evaluation (~100–150 s per 120-route scan vs ~12 s blocks).
+- No genuinely profitable full-route fork execution observed (ADR-004 pending).
+- 30-day archive replay unvalidated; public RPC archive/log limits vary by provider.
+- Curve/Balancer/Sushi V3 remain RPC-fallback by design (ADR-009).
+- No deployment, no funded keys, no live trading, no profit; realized profit always zero.
+- Codex QA did not run; no independent review is claimed.
 
 ## Future backlog
-1. Reach the real-time performance gate (local-exact coverage for more legs, WS heads enabled,
-   further RPC reduction) without weakening correctness or freshness.
+1. Reach the real-time performance gate (more local-exact legs, WS heads configured, further RPC
+   reduction) without weakening correctness or freshness.
 2. Record a genuine profitable full-route fork execution when a real opportunity occurs.
 3. Validate long-horizon archive replay against a reliable archive endpoint.
 4. Independent QA when available.
