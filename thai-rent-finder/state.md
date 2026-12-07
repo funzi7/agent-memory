@@ -1,7 +1,7 @@
 # thai-rent-finder — State
 
 > Living document. Auto-updated daily at 02:00 UTC by `auto-update-state.yml`.
-> Last auto-update: 2026-12-06
+> Last auto-update: 2026-12-07
 > Production: https://thai-rent-finder.vercel.app
 > Total listings in DB: 3220
 
