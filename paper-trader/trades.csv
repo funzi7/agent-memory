@@ -1,9 +1,4 @@
 date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,equity_after,reason
-2026-08-04,screener_track_10k,screener_track,CELH,BUY,42.0,28.074,1.0,3574.49,10632.47,screener shortlist #2
-2026-08-04,screener_track_10k,screener_track,HOOD,BUY,12.0,92.7714,1.0,2460.23,10640.33,screener shortlist #3
-2026-08-04,screener_track_10k,screener_track,PAYX,BUY,10.0,115.1676,1.0,1307.55,10674.25,screener shortlist #5
-2026-08-04,screener_track_10k,screener_track,RBLX,BUY,32.0,36.6583,1.0,133.49,10684.19,screener shortlist #9
-2026-08-04,swing_10k,swing,HAS,SELL,16.0,90.5347,1.0,1521.24,9337.44,המהלך נגמר — מתחת לממוצע 10
 2026-08-04,swing_10k,swing,PCAR,SELL,12.0,129.7151,1.0,3076.82,9261.5,המהלך נגמר — מתחת לממוצע 10
 2026-08-04,swing_10k,swing,MTCH,BUY,38.0,40.06,1.0,1553.54,9305.34,"פריצה #2 +0.6% מעל הרף, RSI 64"
 2026-08-04,swing_10k,swing,RVTY,BUY,13.0,114.5572,1.0,63.3,9263.17,"פריצה #1 +1.5% מעל הרף, RSI 61"
@@ -299,3 +294,8 @@ date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,e
 2026-12-08,rsi2_100,rsi2,SPYM,BUY,1.0,85.1225,0.8512,4.99,90.24,RSI2=6.3 < 10
 2026-12-08,rsi2_10k,rsi2,SPY,BUY,14.0,723.1514,1.0,119.79,10260.83,RSI2=6.3 < 10
 2026-12-08,twitter_track_100,twitter_track,ARDX,BUY,1.0,3.2216,0.0322,55.49,91.67,קנייה לפי @theaiportfolios
+2026-12-09,rsi2_100,rsi2,SPYM,SELL,1.0,84.9775,0.8498,89.12,89.12,exit
+2026-12-09,swing_100,swing,CMCSA,BUY,1.0,27.3637,0.2736,12.27,77.58,"פריצה #1 +4.7% מעל הרף, RSI 69"
+2026-12-09,swing_10k,swing,TGT,SELL,18.0,172.7436,1.0,3399.59,8376.68,המהלך נגמר — מתחת לממוצע 10
+2026-12-09,swing_10k,swing,CMCSA,BUY,62.0,27.3637,1.0,1702.04,8363.67,"פריצה #1 +4.7% מעל הרף, RSI 69"
+2026-12-09,swing_10k,swing,LDOS,BUY,11.0,142.8514,1.0,129.68,8357.6,"פריצה #2 +1.1% מעל הרף, RSI 64"
