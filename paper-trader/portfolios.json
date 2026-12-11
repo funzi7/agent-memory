@@ -1,5 +1,5 @@
 {
-  "last_processed_date": "2026-12-09",
+  "last_processed_date": "2026-12-10",
   "portfolios": {
     "benchmark_100": {
       "portfolio_id": "benchmark_100",
@@ -12,7 +12,7 @@
           "shares": 1.0,
           "avg_price": 86.56325664138794,
           "entry_date": "2026-06-24",
-          "bars_held": 90,
+          "bars_held": 91,
           "cost_basis": 87.42888964138794,
           "high_water": 91.72000122070312,
           "partial_exit_done": false
@@ -387,6 +387,10 @@
         [
           "2026-12-09",
           97.8611112741394
+        ],
+        [
+          "2026-12-10",
+          95.35110913790894
         ]
       ],
       "cash_history": [
@@ -753,6 +757,10 @@
         [
           "2026-12-09",
           12.57111035861206
+        ],
+        [
+          "2026-12-10",
+          12.57111035861206
         ]
       ],
       "stats": {
@@ -765,10 +773,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -87.43,
       "realized_pnl": 0.0,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -6.78,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "benchmark_10k": {
       "portfolio_id": "benchmark_10k",
@@ -781,7 +789,7 @@
           "shares": 13.0,
           "avg_price": 734.176902557373,
           "entry_date": "2026-06-23",
-          "bars_held": 91,
+          "bars_held": 92,
           "cost_basis": 9545.299733245849,
           "high_water": 779.0900268554688,
           "partial_exit_done": false
@@ -1156,6 +1164,10 @@
         [
           "2026-12-09",
           9876.450266754151
+        ],
+        [
+          "2026-12-10",
+          9600.200266754151
         ]
       ],
       "cash_history": [
@@ -1522,6 +1534,10 @@
         [
           "2026-12-09",
           454.700266754151
+        ],
+        [
+          "2026-12-10",
+          454.700266754151
         ]
       ],
       "stats": {
@@ -1534,10 +1550,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9545.3,
       "realized_pnl": 0.0,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -732.81,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "rsi2_100": {
       "portfolio_id": "rsi2_100",
@@ -1545,7 +1561,14 @@
       "account_size": 100.0,
       "cash": 89.12045181921395,
       "positions": {},
-      "pending_orders": [],
+      "pending_orders": [
+        {
+          "ticker": "SPYM",
+          "side": "BUY",
+          "reason": "RSI2=4.6 < 10",
+          "orig": "SPY"
+        }
+      ],
       "equity_history": [
         [
           "2026-06-09",
@@ -1914,6 +1937,10 @@
         [
           "2026-12-09",
           89.12045181921395
+        ],
+        [
+          "2026-12-10",
+          89.12045181921395
         ]
       ],
       "cash_history": [
@@ -2280,6 +2307,10 @@
         [
           "2026-12-09",
           89.12045181921395
+        ],
+        [
+          "2026-12-10",
+          89.12045181921395
         ]
       ],
       "stats": {
@@ -2289,13 +2320,13 @@
         "gross_loss": 10.879548180786045
       },
       "fees_paid_total": 12.323390999999999,
-      "cash_change_today": 84.13,
+      "cash_change_today": 0.0,
       "cash_change_since_inception": -10.88,
       "realized_pnl": -10.88,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -3.64,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "rsi2_10k": {
       "portfolio_id": "rsi2_10k",
@@ -2308,7 +2339,7 @@
           "shares": 14.0,
           "avg_price": 723.1513730163574,
           "entry_date": "2026-12-08",
-          "bars_held": 2,
+          "bars_held": 3,
           "cost_basis": 10125.119222229005,
           "high_water": 724.75,
           "partial_exit_done": false
@@ -2683,6 +2714,10 @@
         [
           "2026-12-09",
           10266.291955474857
+        ],
+        [
+          "2026-12-10",
+          9968.791955474857
         ]
       ],
       "cash_history": [
@@ -3049,6 +3084,10 @@
         [
           "2026-12-09",
           119.79195547485688
+        ],
+        [
+          "2026-12-10",
+          119.79195547485688
         ]
       ],
       "stats": {
@@ -3061,10 +3100,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9880.21,
       "realized_pnl": 244.91,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -329.73,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "trend200_100": {
       "portfolio_id": "trend200_100",
@@ -3441,6 +3480,10 @@
         [
           "2026-12-09",
           100.0
+        ],
+        [
+          "2026-12-10",
+          100.0
         ]
       ],
       "cash_history": [
@@ -3807,6 +3850,10 @@
         [
           "2026-12-09",
           100.0
+        ],
+        [
+          "2026-12-10",
+          100.0
         ]
       ],
       "stats": {
@@ -3819,10 +3866,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": 0.0,
       "realized_pnl": 0.0,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "trend200_10k": {
       "portfolio_id": "trend200_10k",
@@ -4199,6 +4246,10 @@
         [
           "2026-12-09",
           9111.574004028322
+        ],
+        [
+          "2026-12-10",
+          9111.574004028322
         ]
       ],
       "cash_history": [
@@ -4565,6 +4616,10 @@
         [
           "2026-12-09",
           9111.574004028322
+        ],
+        [
+          "2026-12-10",
+          9111.574004028322
         ]
       ],
       "stats": {
@@ -4577,10 +4632,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -888.43,
       "realized_pnl": -888.43,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "rotation_100": {
       "portfolio_id": "rotation_100",
@@ -4957,6 +5012,10 @@
         [
           "2026-12-09",
           99.17884969833376
+        ],
+        [
+          "2026-12-10",
+          99.17884969833376
         ]
       ],
       "cash_history": [
@@ -5323,6 +5382,10 @@
         [
           "2026-12-09",
           99.17884969833376
+        ],
+        [
+          "2026-12-10",
+          99.17884969833376
         ]
       ],
       "stats": {
@@ -5335,10 +5398,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -0.82,
       "realized_pnl": -0.82,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "rotation_10k": {
       "portfolio_id": "rotation_10k",
@@ -5715,6 +5778,10 @@
         [
           "2026-12-09",
           9004.544645812992
+        ],
+        [
+          "2026-12-10",
+          9004.544645812992
         ]
       ],
       "cash_history": [
@@ -6081,6 +6148,10 @@
         [
           "2026-12-09",
           9004.544645812992
+        ],
+        [
+          "2026-12-10",
+          9004.544645812992
         ]
       ],
       "stats": {
@@ -6093,10 +6164,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -995.46,
       "realized_pnl": -995.46,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "momentum_scan_100": {
       "portfolio_id": "momentum_scan_100",
@@ -6469,6 +6540,10 @@
         [
           "2026-12-09",
           66.13565781340029
+        ],
+        [
+          "2026-12-10",
+          66.13565781340029
         ]
       ],
       "cash_history": [
@@ -6835,6 +6910,10 @@
         [
           "2026-12-09",
           66.13565781340029
+        ],
+        [
+          "2026-12-10",
+          66.13565781340029
         ]
       ],
       "stats": {
@@ -6847,10 +6926,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -33.86,
       "realized_pnl": -33.86,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "momentum_scan_10k": {
       "portfolio_id": "momentum_scan_10k",
@@ -7223,6 +7302,10 @@
         [
           "2026-12-09",
           6483.628663055423
+        ],
+        [
+          "2026-12-10",
+          6483.628663055423
         ]
       ],
       "cash_history": [
@@ -7589,6 +7672,10 @@
         [
           "2026-12-09",
           6483.628663055423
+        ],
+        [
+          "2026-12-10",
+          6483.628663055423
         ]
       ],
       "stats": {
@@ -7601,10 +7688,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -3516.37,
       "realized_pnl": -3516.37,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "leveraged_momentum_100": {
       "portfolio_id": "leveraged_momentum_100",
@@ -7977,6 +8064,10 @@
         [
           "2026-12-09",
           64.37920118683628
+        ],
+        [
+          "2026-12-10",
+          64.37920118683628
         ]
       ],
       "cash_history": [
@@ -8343,6 +8434,10 @@
         [
           "2026-12-09",
           64.37920118683628
+        ],
+        [
+          "2026-12-10",
+          64.37920118683628
         ]
       ],
       "stats": {
@@ -8355,10 +8450,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -35.62,
       "realized_pnl": -35.62,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "leveraged_momentum_10k": {
       "portfolio_id": "leveraged_momentum_10k",
@@ -8731,6 +8826,10 @@
         [
           "2026-12-09",
           5270.830134474826
+        ],
+        [
+          "2026-12-10",
+          5270.830134474826
         ]
       ],
       "cash_history": [
@@ -9097,6 +9196,10 @@
         [
           "2026-12-09",
           5270.830134474826
+        ],
+        [
+          "2026-12-10",
+          5270.830134474826
         ]
       ],
       "stats": {
@@ -9109,10 +9212,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -4729.17,
       "realized_pnl": -4729.17,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "guru_track_100": {
       "portfolio_id": "guru_track_100",
@@ -9485,6 +9588,10 @@
         [
           "2026-12-09",
           100.0
+        ],
+        [
+          "2026-12-10",
+          100.0
         ]
       ],
       "cash_history": [
@@ -9851,6 +9958,10 @@
         [
           "2026-12-09",
           100.0
+        ],
+        [
+          "2026-12-10",
+          100.0
         ]
       ],
       "stats": {
@@ -9863,10 +9974,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": 0.0,
       "realized_pnl": 0.0,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "guru_track_10k": {
       "portfolio_id": "guru_track_10k",
@@ -10239,6 +10350,10 @@
         [
           "2026-12-09",
           10000.0
+        ],
+        [
+          "2026-12-10",
+          10000.0
         ]
       ],
       "cash_history": [
@@ -10605,6 +10720,10 @@
         [
           "2026-12-09",
           10000.0
+        ],
+        [
+          "2026-12-10",
+          10000.0
         ]
       ],
       "stats": {
@@ -10617,10 +10736,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": 0.0,
       "realized_pnl": 0.0,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "screener_track_100": {
       "portfolio_id": "screener_track_100",
@@ -10633,7 +10752,7 @@
           "shares": 1.0,
           "avg_price": 76.54324975204467,
           "entry_date": "2026-11-03",
-          "bars_held": 21,
+          "bars_held": 22,
           "cost_basis": 77.30868175204468,
           "high_water": 80.19000244140625,
           "partial_exit_done": false,
@@ -11005,6 +11124,10 @@
         [
           "2026-12-09",
           89.44954641067505
+        ],
+        [
+          "2026-12-10",
+          85.94954641067505
         ]
       ],
       "cash_history": [
@@ -11371,6 +11494,10 @@
         [
           "2026-12-09",
           16.46954305374146
+        ],
+        [
+          "2026-12-10",
+          16.46954305374146
         ]
       ],
       "stats": {
@@ -11383,10 +11510,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -83.53,
       "realized_pnl": -6.22,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 11.85,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "screener_track_10k": {
       "portfolio_id": "screener_track_10k",
@@ -11399,7 +11526,7 @@
           "shares": 5.0,
           "avg_price": 249.84486122131347,
           "entry_date": "2026-06-24",
-          "bars_held": 90,
+          "bars_held": 91,
           "cost_basis": 1250.2243061065674,
           "high_water": 250.0500030517578,
           "partial_exit_done": false,
@@ -11410,7 +11537,7 @@
           "shares": 3.0,
           "avg_price": 434.19199360656734,
           "entry_date": "2026-06-24",
-          "bars_held": 90,
+          "bars_held": 91,
           "cost_basis": 1303.575980819702,
           "high_water": 485.79998779296875,
           "partial_exit_done": false,
@@ -11421,7 +11548,7 @@
           "shares": 10.0,
           "avg_price": 115.16755561065673,
           "entry_date": "2026-08-04",
-          "bars_held": 62,
+          "bars_held": 63,
           "cost_basis": 1152.6755561065675,
           "high_water": 127.04000091552734,
           "partial_exit_done": false,
@@ -11432,7 +11559,7 @@
           "shares": 7.0,
           "avg_price": 159.01947244262695,
           "entry_date": "2026-11-03",
-          "bars_held": 21,
+          "bars_held": 22,
           "cost_basis": 1114.1363070983887,
           "high_water": 179.5500030517578,
           "partial_exit_done": false,
@@ -11443,7 +11570,7 @@
           "shares": 4.0,
           "avg_price": 235.13751427459715,
           "entry_date": "2026-11-03",
-          "bars_held": 21,
+          "bars_held": 22,
           "cost_basis": 941.5500570983886,
           "high_water": 235.8800048828125,
           "partial_exit_done": false,
@@ -11454,7 +11581,7 @@
           "shares": 1.0,
           "avg_price": 860.3599576721191,
           "entry_date": "2026-11-03",
-          "bars_held": 21,
+          "bars_held": 22,
           "cost_basis": 861.3599576721191,
           "high_water": 860.3599576721191,
           "partial_exit_done": false,
@@ -11465,7 +11592,7 @@
           "shares": 14.0,
           "avg_price": 76.54324975204467,
           "entry_date": "2026-11-03",
-          "bars_held": 21,
+          "bars_held": 22,
           "cost_basis": 1072.6054965286255,
           "high_water": 80.19000244140625,
           "partial_exit_done": false,
@@ -11476,7 +11603,7 @@
           "shares": 3.0,
           "avg_price": 268.9343877868652,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 807.8031633605956,
           "high_water": 284.44000244140625,
           "partial_exit_done": false,
@@ -11487,7 +11614,7 @@
           "shares": 3.0,
           "avg_price": 305.1525,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 916.4575,
           "high_water": 305.1525,
           "partial_exit_done": false,
@@ -11498,7 +11625,7 @@
           "shares": 7.0,
           "avg_price": 146.19305511474607,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 1024.3513858032225,
           "high_water": 150.57000732421875,
           "partial_exit_done": false,
@@ -11870,6 +11997,10 @@
         [
           "2026-12-09",
           9793.487505178455
+        ],
+        [
+          "2026-12-10",
+          9406.04738829613
         ]
       ],
       "cash_history": [
@@ -12236,6 +12367,10 @@
         [
           "2026-12-09",
           413.89726469993866
+        ],
+        [
+          "2026-12-10",
+          413.89726469993866
         ]
       ],
       "stats": {
@@ -12248,10 +12383,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9586.1,
       "realized_pnl": 858.64,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -955.94,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "swing_100": {
       "portfolio_id": "swing_100",
@@ -12264,7 +12399,7 @@
           "shares": 2.0,
           "avg_price": 18.99949477100372,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 38.37897954200744,
           "high_water": 19.139999389648438,
           "partial_exit_done": false
@@ -12274,38 +12409,13 @@
           "shares": 1.0,
           "avg_price": 27.36367538166046,
           "entry_date": "2026-12-09",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 27.63731238166046,
           "high_water": 27.36367538166046,
           "partial_exit_done": false
         }
       },
-      "pending_orders": [
-        {
-          "ticker": "GPC",
-          "side": "BUY",
-          "reason": "פריצה #2 +1.1% מעל הרף, RSI 58",
-          "rank": 2,
-          "price": 126.62,
-          "qty": 0
-        },
-        {
-          "ticker": "ICE",
-          "side": "BUY",
-          "reason": "פריצה #1 +1.7% מעל הרף, RSI 68",
-          "rank": 1,
-          "price": 184.09,
-          "qty": 0
-        },
-        {
-          "ticker": "LH",
-          "side": "BUY",
-          "reason": "פריצה #3 +0.5% מעל הרף, RSI 69",
-          "rank": 3,
-          "price": 386.38,
-          "qty": 0
-        }
-      ],
+      "pending_orders": [],
       "equity_history": [
         [
           "2026-06-24",
@@ -12666,6 +12776,10 @@
         [
           "2026-12-09",
           77.57937453663266
+        ],
+        [
+          "2026-12-10",
+          76.02937529957211
         ]
       ],
       "cash_history": [
@@ -13028,6 +13142,10 @@
         [
           "2026-12-09",
           12.269375070690277
+        ],
+        [
+          "2026-12-10",
+          12.269375070690277
         ]
       ],
       "stats": {
@@ -13037,13 +13155,13 @@
         "gross_loss": 29.366783096958102
       },
       "fees_paid_total": 16.981551000000003,
-      "cash_change_today": -27.64,
+      "cash_change_today": 0.0,
       "cash_change_since_inception": -87.73,
       "realized_pnl": -21.71,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -6.77,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "swing_10k": {
       "portfolio_id": "swing_10k",
@@ -13056,7 +13174,7 @@
           "shares": 91.0,
           "avg_price": 18.99949477100372,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 1729.9540241613386,
           "high_water": 19.139999389648438,
           "partial_exit_done": false
@@ -13066,7 +13184,7 @@
           "shares": 23.0,
           "avg_price": 73.02649286270142,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 1680.6093358421326,
           "high_water": 73.02649286270142,
           "partial_exit_done": false
@@ -13076,7 +13194,7 @@
           "shares": 5.0,
           "avg_price": 305.24254133605956,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 1527.2127066802977,
           "high_water": 314.6300048828125,
           "partial_exit_done": false
@@ -13086,7 +13204,7 @@
           "shares": 62.0,
           "avg_price": 27.36367538166046,
           "entry_date": "2026-12-09",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 1697.5478736629486,
           "high_water": 27.36367538166046,
           "partial_exit_done": false
@@ -13096,9 +13214,9 @@
           "shares": 11.0,
           "avg_price": 142.85138877868653,
           "entry_date": "2026-12-09",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 1572.3652765655518,
-          "high_water": 142.85138877868653,
+          "high_water": 143.3000030517578,
           "partial_exit_done": false
         }
       },
@@ -13463,6 +13581,10 @@
         [
           "2026-12-09",
           8357.595394495978
+        ],
+        [
+          "2026-12-10",
+          8257.445528391852
         ]
       ],
       "cash_history": [
@@ -13825,6 +13947,10 @@
         [
           "2026-12-09",
           129.67549169446465
+        ],
+        [
+          "2026-12-10",
+          129.67549169446465
         ]
       ],
       "stats": {
@@ -13834,13 +13960,13 @@
         "gross_loss": 3109.774063722604
       },
       "fees_paid_total": 125.5,
-      "cash_change_today": -161.53,
+      "cash_change_today": 0.0,
       "cash_change_since_inception": -9870.32,
       "realized_pnl": -1662.64,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 3.14,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "pullback_100": {
       "portfolio_id": "pullback_100",
@@ -13853,7 +13979,7 @@
           "shares": 1.0,
           "avg_price": 72.83640305328369,
           "entry_date": "2026-11-05",
-          "bars_held": 19,
+          "bars_held": 20,
           "cost_basis": 73.56476705328369,
           "high_water": 72.98999786376953,
           "partial_exit_done": false
@@ -13861,35 +13987,35 @@
       },
       "pending_orders": [
         {
-          "ticker": "MKTX",
+          "ticker": "ACN",
           "side": "BUY",
-          "reason": "משיכה #3 — חוזק יחסי 96% · מרחק מממוצע 50 +0.8%",
-          "rank": 3,
-          "price": 165.99,
-          "qty": 0
-        },
-        {
-          "ticker": "PYPL",
-          "side": "BUY",
-          "reason": "משיכה #4 — חוזק יחסי 94% · מרחק מממוצע 50 -0.2%",
+          "reason": "משיכה #4 — חוזק יחסי 98% · מרחק מממוצע 50 +1.6%",
           "rank": 4,
-          "price": 56.81,
+          "price": 240.05,
           "qty": 0
         },
         {
-          "ticker": "RVTY",
+          "ticker": "CRL",
           "side": "BUY",
-          "reason": "משיכה #1 — חוזק יחסי 98% · מרחק מממוצע 50 -2.2%",
-          "rank": 1,
-          "price": 151.54,
-          "qty": 0
-        },
-        {
-          "ticker": "TMO",
-          "side": "BUY",
-          "reason": "משיכה #2 — חוזק יחסי 96% · מרחק מממוצע 50 +1.3%",
+          "reason": "משיכה #2 — חוזק יחסי 100% · מרחק מממוצע 50 -1.2%",
           "rank": 2,
-          "price": 696.4,
+          "price": 327.65,
+          "qty": 0
+        },
+        {
+          "ticker": "PAYC",
+          "side": "BUY",
+          "reason": "משיכה #1 — חוזק יחסי 100% · מרחק מממוצע 50 +2.0%",
+          "rank": 1,
+          "price": 252.79,
+          "qty": 0
+        },
+        {
+          "ticker": "PTC",
+          "side": "BUY",
+          "reason": "משיכה #3 — חוזק יחסי 99% · מרחק מממוצע 50 +1.6%",
+          "rank": 3,
+          "price": 196.18,
           "qty": 0
         }
       ],
@@ -14197,6 +14323,10 @@
         [
           "2026-12-09",
           87.55600466110235
+        ],
+        [
+          "2026-12-10",
+          87.55600466110235
         ]
       ],
       "cash_history": [
@@ -14503,6 +14633,10 @@
         [
           "2026-12-09",
           14.566006797332818
+        ],
+        [
+          "2026-12-10",
+          14.566006797332818
         ]
       ],
       "stats": {
@@ -14515,10 +14649,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -85.43,
       "realized_pnl": -11.87,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.57,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "pullback_10k": {
       "portfolio_id": "pullback_10k",
@@ -14531,7 +14665,7 @@
           "shares": 16.0,
           "avg_price": 172.94643061065673,
           "entry_date": "2026-11-18",
-          "bars_held": 10,
+          "bars_held": 11,
           "cost_basis": 2768.1428897705077,
           "high_water": 184.9499969482422,
           "partial_exit_done": false
@@ -14541,7 +14675,7 @@
           "shares": 7.0,
           "avg_price": 245.96291633605955,
           "entry_date": "2026-11-19",
-          "bars_held": 9,
+          "bars_held": 10,
           "cost_basis": 1722.7404143524168,
           "high_water": 261.9800109863281,
           "partial_exit_done": false
@@ -14551,7 +14685,7 @@
           "shares": 24.0,
           "avg_price": 72.79638213729858,
           "entry_date": "2026-11-19",
-          "bars_held": 9,
+          "bars_held": 10,
           "cost_basis": 1748.113171295166,
           "high_water": 72.98999786376953,
           "partial_exit_done": false
@@ -14561,7 +14695,7 @@
           "shares": 8.0,
           "avg_price": 332.9663877868652,
           "entry_date": "2026-11-23",
-          "bars_held": 7,
+          "bars_held": 8,
           "cost_basis": 2664.7311022949216,
           "high_water": 363.489990234375,
           "partial_exit_done": false
@@ -14571,13 +14705,27 @@
           "shares": 11.0,
           "avg_price": 155.7878617172241,
           "entry_date": "2026-12-03",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 1714.6664788894652,
           "high_water": 157.52999877929688,
           "partial_exit_done": false
         }
       },
-      "pending_orders": [],
+      "pending_orders": [
+        {
+          "ticker": "RVTY",
+          "side": "SELL",
+          "reason": "התמיכה נשברה — מתחת לממוצע 50"
+        },
+        {
+          "ticker": "PTC",
+          "side": "BUY",
+          "reason": "משיכה #1 — חוזק יחסי 99% · מרחק מממוצע 50 +1.6%",
+          "rank": 1,
+          "price": 196.18,
+          "qty": 8
+        }
+      ],
       "equity_history": [
         [
           "2026-07-15",
@@ -14882,6 +15030,10 @@
         [
           "2026-12-09",
           10917.474488258371
+        ],
+        [
+          "2026-12-10",
+          10606.194626808176
         ]
       ],
       "cash_history": [
@@ -15188,6 +15340,10 @@
         [
           "2026-12-09",
           14.904648780832076
+        ],
+        [
+          "2026-12-10",
+          14.904648780832076
         ]
       ],
       "stats": {
@@ -15200,10 +15356,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9985.1,
       "realized_pnl": 633.3,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -751.95,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "twitter_track_100": {
       "portfolio_id": "twitter_track_100",
@@ -15216,7 +15372,7 @@
           "shares": 7.0,
           "avg_price": 4.354304368975907,
           "entry_date": "2026-06-30",
-          "bars_held": 86,
+          "bars_held": 87,
           "cost_basis": 30.784931235892568,
           "high_water": 5.429999828338623,
           "partial_exit_done": false
@@ -15226,7 +15382,7 @@
           "shares": 1.0,
           "avg_price": 18.32915969467163,
           "entry_date": "2026-07-01",
-          "bars_held": 85,
+          "bars_held": 86,
           "cost_basis": 18.512451694671633,
           "high_water": 23.260000228881836,
           "partial_exit_done": false
@@ -15585,6 +15741,10 @@
         [
           "2026-12-09",
           92.68172862953091
+        ],
+        [
+          "2026-12-10",
+          91.34172943061733
         ]
       ],
       "cash_history": [
@@ -15939,6 +16099,10 @@
         [
           "2026-12-09",
           55.49172952598476
+        ],
+        [
+          "2026-12-10",
+          55.49172952598476
         ]
       ],
       "stats": {
@@ -15951,10 +16115,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -44.51,
       "realized_pnl": 4.79,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": -0.01,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "twitter_track_10k": {
       "portfolio_id": "twitter_track_10k",
@@ -15967,7 +16131,7 @@
           "shares": 504.0,
           "avg_price": 5.192595057249069,
           "entry_date": "2026-06-30",
-          "bars_held": 86,
+          "bars_held": 87,
           "cost_basis": 2619.587908853531,
           "high_water": 5.429999828338623,
           "partial_exit_done": false
@@ -15977,7 +16141,7 @@
           "shares": 24.0,
           "avg_price": 97.35865255737305,
           "entry_date": "2026-06-30",
-          "bars_held": 86,
+          "bars_held": 87,
           "cost_basis": 2337.0782496122474,
           "high_water": 158.17999267578125,
           "partial_exit_done": false
@@ -15987,7 +16151,7 @@
           "shares": 138.0,
           "avg_price": 18.32915969467163,
           "entry_date": "2026-07-01",
-          "bars_held": 85,
+          "bars_held": 86,
           "cost_basis": 2530.182279622927,
           "high_water": 23.260000228881836,
           "partial_exit_done": false
@@ -15997,7 +16161,7 @@
           "shares": 128.0,
           "avg_price": 20.29014068698883,
           "entry_date": "2026-07-02",
-          "bars_held": 84,
+          "bars_held": 85,
           "cost_basis": 2598.1380079345704,
           "high_water": 31.15999984741211,
           "partial_exit_done": false
@@ -16356,6 +16520,10 @@
         [
           "2026-12-09",
           9792.498051113605
+        ],
+        [
+          "2026-12-10",
+          9519.65806049776
         ]
       ],
       "cash_history": [
@@ -16710,6 +16878,10 @@
         [
           "2026-12-09",
           88.47806972932722
+        ],
+        [
+          "2026-12-10",
+          88.47806972932722
         ]
       ],
       "stats": {
@@ -16722,10 +16894,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9911.52,
       "realized_pnl": 173.46,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 881.4,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "combined_100": {
       "portfolio_id": "combined_100",
@@ -17086,6 +17258,10 @@
         [
           "2026-12-09",
           100.0
+        ],
+        [
+          "2026-12-10",
+          100.0
         ]
       ],
       "cash_history": [
@@ -17440,6 +17616,10 @@
         [
           "2026-12-09",
           100.0
+        ],
+        [
+          "2026-12-10",
+          100.0
         ]
       ],
       "stats": {
@@ -17453,41 +17633,41 @@
       "cash_change_since_inception": 0.0,
       "realized_pnl": 0.0,
       "derived": true,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     },
     "combined_10k": {
       "portfolio_id": "combined_10k",
       "strategy": "combined",
       "account_size": 10000.0,
-      "cash": 6686.58,
+      "cash": 6699.18,
       "positions": {
         "A": {
           "ticker": "A",
           "shares": 1,
-          "avg_price": 182.74,
-          "entry_date": "2026-12-09",
+          "avg_price": 176.63,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 182.74,
-          "high_water": 182.74,
+          "cost_basis": 176.63,
+          "high_water": 176.63,
           "partial_exit_done": false,
-          "weight": 0.0183,
+          "weight": 0.0177,
           "sources": [
             "pullback"
           ]
         },
         "ARDX": {
           "ticker": "ARDX",
-          "shares": 46,
-          "avg_price": 3.1,
-          "entry_date": "2026-12-09",
+          "shares": 48,
+          "avg_price": 3.02,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 142.6,
-          "high_water": 3.1,
+          "cost_basis": 144.96,
+          "high_water": 3.02,
           "partial_exit_done": false,
-          "weight": 0.0143,
+          "weight": 0.0145,
           "sources": [
             "twitter_track"
           ]
@@ -17495,13 +17675,13 @@
         "CMCSA": {
           "ticker": "CMCSA",
           "shares": 6,
-          "avg_price": 27.17,
-          "entry_date": "2026-12-09",
+          "avg_price": 26.28,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 163.02,
-          "high_water": 27.17,
+          "cost_basis": 157.68,
+          "high_water": 26.28,
           "partial_exit_done": false,
-          "weight": 0.0163,
+          "weight": 0.0158,
           "sources": [
             "swing"
           ]
@@ -17509,41 +17689,41 @@
         "LDOS": {
           "ticker": "LDOS",
           "shares": 1,
-          "avg_price": 142.39,
-          "entry_date": "2026-12-09",
+          "avg_price": 143.3,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 142.39,
-          "high_water": 142.39,
+          "cost_basis": 143.3,
+          "high_water": 143.3,
           "partial_exit_done": false,
-          "weight": 0.0142,
+          "weight": 0.0143,
           "sources": [
             "swing"
           ]
         },
         "MGNI": {
           "ticker": "MGNI",
-          "shares": 11,
-          "avg_price": 31.16,
-          "entry_date": "2026-12-09",
+          "shares": 12,
+          "avg_price": 30.94,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 342.76,
-          "high_water": 31.16,
+          "cost_basis": 371.28,
+          "high_water": 30.94,
           "partial_exit_done": false,
-          "weight": 0.0343,
+          "weight": 0.0371,
           "sources": [
             "twitter_track"
           ]
         },
         "NCLH": {
           "ticker": "NCLH",
-          "shares": 9,
-          "avg_price": 19.07,
-          "entry_date": "2026-12-09",
+          "shares": 10,
+          "avg_price": 18.74,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 171.63,
-          "high_water": 19.07,
+          "cost_basis": 187.4,
+          "high_water": 18.74,
           "partial_exit_done": false,
-          "weight": 0.0172,
+          "weight": 0.0187,
           "sources": [
             "swing"
           ]
@@ -17551,27 +17731,27 @@
         "NOW": {
           "ticker": "NOW",
           "shares": 2,
-          "avg_price": 83.98,
-          "entry_date": "2026-12-09",
+          "avg_price": 79.95,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 167.96,
-          "high_water": 83.98,
+          "cost_basis": 159.9,
+          "high_water": 79.95,
           "partial_exit_done": false,
-          "weight": 0.0168,
+          "weight": 0.016,
           "sources": [
             "twitter_track"
           ]
         },
         "PGY": {
           "ticker": "PGY",
-          "shares": 12,
-          "avg_price": 15.49,
-          "entry_date": "2026-12-09",
+          "shares": 13,
+          "avg_price": 14.71,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 185.88,
-          "high_water": 15.49,
+          "cost_basis": 191.23,
+          "high_water": 14.71,
           "partial_exit_done": false,
-          "weight": 0.0186,
+          "weight": 0.0191,
           "sources": [
             "twitter_track"
           ]
@@ -17579,13 +17759,13 @@
         "SE": {
           "ticker": "SE",
           "shares": 1,
-          "avg_price": 72.98,
-          "entry_date": "2026-12-09",
+          "avg_price": 69.48,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 72.98,
-          "high_water": 72.98,
+          "cost_basis": 69.48,
+          "high_water": 69.48,
           "partial_exit_done": false,
-          "weight": 0.0073,
+          "weight": 0.0069,
           "sources": [
             "screener_track"
           ]
@@ -17593,13 +17773,13 @@
         "SPY": {
           "ticker": "SPY",
           "shares": 2,
-          "avg_price": 724.75,
-          "entry_date": "2026-12-09",
+          "avg_price": 703.5,
+          "entry_date": "2026-12-10",
           "bars_held": 0,
-          "cost_basis": 1449.5,
-          "high_water": 724.75,
+          "cost_basis": 1407.0,
+          "high_water": 703.5,
           "partial_exit_done": false,
-          "weight": 0.1449,
+          "weight": 0.1407,
           "sources": [
             "benchmark",
             "rsi2"
@@ -17609,7 +17789,7 @@
           "ticker": "TECH",
           "shares": 4,
           "avg_price": 72.99,
-          "entry_date": "2026-12-09",
+          "entry_date": "2026-12-10",
           "bars_held": 0,
           "cost_basis": 291.96,
           "high_water": 72.99,
@@ -17974,6 +18154,10 @@
         [
           "2026-12-09",
           10000.0
+        ],
+        [
+          "2026-12-10",
+          10000.0
         ]
       ],
       "cash_history": [
@@ -18328,6 +18512,10 @@
         [
           "2026-12-09",
           6686.58
+        ],
+        [
+          "2026-12-10",
+          6699.18
         ]
       ],
       "stats": {
@@ -18337,14 +18525,14 @@
         "gross_loss": 0.0
       },
       "fees_paid_total": 0.0,
-      "cash_change_today": -144.24,
-      "cash_change_since_inception": -3313.42,
+      "cash_change_today": 12.6,
+      "cash_change_since_inception": -3300.82,
       "realized_pnl": 0.0,
       "derived": true,
-      "monthly_pace": null,
-      "monthly_pace_status": "too_short",
-      "monthly_pace_note": "טרם ניתן לחשב קצב (היסטוריה קצרה)",
-      "pace_days": 6
+      "monthly_pace": 0.0,
+      "monthly_pace_status": "ok",
+      "monthly_pace_note": "",
+      "pace_days": 7
     }
   },
   "migrations": [
