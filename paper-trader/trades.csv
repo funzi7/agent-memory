@@ -1,7 +1,4 @@
 date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,equity_after,reason
-2026-08-04,swing_10k,swing,PCAR,SELL,12.0,129.7151,1.0,3076.82,9261.5,המהלך נגמר — מתחת לממוצע 10
-2026-08-04,swing_10k,swing,MTCH,BUY,38.0,40.06,1.0,1553.54,9305.34,"פריצה #2 +0.6% מעל הרף, RSI 64"
-2026-08-04,swing_10k,swing,RVTY,BUY,13.0,114.5572,1.0,63.3,9263.17,"פריצה #1 +1.5% מעל הרף, RSI 61"
 2026-08-04,twitter_track_100,twitter_track,ARDX,BUY,1.0,5.0225,0.0502,34.17,102.0,קנייה לפי @theaiportfolios
 2026-08-05,swing_100,swing,CMG,SELL,2.0,34.6327,0.6927,85.3,85.3,סטופ הפסד -8%
 2026-08-05,swing_10k,swing,AFL,SELL,8.0,125.4472,1.0,1065.88,9169.72,המהלך נגמר — מתחת לממוצע 10
@@ -299,3 +296,6 @@ date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,e
 2026-12-09,swing_10k,swing,TGT,SELL,18.0,172.7436,1.0,3399.59,8376.68,המהלך נגמר — מתחת לממוצע 10
 2026-12-09,swing_10k,swing,CMCSA,BUY,62.0,27.3637,1.0,1702.04,8363.67,"פריצה #1 +4.7% מעל הרף, RSI 69"
 2026-12-09,swing_10k,swing,LDOS,BUY,11.0,142.8514,1.0,129.68,8357.6,"פריצה #2 +1.1% מעל הרף, RSI 64"
+2026-12-11,rsi2_100,rsi2,SPYM,BUY,1.0,82.4512,0.8245,5.84,88.53,RSI2=4.6 < 10
+2026-12-11,pullback_10k,pullback,RVTY,SELL,11.0,147.1064,1.0,1632.08,10524.72,התמיכה נשברה — מתחת לממוצע 50
+2026-12-11,pullback_10k,pullback,PTC,BUY,8.0,196.2981,1.0,60.69,10522.93,משיכה #1 — חוזק יחסי 99% · מרחק מממוצע 50 +1.6%
