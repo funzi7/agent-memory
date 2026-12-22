@@ -1,5 +1,5 @@
 {
-  "last_processed_date": "2026-12-17",
+  "last_processed_date": "2026-12-21",
   "portfolios": {
     "benchmark_100": {
       "portfolio_id": "benchmark_100",
@@ -12,7 +12,7 @@
           "shares": 1.0,
           "avg_price": 86.56325664138794,
           "entry_date": "2026-06-24",
-          "bars_held": 96,
+          "bars_held": 97,
           "cost_basis": 87.42888964138794,
           "high_water": 91.72000122070312,
           "partial_exit_done": false
@@ -411,6 +411,10 @@
         [
           "2026-12-17",
           96.87111341036987
+        ],
+        [
+          "2026-12-21",
+          98.63110791720581
         ]
       ],
       "cash_history": [
@@ -801,6 +805,10 @@
         [
           "2026-12-17",
           12.57111035861206
+        ],
+        [
+          "2026-12-21",
+          12.57111035861206
         ]
       ],
       "stats": {
@@ -813,10 +821,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -87.43,
       "realized_pnl": 0.0,
-      "monthly_pace": -1.29,
+      "monthly_pace": 1.65,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "benchmark_10k": {
       "portfolio_id": "benchmark_10k",
@@ -829,7 +837,7 @@
           "shares": 13.0,
           "avg_price": 734.176902557373,
           "entry_date": "2026-06-23",
-          "bars_held": 97,
+          "bars_held": 98,
           "cost_basis": 9545.299733245849,
           "high_water": 779.0900268554688,
           "partial_exit_done": false
@@ -1228,6 +1236,10 @@
         [
           "2026-12-17",
           9803.520457183839
+        ],
+        [
+          "2026-12-21",
+          9963.940012847901
         ]
       ],
       "cash_history": [
@@ -1618,6 +1630,10 @@
         [
           "2026-12-17",
           454.700266754151
+        ],
+        [
+          "2026-12-21",
+          454.700266754151
         ]
       ],
       "stats": {
@@ -1630,10 +1646,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9545.3,
       "realized_pnl": 0.0,
-      "monthly_pace": -71.66,
+      "monthly_pace": 192.99,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "rsi2_100": {
       "portfolio_id": "rsi2_100",
@@ -2034,6 +2050,10 @@
         [
           "2026-12-17",
           85.86536641098034
+        ],
+        [
+          "2026-12-21",
+          85.86536641098034
         ]
       ],
       "cash_history": [
@@ -2424,6 +2444,10 @@
         [
           "2026-12-17",
           85.86536641098034
+        ],
+        [
+          "2026-12-21",
+          85.86536641098034
         ]
       ],
       "stats": {
@@ -2433,38 +2457,21 @@
         "gross_loss": 14.134633589019657
       },
       "fees_paid_total": 15.63299,
-      "cash_change_today": 81.76,
+      "cash_change_today": 0.0,
       "cash_change_since_inception": -14.13,
       "realized_pnl": -14.13,
-      "monthly_pace": -7.82,
+      "monthly_pace": -7.22,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "rsi2_10k": {
       "portfolio_id": "rsi2_10k",
       "strategy": "rsi2",
       "account_size": 10000.0,
-      "cash": 119.79195547485688,
-      "positions": {
-        "SPY": {
-          "ticker": "SPY",
-          "shares": 14.0,
-          "avg_price": 723.1513730163574,
-          "entry_date": "2026-12-08",
-          "bars_held": 8,
-          "cost_basis": 10125.119222229005,
-          "high_water": 724.75,
-          "partial_exit_done": false
-        }
-      },
-      "pending_orders": [
-        {
-          "ticker": "SPY",
-          "side": "SELL",
-          "reason": "close>5SMA (719.14>701.32)"
-        }
-      ],
+      "cash": 10352.432951263432,
+      "positions": {},
+      "pending_orders": [],
       "equity_history": [
         [
           "2026-06-09",
@@ -2857,6 +2864,10 @@
         [
           "2026-12-17",
           10187.752160552982
+        ],
+        [
+          "2026-12-21",
+          10352.432951263432
         ]
       ],
       "cash_history": [
@@ -3247,22 +3258,26 @@
         [
           "2026-12-17",
           119.79195547485688
+        ],
+        [
+          "2026-12-21",
+          10352.432951263432
         ]
       ],
       "stats": {
-        "n_trades": 6,
-        "n_wins": 4,
-        "gross_profit": 301.21522210693547,
+        "n_trades": 7,
+        "n_wins": 5,
+        "gross_profit": 408.7369956665061,
         "gross_loss": 56.30404440307393
       },
-      "fees_paid_total": 13.0,
-      "cash_change_today": 0.0,
-      "cash_change_since_inception": -9880.21,
-      "realized_pnl": 244.91,
-      "monthly_pace": 190.84,
+      "fees_paid_total": 14.0,
+      "cash_change_today": 10232.64,
+      "cash_change_since_inception": 352.43,
+      "realized_pnl": 352.43,
+      "monthly_pace": 442.18,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "trend200_100": {
       "portfolio_id": "trend200_100",
@@ -3663,6 +3678,10 @@
         [
           "2026-12-17",
           100.0
+        ],
+        [
+          "2026-12-21",
+          100.0
         ]
       ],
       "cash_history": [
@@ -4053,6 +4072,10 @@
         [
           "2026-12-17",
           100.0
+        ],
+        [
+          "2026-12-21",
+          100.0
         ]
       ],
       "stats": {
@@ -4068,7 +4091,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "trend200_10k": {
       "portfolio_id": "trend200_10k",
@@ -4469,6 +4492,10 @@
         [
           "2026-12-17",
           9111.574004028322
+        ],
+        [
+          "2026-12-21",
+          9111.574004028322
         ]
       ],
       "cash_history": [
@@ -4859,6 +4886,10 @@
         [
           "2026-12-17",
           9111.574004028322
+        ],
+        [
+          "2026-12-21",
+          9111.574004028322
         ]
       ],
       "stats": {
@@ -4874,7 +4905,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "rotation_100": {
       "portfolio_id": "rotation_100",
@@ -5275,6 +5306,10 @@
         [
           "2026-12-17",
           99.17884969833376
+        ],
+        [
+          "2026-12-21",
+          99.17884969833376
         ]
       ],
       "cash_history": [
@@ -5665,6 +5700,10 @@
         [
           "2026-12-17",
           99.17884969833376
+        ],
+        [
+          "2026-12-21",
+          99.17884969833376
         ]
       ],
       "stats": {
@@ -5680,7 +5719,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "rotation_10k": {
       "portfolio_id": "rotation_10k",
@@ -6081,6 +6120,10 @@
         [
           "2026-12-17",
           9004.544645812992
+        ],
+        [
+          "2026-12-21",
+          9004.544645812992
         ]
       ],
       "cash_history": [
@@ -6471,6 +6514,10 @@
         [
           "2026-12-17",
           9004.544645812992
+        ],
+        [
+          "2026-12-21",
+          9004.544645812992
         ]
       ],
       "stats": {
@@ -6486,7 +6533,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "momentum_scan_100": {
       "portfolio_id": "momentum_scan_100",
@@ -6883,6 +6930,10 @@
         [
           "2026-12-17",
           66.13565781340029
+        ],
+        [
+          "2026-12-21",
+          66.13565781340029
         ]
       ],
       "cash_history": [
@@ -7273,6 +7324,10 @@
         [
           "2026-12-17",
           66.13565781340029
+        ],
+        [
+          "2026-12-21",
+          66.13565781340029
         ]
       ],
       "stats": {
@@ -7288,7 +7343,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "momentum_scan_10k": {
       "portfolio_id": "momentum_scan_10k",
@@ -7685,6 +7740,10 @@
         [
           "2026-12-17",
           6483.628663055423
+        ],
+        [
+          "2026-12-21",
+          6483.628663055423
         ]
       ],
       "cash_history": [
@@ -8075,6 +8134,10 @@
         [
           "2026-12-17",
           6483.628663055423
+        ],
+        [
+          "2026-12-21",
+          6483.628663055423
         ]
       ],
       "stats": {
@@ -8090,7 +8153,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "leveraged_momentum_100": {
       "portfolio_id": "leveraged_momentum_100",
@@ -8487,6 +8550,10 @@
         [
           "2026-12-17",
           64.37920118683628
+        ],
+        [
+          "2026-12-21",
+          64.37920118683628
         ]
       ],
       "cash_history": [
@@ -8877,6 +8944,10 @@
         [
           "2026-12-17",
           64.37920118683628
+        ],
+        [
+          "2026-12-21",
+          64.37920118683628
         ]
       ],
       "stats": {
@@ -8892,7 +8963,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "leveraged_momentum_10k": {
       "portfolio_id": "leveraged_momentum_10k",
@@ -9289,6 +9360,10 @@
         [
           "2026-12-17",
           5270.830134474826
+        ],
+        [
+          "2026-12-21",
+          5270.830134474826
         ]
       ],
       "cash_history": [
@@ -9679,6 +9754,10 @@
         [
           "2026-12-17",
           5270.830134474826
+        ],
+        [
+          "2026-12-21",
+          5270.830134474826
         ]
       ],
       "stats": {
@@ -9694,7 +9773,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "guru_track_100": {
       "portfolio_id": "guru_track_100",
@@ -10091,6 +10170,10 @@
         [
           "2026-12-17",
           100.0
+        ],
+        [
+          "2026-12-21",
+          100.0
         ]
       ],
       "cash_history": [
@@ -10481,6 +10564,10 @@
         [
           "2026-12-17",
           100.0
+        ],
+        [
+          "2026-12-21",
+          100.0
         ]
       ],
       "stats": {
@@ -10496,7 +10583,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "guru_track_10k": {
       "portfolio_id": "guru_track_10k",
@@ -10893,6 +10980,10 @@
         [
           "2026-12-17",
           10000.0
+        ],
+        [
+          "2026-12-21",
+          10000.0
         ]
       ],
       "cash_history": [
@@ -11283,6 +11374,10 @@
         [
           "2026-12-17",
           10000.0
+        ],
+        [
+          "2026-12-21",
+          10000.0
         ]
       ],
       "stats": {
@@ -11298,7 +11393,7 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "screener_track_100": {
       "portfolio_id": "screener_track_100",
@@ -11311,11 +11406,11 @@
           "shares": 1.0,
           "avg_price": 76.54324975204467,
           "entry_date": "2026-11-03",
-          "bars_held": 27,
+          "bars_held": 28,
           "cost_basis": 77.30868175204468,
           "high_water": 80.19000244140625,
           "partial_exit_done": false,
-          "rank": 5
+          "rank": 7
         }
       },
       "pending_orders": [],
@@ -11707,6 +11802,10 @@
         [
           "2026-12-17",
           88.39954335891724
+        ],
+        [
+          "2026-12-21",
+          92.20954091751099
         ]
       ],
       "cash_history": [
@@ -12097,6 +12196,10 @@
         [
           "2026-12-17",
           16.46954305374146
+        ],
+        [
+          "2026-12-21",
+          16.46954305374146
         ]
       ],
       "stats": {
@@ -12109,10 +12212,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -83.53,
       "realized_pnl": -6.22,
-      "monthly_pace": 11.2,
+      "monthly_pace": 16.49,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "screener_track_10k": {
       "portfolio_id": "screener_track_10k",
@@ -12125,51 +12228,51 @@
           "shares": 5.0,
           "avg_price": 249.84486122131347,
           "entry_date": "2026-06-24",
-          "bars_held": 96,
+          "bars_held": 97,
           "cost_basis": 1250.2243061065674,
           "high_water": 250.0500030517578,
           "partial_exit_done": false,
-          "rank": 8
+          "rank": 10
         },
         "TSM": {
           "ticker": "TSM",
           "shares": 3.0,
           "avg_price": 434.19199360656734,
           "entry_date": "2026-06-24",
-          "bars_held": 96,
+          "bars_held": 97,
           "cost_basis": 1303.575980819702,
           "high_water": 485.79998779296875,
           "partial_exit_done": false,
-          "rank": 4
+          "rank": 6
         },
         "PAYX": {
           "ticker": "PAYX",
           "shares": 10.0,
           "avg_price": 115.16755561065673,
           "entry_date": "2026-08-04",
-          "bars_held": 68,
+          "bars_held": 69,
           "cost_basis": 1152.6755561065675,
           "high_water": 127.04000091552734,
           "partial_exit_done": false,
-          "rank": 6
+          "rank": 8
         },
         "ALNY": {
           "ticker": "ALNY",
           "shares": 7.0,
           "avg_price": 159.01947244262695,
           "entry_date": "2026-11-03",
-          "bars_held": 27,
+          "bars_held": 28,
           "cost_basis": 1114.1363070983887,
           "high_water": 179.5500030517578,
           "partial_exit_done": false,
-          "rank": 3
+          "rank": 4
         },
         "LRCX": {
           "ticker": "LRCX",
           "shares": 4.0,
           "avg_price": 235.13751427459715,
           "entry_date": "2026-11-03",
-          "bars_held": 27,
+          "bars_held": 28,
           "cost_basis": 941.5500570983886,
           "high_water": 235.8800048828125,
           "partial_exit_done": false,
@@ -12180,7 +12283,7 @@
           "shares": 1.0,
           "avg_price": 860.3599576721191,
           "entry_date": "2026-11-03",
-          "bars_held": 27,
+          "bars_held": 28,
           "cost_basis": 861.3599576721191,
           "high_water": 860.3599576721191,
           "partial_exit_done": false,
@@ -12191,18 +12294,18 @@
           "shares": 14.0,
           "avg_price": 76.54324975204467,
           "entry_date": "2026-11-03",
-          "bars_held": 27,
+          "bars_held": 28,
           "cost_basis": 1072.6054965286255,
           "high_water": 80.19000244140625,
           "partial_exit_done": false,
-          "rank": 5
+          "rank": 7
         },
         "INTU": {
           "ticker": "INTU",
           "shares": 3.0,
           "avg_price": 268.9343877868652,
           "entry_date": "2026-12-03",
-          "bars_held": 11,
+          "bars_held": 12,
           "cost_basis": 807.8031633605956,
           "high_water": 284.44000244140625,
           "partial_exit_done": false,
@@ -12213,18 +12316,18 @@
           "shares": 3.0,
           "avg_price": 305.1525,
           "entry_date": "2026-12-03",
-          "bars_held": 11,
+          "bars_held": 12,
           "cost_basis": 916.4575,
           "high_water": 330.5799865722656,
           "partial_exit_done": false,
-          "rank": 7
+          "rank": 9
         },
         "NVDA": {
           "ticker": "NVDA",
           "shares": 7.0,
           "avg_price": 146.19305511474607,
           "entry_date": "2026-12-03",
-          "bars_held": 11,
+          "bars_held": 12,
           "cost_basis": 1024.3513858032225,
           "high_water": 150.57000732421875,
           "partial_exit_done": false,
@@ -12620,6 +12723,10 @@
         [
           "2026-12-17",
           9946.71722624779
+        ],
+        [
+          "2026-12-21",
+          9973.017305593494
         ]
       ],
       "cash_history": [
@@ -13010,6 +13117,10 @@
         [
           "2026-12-17",
           413.89726469993866
+        ],
+        [
+          "2026-12-21",
+          413.89726469993866
         ]
       ],
       "stats": {
@@ -13022,10 +13133,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9586.1,
       "realized_pnl": 858.64,
-      "monthly_pace": 388.54,
+      "monthly_pace": 401.14,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "swing_100": {
       "portfolio_id": "swing_100",
@@ -13038,7 +13149,7 @@
           "shares": 1.0,
           "avg_price": 45.712843626022334,
           "entry_date": "2026-12-17",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 46.16997162602233,
           "high_water": 45.712843626022334,
           "partial_exit_done": false
@@ -13046,27 +13157,11 @@
       },
       "pending_orders": [
         {
-          "ticker": "CCI",
+          "ticker": "VST",
           "side": "BUY",
-          "reason": "פריצה #2 +0.4% מעל הרף, RSI 62",
-          "rank": 2,
-          "price": 88.11,
-          "qty": 0
-        },
-        {
-          "ticker": "KMX",
-          "side": "BUY",
-          "reason": "פריצה #1 +7.0% מעל הרף, RSI 62",
+          "reason": "פריצה #1 +6.5% מעל הרף, RSI 65",
           "rank": 1,
-          "price": 56.29,
-          "qty": 0
-        },
-        {
-          "ticker": "RVTY",
-          "side": "BUY",
-          "reason": "פריצה #3 +0.0% מעל הרף, RSI 57",
-          "rank": 3,
-          "price": 157.59,
+          "price": 148.9,
           "qty": 0
         }
       ],
@@ -13454,6 +13549,10 @@
         [
           "2026-12-17",
           74.20370499588408
+        ],
+        [
+          "2026-12-21",
+          74.40370575882353
         ]
       ],
       "cash_history": [
@@ -13840,6 +13939,10 @@
         [
           "2026-12-17",
           28.86370484329619
+        ],
+        [
+          "2026-12-21",
+          28.86370484329619
         ]
       ],
       "stats": {
@@ -13849,13 +13952,13 @@
         "gross_loss": 32.61877362199776
       },
       "fees_paid_total": 18.072661000000004,
-      "cash_change_today": -21.3,
+      "cash_change_today": 0.0,
       "cash_change_since_inception": -71.14,
       "realized_pnl": -24.97,
-      "monthly_pace": -7.14,
+      "monthly_pace": -6.27,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "swing_10k": {
       "portfolio_id": "swing_10k",
@@ -13868,7 +13971,7 @@
           "shares": 23.0,
           "avg_price": 73.02649286270142,
           "entry_date": "2026-12-03",
-          "bars_held": 11,
+          "bars_held": 12,
           "cost_basis": 1680.6093358421326,
           "high_water": 73.02649286270142,
           "partial_exit_done": false
@@ -13878,9 +13981,9 @@
           "shares": 2.0,
           "avg_price": 687.903777557373,
           "entry_date": "2026-12-14",
-          "bars_held": 4,
+          "bars_held": 5,
           "cost_basis": 1376.807555114746,
-          "high_water": 703.7999877929688,
+          "high_water": 722.489990234375,
           "partial_exit_done": false
         },
         "AMT": {
@@ -13888,9 +13991,9 @@
           "shares": 8.0,
           "avg_price": 193.62676377868652,
           "entry_date": "2026-12-17",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 1550.0141102294922,
-          "high_water": 196.1300048828125,
+          "high_water": 199.07000732421875,
           "partial_exit_done": false
         },
         "BSX": {
@@ -13898,7 +14001,7 @@
           "shares": 36.0,
           "avg_price": 45.712843626022334,
           "entry_date": "2026-12-17",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 1646.662370536804,
           "high_water": 45.712843626022334,
           "partial_exit_done": false
@@ -13908,9 +14011,9 @@
           "shares": 5.0,
           "avg_price": 291.14549999999997,
           "entry_date": "2026-12-17",
-          "bars_held": 1,
+          "bars_held": 2,
           "cost_basis": 1456.7275,
-          "high_water": 308.0,
+          "high_water": 311.4599914550781,
           "partial_exit_done": false
         }
       },
@@ -14299,6 +14402,10 @@
         [
           "2026-12-17",
           8077.365226779953
+        ],
+        [
+          "2026-12-21",
+          8162.765235935227
         ]
       ],
       "cash_history": [
@@ -14685,6 +14792,10 @@
         [
           "2026-12-17",
           249.71525577165244
+        ],
+        [
+          "2026-12-21",
+          249.71525577165244
         ]
       ],
       "stats": {
@@ -14694,13 +14805,13 @@
         "gross_loss": 3497.427260976784
       },
       "fees_paid_total": 135.5,
-      "cash_change_today": 149.31,
+      "cash_change_today": 0.0,
       "cash_change_since_inception": -9750.28,
       "realized_pnl": -2039.46,
-      "monthly_pace": -313.31,
+      "monthly_pace": -151.26,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "pullback_100": {
       "portfolio_id": "pullback_100",
@@ -14713,7 +14824,7 @@
           "shares": 1.0,
           "avg_price": 72.83640305328369,
           "entry_date": "2026-11-05",
-          "bars_held": 25,
+          "bars_held": 26,
           "cost_basis": 73.56476705328369,
           "high_water": 72.98999786376953,
           "partial_exit_done": false
@@ -14721,35 +14832,35 @@
       },
       "pending_orders": [
         {
-          "ticker": "CRL",
+          "ticker": "BDX",
           "side": "BUY",
-          "reason": "משיכה #2 — חוזק יחסי 99% · מרחק מממוצע 50 +1.9%",
+          "reason": "משיכה #2 — חוזק יחסי 96% · מרחק מממוצע 50 +0.5%",
           "rank": 2,
-          "price": 341.09,
+          "price": 207.25,
           "qty": 0
         },
         {
-          "ticker": "EPAM",
+          "ticker": "MTD",
           "side": "BUY",
-          "reason": "משיכה #1 — חוזק יחסי 100% · מרחק מממוצע 50 +1.4%",
-          "rank": 1,
-          "price": 149.23,
+          "reason": "משיכה #3 — חוזק יחסי 96% · מרחק מממוצע 50 -0.1%",
+          "rank": 3,
+          "price": 1683.13,
           "qty": 0
         },
         {
           "ticker": "PTC",
           "side": "BUY",
-          "reason": "משיכה #3 — חוזק יחסי 99% · מרחק מממוצע 50 +0.7%",
-          "rank": 3,
-          "price": 196.69,
+          "reason": "משיכה #1 — חוזק יחסי 99% · מרחק מממוצע 50 +0.6%",
+          "rank": 1,
+          "price": 196.57,
           "qty": 0
         },
         {
-          "ticker": "RVTY",
+          "ticker": "TYL",
           "side": "BUY",
-          "reason": "משיכה #4 — חוזק יחסי 98% · מרחק מממוצע 50 +1.9%",
+          "reason": "משיכה #4 — חוזק יחסי 95% · מרחק מממוצע 50 +0.7%",
           "rank": 4,
-          "price": 157.59,
+          "price": 404.27,
           "qty": 0
         }
       ],
@@ -15081,6 +15192,10 @@
         [
           "2026-12-17",
           87.55600466110235
+        ],
+        [
+          "2026-12-21",
+          87.55600466110235
         ]
       ],
       "cash_history": [
@@ -15411,6 +15526,10 @@
         [
           "2026-12-17",
           14.566006797332818
+        ],
+        [
+          "2026-12-21",
+          14.566006797332818
         ]
       ],
       "stats": {
@@ -15423,10 +15542,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -85.43,
       "realized_pnl": -11.87,
-      "monthly_pace": 0.33,
+      "monthly_pace": 0.31,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "pullback_10k": {
       "portfolio_id": "pullback_10k",
@@ -15439,9 +15558,9 @@
           "shares": 16.0,
           "avg_price": 172.94643061065673,
           "entry_date": "2026-11-18",
-          "bars_held": 16,
+          "bars_held": 17,
           "cost_basis": 2768.1428897705077,
-          "high_water": 185.19000244140625,
+          "high_water": 186.86000061035156,
           "partial_exit_done": false
         },
         "TECH": {
@@ -15449,7 +15568,7 @@
           "shares": 24.0,
           "avg_price": 72.79638213729858,
           "entry_date": "2026-11-19",
-          "bars_held": 15,
+          "bars_held": 16,
           "cost_basis": 1748.113171295166,
           "high_water": 72.98999786376953,
           "partial_exit_done": false
@@ -15459,7 +15578,7 @@
           "shares": 8.0,
           "avg_price": 196.2980969467163,
           "entry_date": "2026-12-11",
-          "bars_held": 5,
+          "bars_held": 6,
           "cost_basis": 1571.3847755737304,
           "high_water": 196.69000244140625,
           "partial_exit_done": false
@@ -15469,7 +15588,7 @@
           "shares": 10.0,
           "avg_price": 211.74581938934324,
           "entry_date": "2026-12-15",
-          "bars_held": 3,
+          "bars_held": 4,
           "cost_basis": 2118.4581938934325,
           "high_water": 211.74581938934324,
           "partial_exit_done": false
@@ -15479,9 +15598,9 @@
           "shares": 9.0,
           "avg_price": 231.39763867950438,
           "entry_date": "2026-12-15",
-          "bars_held": 3,
+          "bars_held": 4,
           "cost_basis": 2083.5787481155394,
-          "high_water": 242.0500030517578,
+          "high_water": 245.66000366210938,
           "partial_exit_done": false
         }
       },
@@ -15814,6 +15933,10 @@
         [
           "2026-12-17",
           10743.728757965098
+        ],
+        [
+          "2026-12-21",
+          10801.47874270631
         ]
       ],
       "cash_history": [
@@ -16144,6 +16267,10 @@
         [
           "2026-12-17",
           203.95869265748115
+        ],
+        [
+          "2026-12-21",
+          203.95869265748115
         ]
       ],
       "stats": {
@@ -16156,10 +16283,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9796.04,
       "realized_pnl": 493.64,
-      "monthly_pace": -197.95,
+      "monthly_pace": -89.43,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "twitter_track_100": {
       "portfolio_id": "twitter_track_100",
@@ -16172,7 +16299,7 @@
           "shares": 7.0,
           "avg_price": 4.354304368975907,
           "entry_date": "2026-06-30",
-          "bars_held": 92,
+          "bars_held": 93,
           "cost_basis": 30.784931235892568,
           "high_water": 5.429999828338623,
           "partial_exit_done": false
@@ -16182,7 +16309,7 @@
           "shares": 1.0,
           "avg_price": 18.32915969467163,
           "entry_date": "2026-07-01",
-          "bars_held": 91,
+          "bars_held": 92,
           "cost_basis": 18.512451694671633,
           "high_water": 23.260000228881836,
           "partial_exit_done": false
@@ -16565,6 +16692,10 @@
         [
           "2026-12-17",
           93.11173012679959
+        ],
+        [
+          "2026-12-21",
+          93.11172917312527
         ]
       ],
       "cash_history": [
@@ -16943,6 +17074,10 @@
         [
           "2026-12-17",
           55.49172952598476
+        ],
+        [
+          "2026-12-21",
+          55.49172952598476
         ]
       ],
       "stats": {
@@ -16955,10 +17090,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -44.51,
       "realized_pnl": 4.79,
-      "monthly_pace": 3.09,
+      "monthly_pace": 2.86,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "twitter_track_10k": {
       "portfolio_id": "twitter_track_10k",
@@ -16971,7 +17106,7 @@
           "shares": 504.0,
           "avg_price": 5.192595057249069,
           "entry_date": "2026-06-30",
-          "bars_held": 92,
+          "bars_held": 93,
           "cost_basis": 2619.587908853531,
           "high_water": 5.429999828338623,
           "partial_exit_done": false
@@ -16981,7 +17116,7 @@
           "shares": 24.0,
           "avg_price": 97.35865255737305,
           "entry_date": "2026-06-30",
-          "bars_held": 92,
+          "bars_held": 93,
           "cost_basis": 2337.0782496122474,
           "high_water": 158.17999267578125,
           "partial_exit_done": false
@@ -16991,7 +17126,7 @@
           "shares": 138.0,
           "avg_price": 18.32915969467163,
           "entry_date": "2026-07-01",
-          "bars_held": 91,
+          "bars_held": 92,
           "cost_basis": 2530.182279622927,
           "high_water": 23.260000228881836,
           "partial_exit_done": false
@@ -17001,9 +17136,9 @@
           "shares": 128.0,
           "avg_price": 20.29014068698883,
           "entry_date": "2026-07-02",
-          "bars_held": 90,
+          "bars_held": 91,
           "cost_basis": 2598.1380079345704,
-          "high_water": 32.970001220703125,
+          "high_water": 33.189998626708984,
           "partial_exit_done": false
         }
       },
@@ -17384,6 +17519,10 @@
         [
           "2026-12-17",
           9921.158272213459
+        ],
+        [
+          "2026-12-21",
+          9917.637752956867
         ]
       ],
       "cash_history": [
@@ -17762,6 +17901,10 @@
         [
           "2026-12-17",
           88.47806972932722
+        ],
+        [
+          "2026-12-21",
+          88.47806972932722
         ]
       ],
       "stats": {
@@ -17774,10 +17917,10 @@
       "cash_change_today": 0.0,
       "cash_change_since_inception": -9911.52,
       "realized_pnl": 173.46,
-      "monthly_pace": 1216.78,
+      "monthly_pace": 1117.49,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "combined_100": {
       "portfolio_id": "combined_100",
@@ -18162,6 +18305,10 @@
         [
           "2026-12-17",
           100.0
+        ],
+        [
+          "2026-12-21",
+          100.0
         ]
       ],
       "cash_history": [
@@ -18540,6 +18687,10 @@
         [
           "2026-12-17",
           100.0
+        ],
+        [
+          "2026-12-21",
+          100.0
         ]
       ],
       "stats": {
@@ -18556,24 +18707,24 @@
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     },
     "combined_10k": {
       "portfolio_id": "combined_10k",
       "strategy": "combined",
       "account_size": 10000.0,
-      "cash": 6980.49,
+      "cash": 7681.2101,
       "positions": {
         "A": {
           "ticker": "A",
           "shares": 1,
-          "avg_price": 185.19,
-          "entry_date": "2026-12-17",
+          "avg_price": 186.86,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 185.19,
-          "high_water": 185.19,
+          "cost_basis": 186.86,
+          "high_water": 186.86,
           "partial_exit_done": false,
-          "weight": 0.0185,
+          "weight": 0.0187,
           "sources": [
             "pullback"
           ]
@@ -18581,13 +18732,13 @@
         "ARDX": {
           "ticker": "ARDX",
           "shares": 46,
-          "avg_price": 3.2,
-          "entry_date": "2026-12-17",
+          "avg_price": 3.24,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 147.2,
-          "high_water": 3.2,
+          "cost_basis": 149.04,
+          "high_water": 3.24,
           "partial_exit_done": false,
-          "weight": 0.0147,
+          "weight": 0.0149,
           "sources": [
             "twitter_track"
           ]
@@ -18595,13 +18746,13 @@
         "BSX": {
           "ticker": "BSX",
           "shares": 4,
-          "avg_price": 45.34,
-          "entry_date": "2026-12-17",
+          "avg_price": 45.54,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 181.36,
-          "high_water": 45.34,
+          "cost_basis": 182.16,
+          "high_water": 45.54,
           "partial_exit_done": false,
-          "weight": 0.0181,
+          "weight": 0.0182,
           "sources": [
             "swing"
           ]
@@ -18609,13 +18760,13 @@
         "MGNI": {
           "ticker": "MGNI",
           "shares": 11,
-          "avg_price": 32.97,
-          "entry_date": "2026-12-17",
+          "avg_price": 33.19,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 362.67,
-          "high_water": 32.97,
+          "cost_basis": 365.09,
+          "high_water": 33.19,
           "partial_exit_done": false,
-          "weight": 0.0363,
+          "weight": 0.0365,
           "sources": [
             "twitter_track"
           ]
@@ -18623,13 +18774,13 @@
         "NOW": {
           "ticker": "NOW",
           "shares": 2,
-          "avg_price": 79.14,
-          "entry_date": "2026-12-17",
+          "avg_price": 78.59,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 158.28,
-          "high_water": 79.14,
+          "cost_basis": 157.18,
+          "high_water": 78.59,
           "partial_exit_done": false,
-          "weight": 0.0158,
+          "weight": 0.0157,
           "sources": [
             "twitter_track"
           ]
@@ -18637,13 +18788,13 @@
         "PGY": {
           "ticker": "PGY",
           "shares": 12,
-          "avg_price": 15.22,
-          "entry_date": "2026-12-17",
+          "avg_price": 14.94,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 182.64,
-          "high_water": 15.22,
+          "cost_basis": 179.28,
+          "high_water": 14.94,
           "partial_exit_done": false,
-          "weight": 0.0183,
+          "weight": 0.0179,
           "sources": [
             "twitter_track"
           ]
@@ -18651,37 +18802,36 @@
         "SE": {
           "ticker": "SE",
           "shares": 1,
-          "avg_price": 71.93,
-          "entry_date": "2026-12-17",
+          "avg_price": 75.74,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 71.93,
-          "high_water": 71.93,
+          "cost_basis": 75.74,
+          "high_water": 75.74,
           "partial_exit_done": false,
-          "weight": 0.0072,
+          "weight": 0.0076,
           "sources": [
             "screener_track"
           ]
         },
         "SPY": {
           "ticker": "SPY",
-          "shares": 2,
-          "avg_price": 719.14,
-          "entry_date": "2026-12-17",
+          "shares": 1,
+          "avg_price": 731.48,
+          "entry_date": "2026-12-21",
           "bars_held": 0,
-          "cost_basis": 1438.28,
-          "high_water": 719.14,
+          "cost_basis": 731.48,
+          "high_water": 731.48,
           "partial_exit_done": false,
-          "weight": 0.1438,
+          "weight": 0.0731,
           "sources": [
-            "benchmark",
-            "rsi2"
+            "benchmark"
           ]
         },
         "TECH": {
           "ticker": "TECH",
           "shares": 4,
           "avg_price": 72.99,
-          "entry_date": "2026-12-17",
+          "entry_date": "2026-12-21",
           "bars_held": 0,
           "cost_basis": 291.96,
           "high_water": 72.99,
@@ -19070,6 +19220,10 @@
         [
           "2026-12-17",
           10000.0
+        ],
+        [
+          "2026-12-21",
+          10000.0
         ]
       ],
       "cash_history": [
@@ -19448,6 +19602,10 @@
         [
           "2026-12-17",
           6980.49
+        ],
+        [
+          "2026-12-21",
+          7681.2101
         ]
       ],
       "stats": {
@@ -19457,14 +19615,14 @@
         "gross_loss": 0.0
       },
       "fees_paid_total": 0.0,
-      "cash_change_today": 260.47,
-      "cash_change_since_inception": -3019.51,
+      "cash_change_today": 700.72,
+      "cash_change_since_inception": -2318.79,
       "realized_pnl": 0.0,
       "derived": true,
       "monthly_pace": 0.0,
       "monthly_pace_status": "ok",
       "monthly_pace_note": "",
-      "pace_days": 12
+      "pace_days": 13
     }
   },
   "migrations": [
