@@ -1,5 +1,4 @@
 date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,equity_after,reason
-2026-08-24,pullback_10k,pullback,HPE,SELL,37.0,52.9735,1.0,3403.74,9824.04,לקיחת רווח +20%
 2026-08-24,pullback_10k,pullback,FTNT,BUY,22.0,152.7363,1.0,42.54,9806.62,משיכה #1 — חוזק יחסי 98% · מרחק מממוצע 50 +0.5%
 2026-08-25,momentum_scan_10k,momentum_scan,FTNT,BUY,9.0,152.9364,1.0,98.1,7458.81,"מילוי אמצע-חודש — דירוג #5, מומנטום 6-1 +96.3%"
 2026-08-25,leveraged_momentum_10k,leveraged_momentum,KORU,SELL,40.0,20.3298,1.0,858.97,7299.78,סטופ נגרר מותאם-תנודתיות — ירידה של 54.7% מהשיא (סף 50.0%)
@@ -299,3 +298,4 @@ date,portfolio_id,strategy,ticker,side,shares,fill_price,commission,cash_after,e
 2026-12-17,swing_10k,swing,AMT,BUY,8.0,193.6268,1.0,3353.11,8008.52,"פריצה #2 +2.1% מעל הרף, RSI 64"
 2026-12-17,swing_10k,swing,BSX,BUY,36.0,45.7128,1.0,1706.44,7994.09,"פריצה #3 +0.1% מעל הרף, RSI 58"
 2026-12-17,swing_10k,swing,JBL,BUY,5.0,291.1455,1.0,249.72,8077.37,"פריצה #1 +11.2% מעל הרף, RSI 65"
+2026-12-21,rsi2_10k,rsi2,SPY,SELL,14.0,730.9744,1.0,10352.43,10352.43,close>5SMA (719.14>701.32)
