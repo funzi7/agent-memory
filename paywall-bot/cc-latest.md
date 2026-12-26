@@ -1,130 +1,157 @@
-# paywall-bot handoff — 2026-11-08 UTC (SECURITY: Telegraph access tokens out of git — fixed, merged, rotated)
+# paywall-bot handoff — 2026-12-26 UTC (production health remediation, PR #126)
 
-## Headline
+## Final repository and review state
 
-The read-only security audit of 2026-11-07/08 found ONE committed real secret in this repository: both tenants'
-Telegraph access tokens, tracked as `state/telegraph_token.json` (TheMarker) and
-`state/techfeedil-telegraph-token.json` (Tech Feed IL), re-staged by every state commit, with a `createAccount`
-fallback whenever a file was missing. The owner approved the full fix (rotation included; NO history rewrite, NO
-force-push). It is **done**: code merged, both tokens rotated, both tenants publishing through the new secrets.
+- Project: `funzi7/paywall-bot` only. Branch `fix/production-health-remediation-20261226` is pushed at
+  **`58f83ebca11c104668fc482403c63c3f68a25a8e`**.
+- PR **#126** targets `main`, is open and not a draft, carries `no-automerge`, is cleanly mergeable, and is **not
+  merged**. Fetched `origin/main` remained `771709c779b688c6287c816a6a147d3e6400e9b7` at final verification.
+- Exact-head hosted CI passed: `test-message-format`, run **51924699139**. The trusted current-head review passed:
+  `check-codex-status` run/check **160541635111** and rerun Codex gate evaluator **51924697257** / job
+  **160541503067**, all on `58f83ebca11c104668fc482403c63c3f68a25a8e`.
+- A prior gate attempt exposed a real P2 about treating the logical `one3ft` family as a DNS suffix. The final head
+  separates logical failure families from exact transport authority, includes the regression, and the stale review
+  thread was resolved only after that fix was pushed. The final trusted gate rerun is green.
+- No production workflow was dispatched, no Telegram message/owner DM was sent, no Telegraph page was
+  created/edited, no Backfill ran, and no production state was manually edited. Nothing in this handoff claims
+  deployment: all PR #126 behavior remains unmerged.
 
-- **PR #120** (security fix) MERGED 2026-11-08T11:48:14Z as squash `98796d9328244d01178c4ccdb23895abb936fb70`.
-- **PR #121** (docs-only acceptance log) MERGED 2026-11-08T12:51:25Z as squash `720fdacb205313e344bea970c3b7fca0bcdfa0e9`.
-- **Both Telegraph tokens rotated** at 12:35Z with `revokeAccessToken`; the old values (still in git history by owner
-  instruction) are revoked and verified rejected (`ACCESS_TOKEN_INVALID`).
-- No token value or fingerprint is stored anywhere in the repository; this handoff carries none either.
+## Production audit evidence (read only)
 
-## FINAL STATE
+The exact observed TheMarker window ended `2026-12-26T07:07:33.137347Z`:
 
-- **`origin/main`:** `720fdacb205313e344bea970c3b7fca0bcdfa0e9` (the #121 squash on top of the #120 squash and the
-  bot's state commits). Canonical record: `docs/telegraph-token-secrets-20261108.md` (ADR + runbook + acceptance
-  log); `handoffs/CONTEXT.md` has the 2026-11-08 section at the top.
-- **Branches pushed:** `security/telegraph-token-secrets-20261108` (head `23eac3576e5b7213311f26bd34fa6537f5017a4c`,
-  merged by #120); `docs/telegraph-token-rotation-evidence-20261108` (head
-  `68985bc2d43285e64ef58a0b9b819aa880bbde34`, merged by #121); `docs/telegraph-tech-rotation-evidence-20261108`
-  (head **`fcd6263479d57387eb4d57d40634bf64b5fc8248`**, **PR #122**, docs-only, OPEN at handoff time with Codex review
-  requested — Merge Bot merges it once `check-codex-status` is green; it records the Tech post-rotation evidence
-  below). This is the task's final paywall-bot HEAD.
-- **Secrets (GitHub Actions, repository scope):** `TELEGRAPH_ACCESS_TOKEN` (TheMarker, Telegraph account `demarker`)
-  and `TECH_TELEGRAPH_ACCESS_TOKEN` (Tech Feed IL, account `techfeedil`), created 10:51Z with the then-current
-  values and updated 12:35:24Z / 12:35:31Z with the rotated ones (values always piped via stdin from a 0600 file,
-  never displayed). The rotated tokens also live on the owner's machine at `~/.config/paywall-bot/telegraph-<site>.token`
-  (0600, directory 0700).
-- **Local working copy:** clean; the legacy token files were deleted from the working copy at 12:48Z (revoked values;
-  both paths gitignored). Local pre-commit secret guard installed via `scripts/install_git_hooks.sh`.
+- **77 publications**, **101 pipeline-failure events**, **12 terminal failures**.
+- Publications: one3ft 60, direct 12, Jina four, smry one; 42 were premium.
+- Failure events: 65 retry bumps, 12 terminal, five outage probes, 19 outage parks. There was no send,
+  Telegraph, or process-crash failure in this slice.
+- one3ft: 154 attempts, 73 HTTP 503 and 81 HTTP 200; 60 complete publications and 21 partial results.
+- Jina: 143 attempts, one 401, seven 403, 135 HTTP 200; 60 premium talkback-contaminated, 62 short, nine too few
+  paragraphs, and four complete publications.
+- smry: 140 HTTP 200 responses; 136 had no body, three had two paragraphs, one produced a publication.
+- Wayback: 71 no-snapshot outcomes, seven partial, two 404, two 429.
+- Direct: 126 normal premium skips, five 403, 35 partial, 12 publications.
 
-## What changed (PR #120)
+Current TheMarker state at the audit point had `last_poll_at=2026-12-26T07:07:33.137347Z`, last successful
+publication `2026-12-25T23:06:11Z` through Jina, zero active deferred rows, 93 historical terminal rows, and no
+active extraction outage. The circuit breaker introduced earlier, the exact recovery identities, publication
+events, successful-send checkpointing, and PR #92 exact rolling-24-hour Health/accounting semantics were preserved.
 
-- `sites/*/config.yaml`: `telegraph.token_file` → `telegraph.token_env`. `core/telegraph_pub.py`: token from the
-  environment only (`_resolve_token`, `require_token`); `TelegraphTokenMissing` carries the variable NAME only; a
-  config with `token_file`, or a named tenant without `token_env`, is rejected (`TelegraphTokenConfigError`); the
-  file cache and the `createAccount` fallback are deleted. `publish_article` without a token → None with subreason
-  `telegraph_token_missing:<env>` (item stays deferred). `core/main.py` + `core/backfill.py` call `require_token()`
-  right after `set_site_context` (fail fast, like a missing Telegram variable; red run).
-- Source Health (Tech): `validate_telegraph_token(token_env)` → `missing_telegraph_token` (critical, red run with
-  the monitor's own urgent owner DM naming the secret; deliberately NOT bridged — a poll without the secret never
-  reaches the Runtime Ops bridge, Codex P2) / `invalid_telegraph_token` (critical, bridged owner action
-  `telegraph_token_invalid`; the DM names the secret, never a file, never "create a token").
-  `not_initialized` no longer exists. `RuntimeOpsSettings.telegraph_token_env` (no fallback to another tenant's name).
-- Workflows: the tenant secret goes only to the publishing/health steps (`poll.yml`, `poll-techfeedil.yml`, both
-  `backfill.yml` jobs, `source-health-techfeedil.yml`). `ci.yml`: `fetch-depth: 0` + `scripts/secret_guard.py`
-  (`--tree` always; `--range origin/<base>..HEAD` on PRs).
-- Prevention: token files untracked; `.gitignore` (`state/telegraph_token.json`, `state/techfeedil-telegraph-token.json`,
-  `state/*telegraph*token*`, `*.telegraph-token`); `scripts/commit_tenant_state.sh` lists no token path and exits 4
-  if one is staged; `scripts/secret_guard.py` (redacting: path, line, rule only; Telegraph/Telegram/Anthropic/OpenAI/
-  GitHub/Google/AWS/Slack/private-key rules; bare 60-hex is token-shaped); `scripts/install_git_hooks.sh`.
-- `tools/telegraph_token_tool.py` (`info` / `verify` / `rotate`): fingerprints only, tokens only in JSON POST bodies,
-  `--out` created 0600 outside the repo BEFORE the revoke, pre-flight → revoke → verify; revocation confirmed only by
-  an explicit Telegraph refusal; exit 5 when a lost revoke reply leaves the old token dead; short writes completed or
-  reported (exit 3).
-- Provider canary stubs `_resolve_token`; `tools/provider_pr_guard.py` forbids the new names in scout tests;
-  `tools/telegraph_page_doctor.py` diagnoses without a token and refuses repair without one.
+Latest inspected production runs were TheMarker Poll **51913241546**, Provider Canary **51913360616**, Quality
+Monitor **51913360555**, Tech Poll **51920919305**, Guardian **51911491067**, and Tech Source Health
+**51891782403**. GitHub Actions success was not treated as application health; state and decoded logs were the
+evidence.
 
-## Tests and validation (physically run)
+First-party inspection still found no complete authorized premium body in server HTML, JSON-LD, serialized page
+state, or a page-referenced endpoint. Public/live shapes can contain complete material and remain under their scoped
+validation. No teaser was accepted and no completeness threshold was weakened. No newly discovered authorized,
+complete, reliable free extraction provider passed admission.
 
-- Local: `python -m unittest discover` → **2955 OK** (three full runs, the last after the review fixes);
-  `python -m tests.test_message_format` passed; Node 21/21; `git diff --check` clean; `scripts/secret_guard.py
-  --tree/--staged` clean; every workflow YAML parses; every tracked `.sh` passes `bash -n`.
-- New suites: `tests/test_telegraph_token_secrets.py`, `tests/test_secret_guard.py`, `tests/test_telegraph_token_tool.py`.
-  Updated: `test_techfeedil`, `test_source_health`, `test_techfeedil_runtime_ops`, `test_techfeedil_source_health_recovery`,
-  `test_techfeedil_tenant_queue`, `test_runtime_ops_integration`, `test_provider_canary`, and every suite that stubbed
-  `_ensure_account` (now `_resolve_token`) or listed the token files as tracked state.
-- CI: the first PR head (`f513b3c`) failed only `git diff --exit-code -- state/` (one new test appended to the tracked
-  `state/errors.log`; fixed in `4d479db` with an isolated-log base class); every later head green; main CI
-  42477339972 green on `98796d9`; #121 CI green.
-- **Review:** Codex reviewed every #120 head: three P2 (rotation tool: lost `revokeAccessToken` reply reported as
-  "nothing revoked"; short `os.write` passing as "saved"; Source Health: `missing_telegraph_token` bridged to a path
-  the aborted poll never reaches) — each fixed in the next commit with tests, threads resolved; clean on `23eac35`;
-  #121 clean. Before the PR, an independent Claude Code (Opus) PR-style review of the staged diff: 0 P1, 1 P2 (the
-  lost-reply case), 7 P3 — fixed (except the deliberate JSON `getAccountInfo` body, live-verified). Not a Codex
-  fallback: Codex was available.
+## What PR #126 changes
 
-## Production evidence (READ-ONLY OBSERVED; manual dispatches are ordinary polls, the same the Guardian uses)
+### TheMarker quality and provider handling
 
-- The 12:00Z/12:17Z cron slots had not fired by 12:31Z, so both polls were dispatched by hand on `main` at 12:32Z
-  (old token values via the new secrets): Tech run 42480696596 success `posted=6` (six `telegraph_url` lines),
-  TheMarker run 42480699573 success `posted=4`, both `errors=0`, no `telegraph_token_missing`.
-- Rotation 12:35Z: `rotate` exit 0 for both tenants (new token verified on the same account — `demarker` 1393 pages,
-  `techfeedil` 2055 pages; old token `ACCESS_TOKEN_INVALID`); no poll in progress during the ~6 s windows.
-- Post-rotation dispatches 12:36Z: TheMarker run 42481015849 success `posted=1` with a `telegraph_url` → a real page
-  created with the rotated token; Tech run 42481012853 success `posted=0` (nothing new; the startup gate found the
-  rotated secret).
-- The 13:17Z Tech cron slot had not fired by 13:31Z, so the Tech poll was dispatched by hand once more at 13:31Z:
-  run 42485383691 success `posted=6` with six `telegraph_url` lines, `errors=0` — Tech Feed IL proven on the rotated
-  token. Both tenants publish on the new secrets; the bot's own state commits after these runs landed on `main` as usual.
+- Issue #50's malformed Jina image/video Markdown is filtered structurally, including titled and nested-alt
+  wrappers, without dropping a valid same-block lede. An ordinary editorial mention of “Cloudflare Ray ID” is no
+  longer mistaken for an interstitial; only interstitial-shaped headings trigger publisher parking.
+- Provider discovery is deterministic and zero-paid-AI: public repository/directory metadata can yield bounded,
+  deduplicated, cached, provenance-bearing leads, but unapproved leads remain metadata only. The live read-only
+  smoke made three searches plus one directory request, produced 28 maintained deduplicated leads, and approved
+  zero. “No candidate” is not reported as extraction success.
+- No repository is downloaded/executed, no untrusted package is installed, and no article body goes to an AI
+  service. Anthropic/OpenAI credentials are unnecessary for the free path. The conditional paid OpenAI path was not
+  needed, was not enabled, and no paid request, credit, or subscription assumption was made. ABurakk/adaptyteam
+  paywall-expert was correctly rejected as a subscription-pricing skill, not an extractor.
+- Candidate manifests retain strict sanitization, `safe_http`, SSRF/DNS checks, identity validation, pre-probe,
+  latency limits, canary/promotion/demotion, single-flight, three-evaluations-plus-eight-hours outage trigger, and
+  24-hour cooldown. Redirects are constrained to exact reviewed endpoint hosts; only the configured
+  `www.removepaywall.com`/apex pair is allowed. A declared logical failure domain must match the expected family
+  before any request. Manual probing stops that candidate after its first 429/451 while later candidate names can
+  continue.
+- Telegraph final-tree and serialization validation failures are content rejects and block promotion, including
+  legacy structured `telegraph_dry_run` reason forms. No source body is persisted in discovery/outage metadata.
+- PR #118's paid Claude scout architecture is **SUPERSEDED architecturally** by the free deterministic path but the
+  historical draft PR remains untouched and open.
 
-## DONE / PENDING / SUPERSEDED (reconciled; repo: CONTEXT 2026-11-08 section, doc §4)
+### Tech Feed IL and runtime operations
 
-- **DONE:** #120 merged; #121 merged; secrets created and rotated; both tenants observed publishing through the
-  secrets before the rotation; TheMarker observed publishing with the rotated token; old tokens verified revoked;
-  local legacy files deleted; CONTEXT §6 backlog item S-1 ("move the Telegraph token files out of the repository")
-  closed; the README no longer claims account creation on first publish.
-- **PENDING:** PR #122 (docs-only, the last evidence row) merging via Merge Bot after Codex; GitHub secret scanning /
-  push protection for the private repository (not readable with this session's token; owner decision); the same
-  env-only treatment for any future tenant (enforced by `configure`). The cron lag seen today (the 12:00Z, 12:17Z
-  and 13:17Z slots had not fired when checked) is pre-existing GitHub-schedule behavior, not changed by this task;
-  the Guardian's self-heal covers Tech as before.
-- **SUPERSEDED (engineering, security-driven):** "the Telegraph account is created on the first publish and its token
-  cached in `state/`" and the Source Health `not_initialized` state. Old token blobs remain in history by owner
-  instruction (no rewrite); they are neutralized by revocation — a future history scan will still find them (dead).
-- Unrelated, noticed: PR #116 (docs, DRAFT, `no-automerge`) and PR #118 (`dot/scout-standalone-cli-credits`, another
-  agent's work) are still open; untouched.
+- Every configured publisher was rechecked for discovery separately from extraction. Walla's current official feed
+  and page shape are supported. The parser iterates summary candidates in priority order, requires a structurally
+  proven descendant body, and confines fallback hero/caption data to that verified body; current and legacy
+  decoy-first fixtures prevent a summary card from hiding or contaminating the real article. Explicit `og:image`
+  remains authoritative.
+- N12 category discovery accepts the exact known inert Radware bootstrap while a same-script challenge marker still
+  blocks. Direct 401/403 plus a true Jina Cloudflare interstitial uses the existing per-publisher cooldown with zero
+  retry burn. Generic incomplete articles remain item-specific. Gadgety and The Verifier feed bodies were not
+  promoted as unproven shortcuts. HWzone, TGspot and other tenant policies, freshness tiers, relevance filtering,
+  attribution, deduplication, native-Telegram rules, publication accounting, and Telegraph channel-author behavior
+  remain unchanged.
+- Current official read-only evidence: Walla's direct feed returned 30 current rows; N12 category discovery returned
+  18 trusted rows. Telegram/Telegraph authentication checks passed in the inspected Source Health run. Guardian was
+  healthy and quiet. No test message was published.
 
-## Process notes
+### Shared automation-core
 
-- Subagents (Opus): two implementation subagents for independent modules (secret guard + hook installer; rotation
-  tool) and one independent reviewer. Main thread (Fable) did the core/security-sensitive edits, the rotation and the
-  verification. Shell budget respected (one CI waiter at a time; background one-shot checks instead of polling).
-- No token value ever entered a shell argument, a log, a transcript or a document: the audit scanner, the token
-  tool and all evidence use sha256[:10] fingerprints or identity fields only; the secrets were piped via stdin.
-- Local side effect, fixed and disclosed: the test suite appended lines to the tracked `state/errors.log` in the
-  working copy (one new test at first, since fixed); never committed; the file was rewritten from `HEAD` content
-  (no reset/restore/stash was used anywhere).
+- Shared gate/CI Doctor defects were fixed centrally in `funzi7/automation-core`, not worked around in this
+  consumer. PR **#60**, branch `fix/exact-head-and-ci-doctor-20261226`, is open, unmerged, cleanly mergeable,
+  `no-automerge`, and pushed at **`6b9a11c61450d168f68f2ab891a5d313b7f60841`**. Exact hosted validation and
+  trusted `check-codex-status` are green.
+- The central changes cover edited-summary trusted evidence, completed-unresolved precedence, strict-sync review
+  bypasses, and CI Doctor filtering for jobs that never started application work. Canonical consumer synchronization
+  remains pending until the central PR is authorized and merged.
+- paywall-bot PR #107 remains open and unstable at `fe8dfad82c77917936386e6d4b25f5fac54605f8`; it was not
+  falsely declared fixed or closed. Draft PR #116 remains open at `1d7881d3b3d4c28c506d39d95c34959fc2249425`.
+  Draft PR #118 remains open at `6a75604c7e2f2b30bcdc38ba35210f67d4895d4b`. Open CI Doctor evidence was
+  preserved rather than closed when application steps had not run.
 
-## Next steps (owner)
+## Validation actually executed
 
-1. Nothing is required for publishing to keep working: both tenants run on the rotated secrets.
-2. Optional hardening: enable GitHub secret scanning + push protection for the private repository; run
-   `scripts/install_git_hooks.sh` in any other clone; keep `~/.config/paywall-bot/*.token` as the only local copies.
-3. Let Merge Bot land PR #122 (docs only). If a Telegraph token ever needs rotating again, follow
-   `docs/telegraph-token-secrets-20261108.md` §3 — never create a new account, never store a token in the repo.
+Final `58f83ebca11c104668fc482403c63c3f68a25a8e` tree:
+
+- `.venv/bin/python -m tests.test_message_format` — passed.
+- `.venv/bin/python -m unittest discover -v` — **2,995 tests passed** in 222.721 seconds.
+- `.venv/bin/python -m compileall -q .` — passed.
+- `.venv/bin/python -m compileall core sites tests` — passed.
+- `node --check tools/codex_gate_logic.js` — passed.
+- `node --test tests/test_codex_gate_logic.js` — 21/21 passed.
+- All 21 tracked workflow YAML files parsed; all four tracked CI shell scripts passed `bash -n`.
+- `scripts/secret_guard.py --tree` and `scripts/secret_guard.py --range origin/main..HEAD` — clean.
+- `git diff --check` — passed.
+- Tracked `state/` stayed byte-identical across tests and `git diff --exit-code origin/main -- state` passed.
+- Focused affected-area suites and independent reviews exercised Walla decoy ordering/media, N12 challenge edges,
+  Jina interstitial/editorial text, provider host/family isolation, rate limits, canary validation, malformed
+  manifests, and outage behavior. No unresolved P1/P2 remained on the final reviewed head.
+- Hosted exact-head results: CI run **51924699139** passed; trusted status **160541635111** passed; gate rerun
+  **51924697257** passed.
+
+## DONE / PENDING / SUPERSEDED
+
+- **DONE in the unmerged branch:** current evidence audit; genuine Walla/N12/Jina parser and classification fixes;
+  bounded deterministic discovery; provider security/rate-limit/canary fixes; regression coverage; production,
+  project-state, TODO, README, ADR/reliability and handoff documentation; exact-head CI and trusted review.
+- **PENDING:** owner-authorized merge of PR #126 and automation-core PR #60; canonical consumer sync after #60;
+  ordinary post-merge observation. No merge or deployment occurred in this task.
+- **SUPERSEDED:** the paid-Claude/credential-dependent scout design as the discovery default and any claim that a
+  missing candidate is a provider success. Paid OpenAI remains conditional, disabled, and unnecessary unless a
+  later owner-authorized decision changes the architecture.
+
+## Exact continuation instructions and remaining risks
+
+1. Do not merge automatically. Re-read exact PR heads, checks and unresolved threads before an owner-authorized
+   merge. PR #126 must remain at `58f83ebca11c104668fc482403c63c3f68a25a8e`; automation-core PR #60 at
+   `6b9a11c61450d168f68f2ab891a5d313b7f60841` unless a reviewed follow-up deliberately advances them.
+2. Merge central automation through its normal protected workflow first when authorized, then synchronize consumers
+   only through the canonical mechanism and rerun PR #103 regressions. Do not close PR #107 or CI Doctor findings
+   without current evidence.
+3. After PR #126 is authorized and merged, let normal scheduled polls be the first production application. Verify
+   Walla and N12 discovery/extraction independently, the first challenged Tech publisher cooldown/recovery, the next
+   Jina quality-monitor result, the first deterministic scout run and its honest no-candidate semantics, and normal
+   Guardian/Health quietness. Never dispatch a duplicate production poll as a smoke test.
+4. Provider availability remains external and volatile: one3ft 503s, Jina access/quality, smry `no_body`, and
+   Wayback misses can recur. The correct result is outage parking/retry neutrality and red health, not lower quality
+   gates or fabricated completeness. A future candidate still must pass the existing independent multi-shape canary
+   thresholds before promotion.
+5. Issue #50 remains open as the runtime-quality ledger even though its reproduced malformed Jina media class has
+   a structural fix. Continue observing real post-merge output before declaring the broad quality issue closed.
+
+Canonical repository records: `TODO.md`, `PROJECT_STATE.md`, `handoffs/CONTEXT.md`,
+`docs/production-health-remediation-20261226.md`, and the relevant TheMarker/Tech reliability documents.
