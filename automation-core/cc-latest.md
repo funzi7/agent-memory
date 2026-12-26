@@ -1,6 +1,117 @@
-# automation-core handoff — 2026-11-09 UTC (oauto GLM-audit verification round; PR #58 continued, `main` merged in)
+# automation-core handoff — 2026-12-26 UTC (CURRENT: exact-head evidence and CI Doctor remediation, PR #60 open)
 
-## Outcome
+## Current outcome
+
+- Repository: `funzi7/automation-core`.
+- Branch: `fix/exact-head-and-ci-doctor-20261226`.
+- Final pushed HEAD: `6b9a11c61450d168f68f2ab891a5d313b7f60841`.
+- PR: <https://github.com/funzi7/automation-core/pull/60>, open, targets `main`, carries `no-automerge`, not merged.
+- Baseline `origin/main`: `15e44e691485e6b6282bceb162b2c50ac6285ad2`.
+- Exact-head GitHub result: `validate-automation-core` SUCCESS and trusted
+  `check-codex-status` SUCCESS. The connector's completed state names the full
+  final SHA and reports no findings/unresolved findings.
+- No workflow was dispatched manually, no issue was closed, no consumer was
+  synchronized and no deployment is claimed.
+
+## What was fixed centrally
+
+- Edited trusted Codex summaries count as current activity but never renew a
+  quota notice. A completed exact-head state with unresolved findings vetoes
+  receipts, reactions and fallback, and its real P1/P2 text remains blocking.
+- Every bounded multiline state marker is parsed within its HTML comment; a
+  later clean marker cannot hide an unresolved marker.
+- Gate, both Merge Bot boundaries and watchdog no longer grant trusted syncs a
+  time-based review exemption. The administrator override remains explicit.
+- CI Doctor lists jobs and reads check annotations with the read-only job token.
+  It suppresses an issue/nudge only for positively confirmed pre-start hosted
+  runner or Actions-budget failures. Unknown, mixed and paginated annotation
+  evidence follows normal triage.
+- Source workflows and `.github` mirrors remain byte-identical. The historical
+  paywall-bot #103 fixture passes only with genuine structured fallback
+  evidence; its one-time owner decision is not a policy exception.
+
+## Evidence and validation
+
+- Read-only paywall-bot PR #107 audit: completed current-head state still had
+  unresolved findings; 11 unresolved threads were observed, seven on its
+  current head. The old consumer sync was not modified locally.
+- Eight open CI Doctor issues (#86, #90, #91, #117, #119, #123, #124, #125)
+  were confirmed as pre-start hosted-runner/budget cases; they remain open.
+- Independent review reproduced three P2 variants (multiline markers, severity
+  binding and omitted mirror evidence); all were fixed and regression-tested.
+- Local `bash scripts/validate.sh`: 184/184 Node tests, all 59 embedded
+  github-script blocks, all eight workflow mirror pairs, actionlint, YAML/JSON
+  and diff checks passed.
+- Exact-head hosted validation and trusted current-head review are green.
+- Unrelated `launchers/oauto/__pycache__/oauto-policy.cpython-313.pyc` remained
+  untracked and untouched.
+
+## Continuation
+
+1. Do not merge PR #60 automatically. The owner/repository policy decides the merge.
+2. After an authorized merge, run the canonical automation sync. paywall-bot
+   PR #107 is still stale/blocked and must receive the central changes through
+   that mechanism, then pass its own exact-head CI and trusted review.
+3. Do not close the existing CI Doctor issues merely because the new filter is
+   proposed; verify behavior on later real runs first.
+4. Keep Claude/OpenAI fallbacks disabled unless their existing policy, quota and
+   owner-authorization requirements are independently satisfied.
+
+## Preserved pre-existing unfinalized historical draft
+
+The material below was already present as unrelated local work before the
+2026-12-26 task. It is preserved verbatim for recovery and is not current
+deployment truth; any `FILL-*` placeholder belongs to that older draft.
+
+# automation-core handoff — 2026-11-09 UTC (oauto: Codex P1 on 3833718 fixed; owner-approved PR review mode added; PR #58 continued)
+
+## Continuation 2026-11-09 10:40Z — (this section supersedes the "Review and gate state" below for the final head)
+
+- Preflight: HEAD `3833718` == origin, worktree clean; no concurrent automation-core writer; `gh` authenticated
+  as the owner; `realpath -z` available (coreutils 9.7). A second Codex pass on `3833718` (08:34Z) had posted
+  one P1 (gate back to `🔴`): command substitution around `realpath -m` stripped trailing newline bytes of an
+  in-repository name reached through an outside alias, so the deleted real file was not excluded.
+- Codex P1 #11 fixed in `1e6fbd0`: `resolve_outside` runs `realpath -z -m` into a temp file and reads it with
+  `IFS= read -r -d ''` (failure/empty → fail closed); audit: every other pathname in the traversal already
+  NUL-delimited. Reproduced first on the old launcher (token in preflight), fixed launcher excludes `"b.cfg\n"`;
+  tests: LF through the absolute-alias and `..` branches, double LF, tab+space, backslash+quote (refused by the
+  glob-metacharacter rule), non-ASCII, nested alias → link → `"c.cfg\n"` chain (git shown to load each file).
+- Zen terms re-checked 2026-11-09 (https://opencode.ai/docs/zen/): GLM-5.3-Flash Free and DeepSeek V4.1 Flash
+  Free "provider follows a zero-retention policy and does not use your data for model training", both Free, not
+  among the Privacy exceptions.
+- OWNER-APPROVED OPTION 1 implemented in `425e6ee` (Opus implementer, planner-reviewed): default `oauto <repo>`
+  byte-for-byte unchanged (test against `1e6fbd0`); new `oauto <repo> pr` (+ `deepseek`, `--check`, leading
+  tokens via `ai-launch`) identifies the branch's open PR through one read-only `gh api` call outside the model
+  (origin URL on stdin only; scrubbed env; `pr-select` validates: one PR, same-repo head == local HEAD, base in
+  this repo, present locally as unambiguous `origin/<base>` with a merge base; 21+ fail-closed cases; no
+  fetch/checkout/ref change — asserted), then runs the unchanged pipeline with `base = origin/<base>` (PR header
+  lines, PR-titled delta with `--stat` first, uncommitted changes separate, re-check that HEAD/base did not move,
+  Mode banner, PR-specific prompt). Real check: clone at PR #58's head → `origin/main`, merge base `15e44e6`,
+  17 files (+8400/−22) identical to `gh pr view 58`; this checkout with an unpushed commit → fail-closed "push
+  or pull first" (correct); default `--check` unchanged.
+- Independent Opus security review of the complete task diff (`3833718..425e6ee`): 1 P1 / 1 P2 / 4 P3, each
+  reproduced on the committed code before a change, all fixed. P1 (pre-existing; `e01de32`): `git ls-tree <rev>
+  -- <path>` read a leading `:` in a committed included config's name (`:inc.cfg`) as pathspec magic, so the
+  tree walk never found it and the chain below it was lost (both deleted → `nested.cfg`'s removed credential in
+  the preflight; git itself shown to load it); fixed with `":(literal)<path>"`; the visited keys of the history
+  traversal carry the entry's length so `|` in a path cannot collide two (entry, context) pairs (P3). P2
+  (`1b62929`): `gh api` rewrites `:owner|:repo|:branch|{word}` inside an endpoint and fills them by running git
+  in its working directory (the reviewed repository, unhardened) — `head=<owner>:branch-x` reached GitHub as
+  `head=funzi7branch-x-x` (reproduced with the real gh; still fail-closed, but as a misleading "ambiguous");
+  fixed: `pr-query` sends `head=<owner>%3A<branch>` and refuses any endpoint still holding `:`, `{` or `}`;
+  the launcher resolves gh to an absolute path and calls it from `/` (GitHub shown to honour `%3A`: the real
+  call returned exactly PR #58; gh ran git zero times in the repository). P3s (`1b62929`): `gh_error_summary`
+  now redacts URL user-info (`x-access-token:…@`, `user:pass@`) and the value after bearer/token/basic in any
+  case after whitespace, `:` or `=` (JSON quotes included); PR-mode diffs name the verified base commit
+  (`base=$pr_local_base`, `origin/<base>` only the displayed `base_label`; default-mode output byte-identical)
+  so a branch named `origin/<base>` planted mid-run cannot redirect the delta (race reproduced with a git
+  wrapper); README documents `oauto ./pr` for a repository literally named `pr`/`glm`/`deepseek`. Tests added
+  for each; `fake-gh` logs its cwd and refuses an endpoint gh would rewrite. Installed launcher refreshed
+  (backups `*-20261109-123455`), `install.sh --verify` clean. Targeted run on the final code: 16/16 (PR mode,
+  pr-query/pr-select, source shape, ai-launch parity, default byte-equivalence, review P1, Codex P1 #11).
+- Validation / review / final head: FILL-CONT-STATE
+
+## Outcome (round of 2026-11-08/09 up to `3833718`)
 
 PR <https://github.com/funzi7/automation-core/pull/58> (`claude/oauto-opencode-reviewer`) was continued, not
 replaced: `origin/main` `15e44e6` (PR #59, Codex Gate fail-closed) was merged into the branch with the three
