@@ -179,3 +179,61 @@ Prior free-source historical probes passed on VPS. Live US session coverage rema
 - DONE. Equity-only snapshot, full alerts with bold decision, two-fill fee range and META regression.
 - PENDING. Deploy targeted update and confirm live sample and Telegram appearance.
 - FUTURE. Refresh account list and compare realized fees to published estimates.
+
+## Project revision 24633c15a818ded3579f18097e75fff579bc324e
+# VPS review · 26 December 2026 ICT
+
+From authenticated Debian with this checkout current, run `bash vps_health.sh`. On the VPS with the reviewed file available, run `python3 -I -B vps_health.py`. Neither command installs code or changes alerts. The report aggregates the available seven-day journal for six scanners. Counts include repeated observations. Compare session coverage by day, actual last successful polls, SPY and QQQ samples, error cycles and fresh/requested totals. Journal retention and session breaks limit conclusions. The pilot may be suppressed by the unified marker.
+
+At 09:11 UTC the supplied VPS snapshot showed five issuer feeds OK, 12,695 listings and no failed units. Two Dec 24 stock cycles had 378 fresh quotes across 1,788 requests. One Moomoo cycle had six errors and the following one had none. Options discovery JSON was absent from the excerpt. Raw flow routes silently. No evidence here proves continuous availability or Telegram receipt.
+
+Local validation passed 256 tests and shell syntax checks. Five real Alpaca asset records were replayed through adapters. No direct SSH, live RSS or Telegram acceptance, deployment or agent-memory publication. Keep release blocked. Verify both repository heads and finalize memory from the authorized Debian environment before deployment. Record exact published revisions there with `git rev-parse HEAD`. Existing timers, filters and alert behavior remain unchanged.
+
+## Continuous service follow-up
+Local validation covers 262 tests, shell syntax, systemd unit verification and a replay of Ironflow NVDA contract bars without a book. No remote installation from the development host. The prior release hold remains until both heads are verified and VPS probes complete. The Debian entry point verified_rollout.sh uses only the designated memory finalizer. Run from a clean, synchronized checkout. On dependency drift, existing installation or missing prerequisites it stops. The installer takes a backup and tries to roll back changed files on failure. A missing feed can prevent acceptance even if the service is running. Inspect the latest journal before retry. Runtime state and Telegram deliveries cannot be rolled back.
+
+The live probe checks private getChat, the listings directory, calendar and at least one HIP-3 book with complete candles. No test message. Proof of actual delivery, full-universe coverage, option entitlements and overnight quotes outside the tested session remains pending. The session timers are checked but not replaced. The separate pilot remains disabled by the unified marker. Future work includes verifying timing across holidays, observed throughput, actual delivery and diagnosing Moomoo errors.
+
+The memory preflight checks only cheap-options-scanner, including untracked files. Unrelated changes are left to their owners. The project checkout still requires a clean worktree. Both remote heads are verified before SSH.
+
+## Post-install evidence, 26 Dec 2026 ICT
+Deployment and issuer plus HIP-3 checks passed. At 16:32:54 the SPCX watch was received. No entry or order. Timer report stopped on missing NRestarts after commit of the installation. This supersedes the earlier installation hold. 264 local tests cover optional counts and totals. Run verified_rollout.sh --health-only for a staged seven-unit report and atomic diagnostic replacement with backup. It never restarts scanners. Timer data, session coverage and overnight entitlement require separate evidence.
+
+## HIP-3 plan addition
+Confirmed the previous seven-service health report and both previous GitHub heads. Of 192 contract observations, 192 had fresh books and 51 had complete pairs. The health report issue is resolved. Outstanding issues include OPRA and SIP 403 responses, Moomoo errors, swing errors and unverified cash overnight access.
+270 local tests passed, including long/short rounding, ratio and cost checks, expiry, stale data and cash isolation. Replayed the supplied SPCX numbers with an illustrative close and size precision. New delivery and live installation pending. The incremental update checks the installed baseline and staged tests, probes live feeds, replaces only continuous_watch.py and restarts continuous-watch. Failed post-restart checks trigger rollback. A fresh paired sample with instrument precision verifies data, not an actual future alert. Review the next natural Telegram message. No test message or orders.
+
+## Free data rollout · 26 December 2026
+Prior HIP-3 deployment and seven fresh pairs with precision confirmed by operator. The prior 403s were entitlement probes. Historical scanner samples cannot attribute each Moomoo or swing error to an individual cause. The new report separates source failures from pacing, shows fallback counts, and counts discovery and quote checks separately.
+
+Local validation passed 280 tests and shell checks. Connector replay covered 35 SPY daily bars per feed, recovery from a truncated IEX fixture using real SIP history, six indicative quotes and 660 historical trade rows. A temporary installation with simulated systemd and network probes passed initial install and repeat install. A forced failure restored all baseline files. No direct SSH from this host.
+The phone entry point verifies both repositories and runs the tests again. The targeted installer checks baseline hashes and preserves backup files. It probes the installed adapters, records additional missing coverage explicitly, and restarts previously running scheduled units. It leaves continuous-watch running. Inspect FREE_FEED_CHECK, optional ADDITIONAL_FEED_COVERAGE_PENDING, FREE_SOURCE_FILES_AND_TIMERS_OK and the seven reports. Probe failure for core IEX history or indicative chain triggers rollback. No Telegram test. Cash and option freshness, actual errors and coverage changes require new in-session samples. Do not interpret old journal totals as current release evidence.
+
+### RedotPay continuous equity watch
+Prior free-source historical probes passed on VPS. Live US session coverage remains pending. Targeted rollout --redot-alerts checks old hash, staged tests, probe, restart and fresh invocation with 1–59 contracts and pricing metadata, rolling back on failed live check. Private sender isolated to avoid changing pinned shared dependencies. Confirm next organic Telegram display on device. No test messages or orders.
+
+### Net gate
+Confirmed previous RedotPay deploy from owner log, 59 universe, 6 priced. Run --net-rr on authenticated Debian. Check history_ok in probe, NET_RR_UPDATE_OK and next qualifying private message edit. No manual test messages sent. Failure of new history probe blocks installation. This version filters continuous equity derivatives only.
+# Scanner backlog · 2026-12-26
+- DONE. Validate RSS, retry truncated directory reads, distinguish halt attempts from success, test isolated packages and provide seven-day diagnostics.
+- SUPERSEDED. A running unit or empty crypto sample alone cannot establish ingestion.
+- PENDING. Check real option samples and Moomoo failures and verify extended cash feeds.
+- FUTURE. Measure unique symbol coverage and end-to-end alert latency over full sessions.
+- DONE. Continuous HIP-3 observations, extended cash quote and candle watch, Debian combined installer and invocation checks implemented.
+- DONE. Initial memory push, VPS deployment, issuer and HIP-3 probe confirmed. SPCX Telegram watch received.
+
+- DONE. Scope memory conflict detection to this scanner. Timer diagnostics and seven-unit VPS report confirmed.
+- DONE. HIP-3 manual scenario calculations, Hebrew formatting and targeted installer.
+- DONE. HIP-3 live precision probe. Next natural alert remains pending.
+- DONE. Free feed checks, historical fallback, quote refresh, pacing and failure breakdown implemented and tested locally.
+- PENDING. Check VPS adapter outputs and new session records for all four scheduled scanners. Investigate remaining permission errors without reclassifying delayed data as live.
+- FUTURE. Compare matched trading windows and unique ticker coverage after rollout.
+
+- SUPERSEDED. Unrestricted xyz US symbol matching for continuous alerts.
+- DONE. Equity-only snapshot, full alerts with bold decision, two-fill fee range and META regression.
+- DONE. Previous targeted RedotPay rollout and live sample confirmed. Prior visual check superseded by net gate.
+- FUTURE. Refresh account list and compare realized fees to published estimates.
+- SUPERSEDED. All-event HIP3 notices and midpoint range scenarios.
+- DONE. Technical retest, fee-adjusted reward gate, absolute Thai deadline and persistent edit retries.
+- PENDING. Net rollout, observe new history probe, real Telegram deadline and expiry edit.
+- FUTURE. Measure frequency, slippage, funding and realized outcomes out of sample.
