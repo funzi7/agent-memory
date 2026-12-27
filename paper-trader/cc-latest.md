@@ -1,3 +1,120 @@
+# paper-trader consumer handoff — 2026-12-27
+
+## Candidate and scope
+
+Codex, GPT-6 session, four independent read-only investigations including final QA.
+[PR #27](https://github.com/funzi7/paper-trader/pull/27) on
+`fix/screener-consumer-v2`, tracking `origin/fix/screener-consumer-v2`.
+Base `459ca1a0079cb99632b44f1e25fa38db358cd2e6`. Candidate
+`e12c714c1be414f012221a96ba19e0cfb5f559d0`. No merge, production dispatch,
+dashboard release, real trade, historical delivery or publisher change.
+The candidate protects the consumer. Live V2 authorization remains disabled.
+
+The local checkout was on an earlier November state. Fetched main and
+based a new branch on the current production commit. Preserved the six
+pre-existing Telegram changes in README, handoff, main, report, telegram
+and selftest outside both commits. Verified the original patch identity
+and an empty index. Do not discard these edits. The 26 changed files cover
+the reader, execution and portfolio guards, report, dashboard projection
+and preview, fixtures, tests, PR-only CI, ADR, README, acceptance, state,
+ledger and context. No production YAML, state, config or Daily changes.
+
+## Review and verification
+
+PR #25 was merged and the live held/pending CORE fix is present. Both
+KORU migration IDs are recorded. The prior August incident instructions
+below are historical. Daily was active, 24 portfolios were current through
+24 December. Do not replay or dispatch.
+
+* Reproduced a ten-holding liquidation target from missing or malformed
+  input, legacy trading without proper tracks, stale execution, disappearance
+  of an unpriced member and unverified queued fills before fixing them.
+* Exact proposed tree verified byte-for-byte. 759 selftest checks and 27
+  unit/integration tests passed. Synthetic dry run rendered the chart.
+  Diff checks and state/YAML hashes passed. Verified all four real data
+  copies with real bars and the 27 December legacy YAML. See the PR's
+  docs/acceptance.md. Both sizes retained all 14 pending screener orders
+  from Dec 1, with no screener fills, duplicate trades or sends. Checked
+  local reports, decisions and Chromium overview and detail pages, including
+  both derived portfolios. Public UI integration remains pending.
+* yfinance returned 540 of 553 symbols including all current held/pending
+  symbols. Thirteen soft misses. Stooq probe failed. TECH stopped on
+  Dec 1. Combined shows the last valuation as historical if unpriceable.
+  No change to independent trading strategies.
+* Independent Codex QA passed the final commit. The first connector review
+  reported a P2 on earnings-selected alternates when the cap is reduced.
+  Reproduced it, fixed it and added tests including the simultaneous sell
+  and alternate buy. The review thread was resolved after the fix.
+
+* Final [PR CI](https://github.com/funzi7/paper-trader/actions/runs/52138074785)
+  passed for the full candidate SHA. The [Codex connector review](https://github.com/funzi7/paper-trader/pull/27#issuecomment-8125018829)
+  reported that exact SHA as completed, no findings and none unresolved.
+  The repository exposes the consumer check and no separately named Codex
+  Gate status. No override, fallback or merge. PR #27 remains open.
+* Checkpoint 2026-12-27 16:34 UTC. HEAD and tracking matched GitHub.
+  Next work is the separate publisher phase and joint acceptance.
+
+## Contract for the quality-screener agent
+
+Read docs/screener-v2.md, docs/adr/001-screener-consumer.md and the exact
+tests/fixtures/screener_v2.yaml, screener_run.json and screener_receipt.json
+in PR #27. The current publisher was inspected read-only at
+`731facf48cd346eff35556763be0c185005779bc`. Run 52132712170.1 used source
+`a2e422160160ca69434cdf6f10c21519fb98d8ed`. All ten exports matched the
+annual-basis source rows and suspect rounded metrics. On 14 December
+a green empty scan left the Dec 6 file in place.
+
+1. Correct currency, P/S, PEG, precision and TTM provenance upstream.
+   Separate annual reporting from TTM. Exclude every candidate lacking
+   the valid required TTM inputs. Preserve the mixed Rule of 40 ranking,
+   soft leverage/ROIC/margin behavior, warnings and Track B exceptions.
+2. Emit a strict schema_version 2 mapping containing source
+   funzi7/quality-screener, run_id formatted as Actions id.attempt,
+   generated_at, expires_at, full source_commit equal to workflow head_sha,
+   validation_status, positions, picks and validation_summary. Require
+   unique ordered symbols with consecutive one-based rank, track A/B and
+   basis TTM. Publish at most ten. Counts are evaluated, passed, published,
+   track_a, track_b, ttm_complete and errors. No consumer financial math.
+3. VALIDATED requires eligible rows. VALIDATED_EMPTY and INVALID publish
+   no positions or picks. Neither liquidates. Freeze both sides and preserve
+   all instructions on uncertainty. Revalidate before fills and regeneration.
+   Membership, quote availability, status and actual monthly eligibility are
+   separate. Preserve sizing, T+1, whole shares, fees and CORE.
+4. Workflow 300108280 runs Sundays at 09:00 UTC. Expire at the next such
+   instant. Serialize publication on protected main, read back exact target
+   bytes and write paper-trader-receipt.json on publisher main. Bind target
+   funzi7/paper-trader@main:screener_picks.yaml, run_id, source_commit,
+   sha256 and result READBACK_OK. Failed writes or readbacks must fail
+   the run. Fresh independent authenticated GitHub evidence must confirm the
+   latest run and receipt even when old target bytes remain. A new failed
+   publication invalidates immediately. Prevent historical reruns.
+5. Test valid, empty, failed, skipped, stale, replay and interrupted transfer
+   cases across both repositories. Provision the independent read-only reader
+   only after joint approval. No joint V2 acceptance was claimed here.
+
+**SUPERSEDED — owner approved.** Legacy all-cash fallback, trusting stale
+files until a ten-day warning, positions-only metadata and skipping missing
+quotes as if membership changed are replaced by the contract above.
+Annual-as-TTM usage is disallowed. Producer implementation remains pending.
+
+## Future work, still pending
+
+- Deliver the status renderer to the maintained frontend under separate
+  approval. Investigate stale TECH and other independent market data.
+- Point-in-time reconstruction report without look-ahead for Nov 24, 25,
+  27 and 30 across all 24 portfolios. Confirmed missing in both histories.
+- Telegram HTML escaping, splitting, saved reports, receipts per part,
+  partial delivery and idempotent retries without recomputing trades.
+- Review draft PR #26 XFlux and free authorized X alternatives. No credits.
+- Separate runner, simulation, data, dashboard, publication and delivery status.
+- Explain QQQ SMA200 without bypassing it.
+- Performance, costs, drawdown, benchmark and out-of-sample audit.
+- Native read-only Android app with full history beyond 300 trades.
+
+---
+
+## Historical handoff retained for context
+
 # paper-trader — cc-latest handoff
 
 _Generated by a Claude Code session in the firewalled dev sandbox (offline `tests/selftest.py`
