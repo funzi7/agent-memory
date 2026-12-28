@@ -1,3 +1,105 @@
+# Paper Trader · P1 handoff · 28 December 2026
+
+## Scope and current head
+
+Codex, GPT-6 session with four independent Codex investigations and independent
+review. PR [27](https://github.com/funzi7/paper-trader/pull/27) remains open.
+Branch `fix/screener-consumer-v2` tracks origin at `7bb626749a101a2c45ad7456b23c860caaa131f3`.
+P0 was validated at `e12c714c1be414f012221a96ba19e0cfb5f559d0`. The six
+preserved local Telegram edits matched the saved P0 patch and were explicitly
+approved for P1. No unrelated files or historical state included.
+
+The PR contains the proposed Daily changes. No merge, workflow dispatch,
+paid requests, genuine Telegram send, historical delivery, live trading,
+dashboard deployment, quality-screener write or production activation.
+The public frontend is outside this scope. Previous instructions to keep
+the Telegram work out of P1 are **SUPERSEDED — owner approved**.
+
+## Verification and limitations
+
+**Private candidate checks passed. Physical release acceptance is blocked.**
+As of 06:16 UTC, [CI 52237618146](https://github.com/funzi7/paper-trader/actions/runs/52237618146)
+completed successfully on the exact pushed head. Independent Codex QA passed.
+The genuine GitHub Codex review requested in
+[8141208350](https://github.com/funzi7/paper-trader/pull/27#issuecomment-8141208350)
+completed on the same full SHA with no findings. Zero unresolved threads.
+The PR lists only the consumer CI check. No bypass, merge or separate
+deployment gate result is claimed. Auto-merge was off. Main remained
+`459ca1a0079cb99632b44f1e25fa38db358cd2e6`.
+
+Local global-queue run passed **776 self-checks** (759 baseline) and **69
+additional tests** (27 baseline), including isolated loopback HTTP, receipt
+persistence faults and recovery. Synthetic preview, archive repeat, 5×2
+real-data exercises, all 16 local Chromium views and git diff checks passed.
+The four production state files plus the screener YAML retained their
+starting SHA-256 hashes. Separate news probes returned two eligible items
+each for SPY and QQQ and none for TECH. No paid account or historical send.
+
+Two hosted P2 findings were fixed and their threads resolved. The
+`11a8c17` review led to `a6bda0d`, which clears obsolete flags for
+recovered same-session quotes in both sizes and derived snapshots. The
+`a6bda0d` review led to the final exchange-time correction. Evidence must
+exist by 09:30 New York for fills and the actual scheduled NYSE close for
+signals, including 13:00 early closes. Closed or unknown sessions cannot
+authorize V2. This supersedes any fixed 16:00 historical reference below.
+Live verified publication is still disabled.
+
+The first P1 commit was `ec01deb5480b0bc4ac67313b387ec0ecf9522173`.
+CI 52234183786 and Codex passed. Independent inspection found a same-date
+legacy display issue. The follow-up also distinguishes unknown history
+counts from zero. Early tests caught an omitted guru cohort, stale combined
+logging that assumed a weight, and an incomplete serializer fixture.
+
+* The private delivery journal saves the Hebrew HTML and chart, records
+  ordered part attempts, receipt IDs and status. Push an intent before
+  submitting, then persist the result before proceeding. Any ambiguous
+  outcome blocks automatic retry. No exactly-once claim. Never retry from
+  an old checkout. Read docs/telegram.md before any operator action.
+* No runner started on November 24, 25, 26, 27 or 30 because of the Actions
+  budget. Thanksgiving was closed. Four sessions and 96 portfolio-days
+  are absent. December 2 and 18 are also absent. No historical edits.
+  The pinned report derives 38 cash and 23 equity constraints conditional
+  on successful runs. As-of prices, adjustments, earnings, social and other
+  decision inputs are missing. No verified full return or trade replay.
+* Four report incidents showed HTTPError after saved state and dashboard
+  uploads. December 15 had eight actual simulated fills. Prior logs cannot
+  confirm the error body, part number or partial delivery.
+* Live yfinance probes returned 31 current series and one stale TECH mark.
+  The Nasdaq merger notice confirms the final December 1 trade. Stooq
+  returned 404 for TECH and a QQQ control. No invented settlement. QQQ was 680.84 on
+  December 24 versus SMA200 686.63, an intentional OFF for both strategies.
+* Five private snapshot copies were run twice. No duplicate fills or sends,
+  no trading on the rejected December 27 legacy file, no historical rewrite.
+  Chromium checked desktop and phone RTL previews using copied assets.
+  Simulated historical exercises with later bars are independent of the
+  strict November reconstruction. Original state and YAML hashes unchanged.
+* The social reader is discontinued. Archived 402/410 errors reproduced
+  offline. XFlux diagnostics and free probes did not establish a continuous,
+  attributable feed for the original account. No replacement or paid key.
+  Degraded social execution retains held and queued state without new orders.
+* See docs/acceptance.md, docs/operations.md, docs/incidents.md,
+  docs/reconstruction.md, docs/providers.md and ADR 002 in the private
+  project for scope, tests, snapshots and remaining constraints.
+
+## Pending and future work
+
+Do not deploy or send on this evidence. Any real Telegram canary, historical
+retry or uncertain-send reconciliation requires explicit approval. Validate
+the workflow and public dashboard separately. Resolve the TECH merger only
+with approved accounting. Preserve the gap audit and seek point-in-time
+inputs. Require verified free social coverage before reopening signals.
+Keep P2 performance, costs, drawdown, benchmark and out-of-sample research
+and native read-only Android with history beyond 300 trades separate.
+
+The P0 consumer remains closed to live execution. The quality-screener
+agent must follow the V2 schema, proof requirements, weekly deadline,
+verified failed-transfer invalidation and TTM requirements below. Joint
+acceptance and live wiring still require a separate stage. Retain monthly
+timing, financial logic, and the global held/pending CORE union.
+
+## Historical P0 handoff
+
+
 # paper-trader consumer handoff — 2026-12-27
 
 ## Candidate and scope
