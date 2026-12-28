@@ -1,7 +1,7 @@
 {
   "name": "Paper Trader",
   "short_name": "PaperTrader",
-  "description": "דשבורד חי (קריאה בלבד) למערכת המסחר-על-הנייר — 16 תיקים, השוואה ל-SPY, גרף שווי ועסקאות אחרונות.",
+  "description": "דשבורד סימולציה לקריאה בלבד — מצב הריצה, השוואה לתיקי ייחוס, גרף שווי ועסקאות אחרונות.",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./dashboard.html",

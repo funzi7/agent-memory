@@ -74,7 +74,7 @@ h2.sec{ font-size:.95rem; margin:1.4rem .2rem .6rem; }
    card, and collapses them to one full-width column only when the card itself is
    narrow (phones / a single full-width card) — matching the outer card's roomy
    feel, never thin strips. */
-.sizes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.7rem; }
+.sizes{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap:.7rem; }
 .sizes > *{ min-width:0; }
 .size{ background:#10161d; border:1px solid var(--line); border-radius:11px; padding:.55rem .65rem; min-width:0; overflow-wrap:anywhere; }
 .size .tag{ font-size:.72rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.02rem .5rem; }
@@ -156,3 +156,17 @@ svg{ direction:ltr !important; }
 .cols{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
 @media(max-width:760px){ .cols{ grid-template-columns:1fr; } }
 .col h3{ font-size:1rem; margin:.1rem 0 .5rem; }
+
+/* Session evidence uses the same panel and type scale as the summary. */
+header h1, .ops-banner, .ops-status, .screener-status{ min-width:0; overflow-wrap:anywhere; }
+.ops-banner{ margin:.5rem 0 1rem; font-size:.82rem; line-height:1.5; }
+.ops-banner h2{ margin:0; font-size:.95rem; }
+.ops-grid{ display:grid; gap:.65rem 1rem; grid-template-columns:repeat(4,minmax(0,1fr)); margin:.8rem 0; }
+.ops-grid > div{ border-inline-start:2px solid var(--line); padding-inline-start:.5rem; }
+.ops-grid dt{ font-size:.74rem; color:var(--muted); }
+.ops-grid dd{ margin:0; font-weight:600; }
+.ops-banner .warn, .ops-status, .screener-status{ color:#ffcf84; }
+.ops-status, .screener-status{ white-space:normal; line-height:1.55; margin-top:.35rem; }
+.ops-banner .ops-status{ padding-top:.55rem; border-top:1px solid var(--line); }
+.ops-dates{ display:flex; flex-wrap:wrap; gap:.2rem .9rem; margin-top:.25rem; font-variant-numeric:tabular-nums; }
+@media(max-width:760px){ .ops-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }

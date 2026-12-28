@@ -11,9 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=20">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="./app.js"></script>
+<script src="./screener-status.js?v=20"></script>
+<script src="./app.js?v=20"></script>
 </head>
 <body>
 <header>
@@ -31,6 +32,7 @@
 
 <main>
   <a class="back" id="backlink" href="./dashboard.html">‹ חזרה לדשבורד</a>
+  <section id="operations" class="panel ops-banner" aria-live="polite">ממתין לאימות נתוני הריצה</section>
   <div id="banner" class="empty panel" style="display:none">אין נתונים זמינים עדיין</div>
 
   <div id="head"></div>
@@ -78,7 +80,7 @@
 
   function colHTML(pf, benchRet) {
     const eq = P.lastEq(pf), cr = P.cumRet(pf), tag = P.sizeTag(pf.account_size);
-    const ex = (cr != null && benchRet[tag] != null) ? cr - benchRet[tag] : null;
+    const ex = PTStatus.excess(pf, benchRet[tag]);
     const closes = P.state().closes;
     const hold = P.holdingsHTML(pf, closes, { detailed: true }) || `<div class="muted" style="margin-top:.4rem">‎—‎ אין החזקות (מזומן)</div>`;
     const pend = P.pendingHTML(pf, closes);
@@ -86,30 +88,38 @@
       <h3>${P.sizeLabel(pf.account_size)}</h3>
       <div class="big" style="font-size:1.2rem;font-weight:700">${P.sn(P.money(eq))}</div>
       <div class="cashline">${P.cashLineHTML(pf)}</div>
-      <div class="row"><span class="lbl">תשואה מצטברת</span><span class="num ${P.cls(cr)}">${P.sn(P.pct(cr))}</span></div>
-      <div class="row"><span class="lbl">עודף מול ${P.w("SPY")}</span><span class="num ${P.cls(ex)}">${P.sn(ex == null ? "—" : (ex >= 0 ? "+" : "") + (ex * 100).toFixed(2) + "% נק׳")}</span></div>
+      ${PTStatus.comparisons(pf, cr, ex)}
       <div style="margin-top:.5rem;font-size:.8rem;color:var(--muted)">החזקות</div>
       ${hold}
-      ${pend ? `<div style="margin-top:.5rem;font-size:.8rem;color:var(--muted)">פקודות מחר</div>${pend}` : ""}
+      ${pend ? `<div style="margin-top:.5rem;font-size:.8rem;color:var(--muted)">פקודות לפתיחה הבאה</div>${pend}` : ""}
       ${P.paceTargetHTML(pf, strategy)}
     </div>`;
   }
 
   function renderChart(g) {
     const list = [];
-    if (g["100"]) list.push({ pf: g["100"], label: strategy + " $100", color: "#60a5fa" });
-    if (g["10k"]) list.push({ pf: g["10k"], label: strategy + " $10k", color: "#2ecc71" });
-    const bench = P.state().portfolios["benchmark_10k"];
-    if (bench && strategy !== "benchmark") list.push({ pf: bench, label: "benchmark (SPY)", color: "#e67e22" });
+    for (const tag of ["100", "10k"]) {
+      if (!g[tag] || PTStatus.blend(g[tag])) continue;
+      const ref = "benchmark " + PTStatus.benchmark(tag) + " $" + tag;
+      list.push({pf:g[tag], label:strategy === "benchmark" ? ref : strategy + " $" + tag,
+        color:tag === "100" ? "#60a5fa" : "#2ecc71"});
+      const bench = PTStatus.matchedReference(g[tag], P.state().portfolios["benchmark_" + tag]);
+      if (bench && strategy !== "benchmark")
+        list.push({pf:bench, label:ref, color:tag === "100" ? "#f1c40f" : "#e67e22"});
+    }
+    if (strategy === "combined") $("chartEmpty").textContent = "התמהיל נבנה בכל יום לפי סכום קבוע ואין לו עקומת תשואה עצמאית";
     chart = P.renderEquityChart($("chart"), list, chart);
     if (!chart) { $("chartEmpty").style.display = "block"; $("chart").style.display = "none"; }
     else { $("chartEmpty").style.display = "none"; $("chart").style.display = ""; }
   }
 
-  async function load() {
+  async function load(snapshot) {
+    const recheck = snapshot === P.state(), scroll = window.scrollY;
     const btn = $("refresh"); if (btn) btn.disabled = true;
+    let st;
     try {
-      const st = await P.loadAll();
+      st = recheck ? snapshot : await P.loadAll();
+      PTStatus.watch(st, () => load(st));
       const by = P.groupByStrategy(st.portfolios);
       const g = by[strategy];
       const nice = strategy || "—";
@@ -120,13 +130,14 @@
       if (!g) {
         $("banner").style.display = "block";
         $("head").innerHTML = ""; $("targetbox").innerHTML = ""; $("cols").innerHTML = "";
+        PTStatus.render(st, "failed");
         return;
       }
       $("banner").style.display = "none";
       $("head").innerHTML = `<div class="desc muted" style="margin:.2rem 0 .4rem">${P.DESC[strategy] || ""}</div>` + P.strategyNote(strategy);
-      $("targetbox").innerHTML = `<div class="card">${P.targetEditorHTML(strategy)}<div class="muted" style="font-size:.74rem">היעד משותף לשני הגדלים; הערך הדולרי שונה לכל גודל חשבון.</div></div>`;
+      $("targetbox").innerHTML = strategy === "combined" ? "" : `<div class="card">${P.targetEditorHTML(strategy)}<div class="muted" style="font-size:.74rem">היעד משותף לשני הגדלים; הערך הדולרי שונה לכל גודל חשבון.</div></div>`;
       const benchRet = {};
-      for (const p of Object.values(st.portfolios)) if (p.strategy === "benchmark") benchRet[P.sizeTag(p.account_size)] = P.cumRet(p);
+      for (const p of Object.values(st.portfolios)) if (p.strategy === "benchmark") benchRet[P.sizeTag(p.account_size)] = p;
       $("cols").innerHTML = ["100", "10k"].map(t => g[t] ? colHTML(g[t], benchRet) : "").join("");
       renderChart(g);
       const tb = document.querySelector("#trades tbody");
@@ -134,12 +145,19 @@
       tb.innerHTML = html;
       $("tradesCards").innerHTML = P.tradesCardsHTML(st.trades, { strategy, limit: 30 });
       $("tradesEmpty").style.display = html ? "none" : "block";
+      if (!window.Chart) $("chartEmpty").textContent = "רכיב הגרף לא נטען";
+      PTStatus.render(st, st.incomplete || !window.Chart ? "partial" : "rendered");
     } catch (e) {
+      PTStatus.render(st, "failed");
+      $("asof").textContent = ""; $("ago").textContent = "";
+      document.querySelector("#trades tbody").innerHTML = ""; $("tradesCards").innerHTML = "";
       $("banner").style.display = "block";
+      $("head").innerHTML = ""; $("targetbox").innerHTML = "";
       $("cols").innerHTML = ""; $("chartEmpty").style.display = "block"; $("chart").style.display = "none";
       $("tradesEmpty").style.display = "block";
     } finally {
       P.applyRtl(document.body);   // THE single bidi pass over everything just rendered
+      if (recheck) window.scrollTo(0, scroll);
       if (btn) btn.disabled = false;
     }
   }
@@ -149,7 +167,7 @@
   $("refresh").addEventListener("click", load);
   load();
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+    window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).catch(() => {}); });
   }
 })();
 </script>

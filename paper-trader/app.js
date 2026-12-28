@@ -18,7 +18,9 @@ window.PT = (function () {
   const ORDER = ["benchmark", "rsi2", "trend200", "rotation", "momentum_scan",
                  "leveraged_momentum", "swing", "guru_track", "screener_track"];
   const DESC = {
-    benchmark: "קנה-החזק ‎SPY‎", rsi2: "‎RSI(2)‎ על ‎SPY‎",
+    benchmark: "תיקי ייחוס בקנייה והחזקה · SPYM בחשבון $100 · SPY בחשבון $10k",
+    combined: "תמהיל נגזר בהקצאה קבועה · הרכב למועד הדיווח, ללא תשואה עצמאית",
+    rsi2: "‎RSI(2)‎ על ‎SPY‎",
     trend200: "‎QQQ‎ מעל ממוצע ‎200‎", rotation: "רוטציה חודשית ‎SPY/QQQ/TLT/GLD‎",
     momentum_scan: "מומנטום צולב נאסד״ק-‎100‎", leveraged_momentum: "מומנטום ‎ETF‎ ממונפים ‎2x/3x‎",
     swing: "פריצת סווינג רב-איתותית על ‎S&P 500‎",
@@ -222,15 +224,16 @@ window.PT = (function () {
     return {};
   }
   function pendingOf(p) {
+    if (PTStatus.blocked(p, STATE)) return [];
     if (Array.isArray(p.pending_orders)) return p.pending_orders;
     if (p.pending_order && p.pending_order.target)
       return [{ ticker: p.pending_order.target, side: "BUY", reason: p.pending_order.reason }];
     return [];
   }
-  const lastEq = (p) => { const e = p.equity_history || []; return e.length ? e[e.length - 1][1] : p.cash; };
+  const lastEq = (p) => { if (PTStatus.historical(p)) return null; const e = p.equity_history || []; return e.length ? e[e.length - 1][1] : p.cash; };
   const prevEq = (p) => { const e = p.equity_history || []; return e.length >= 2 ? e[e.length - 2][1] : lastEq(p); };
-  const cumRet = (p) => p.account_size ? lastEq(p) / p.account_size - 1 : null;
-  const dayChg = (p) => { const pv = prevEq(p); return pv ? lastEq(p) / pv - 1 : 0; };
+  const cumRet = (p) => !PTStatus.historical(p) && !PTStatus.blend(p) && p.account_size ? lastEq(p) / p.account_size - 1 : null;
+  const dayChg = (p) => PTStatus.daily(p) ? lastEq(p) / prevEq(p) - 1 : null;
   function parseRank(reason) {
     const m = /rank\s+(\d+).*?(-?\d+(?:\.\d+)?)\s*%/i.exec(reason || "");
     return m ? { rank: +m[1], mom: parseFloat(m[2]) / 100 } : null;
@@ -372,7 +375,7 @@ window.PT = (function () {
   // ---- realized monthly pace from equity_history ----
   function pace(p) {
     const eh = p.equity_history || [];
-    if (eh.length < 2) return { ok: false };
+    if (PTStatus.historical(p) || PTStatus.blend(p) || eh.length < 2) return { ok: false };
     const d0 = new Date(eh[0][0] + "T00:00:00Z").getTime();
     const d1 = new Date(eh[eh.length - 1][0] + "T00:00:00Z").getTime();
     const days = (d1 - d0) / 86400000;
@@ -383,10 +386,10 @@ window.PT = (function () {
     const paceM = Math.pow(1 + totalReturn, 1 / months) - 1;
     return { ok: true, months, totalReturn, gain, paceM, paceDollar: paceM * p.account_size };
   }
-  // SPY pace = the benchmark portfolio (buy-and-hold SPY) of the same size.
-  function spyPace(sizeTagStr) {
+  // Same-size funded benchmark (SPYM for $100 and SPY for $10k).
+  function spyPace(sizeTagStr, book) {
     const pid = "benchmark_" + sizeTagStr;
-    const bp = STATE.portfolios[pid];
+    const bp = PTStatus.matchedReference(book, STATE.portfolios[pid]);
     return bp ? pace(bp) : { ok: false };
   }
 
@@ -423,8 +426,6 @@ window.PT = (function () {
   loadTargets();
 
   // ---- data load ----
-  async function getJSON(u) { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
-  async function getText(u) { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }
   function parseCSV(text) {
     // RFC-4180-ish: fields may be quoted and contain commas / "" escapes (the
     // engine quotes any reason with a comma, e.g. "rank 3, 6-1 +147.6%"). A naive
@@ -450,11 +451,8 @@ window.PT = (function () {
       .map(r => { const o = {}; head.forEach((h, i) => o[h] = r[i]); return o; });
   }
   async function loadAll() {
-    const state = await getJSON(FILES.state);   // required
-    let closes = {}, trades = [];
-    try { closes = await getJSON(FILES.closes); } catch (e) { /* optional */ }
-    try { trades = parseCSV(await getText(FILES.trades)); } catch (e) { /* optional */ }
-    STATE = { portfolios: state.portfolios || {}, closes, trades, last: state.last_processed_date };
+    STATE = { portfolios: {}, closes: {}, trades: [] };
+    STATE = await PTStatus.load(FILES, parseCSV);
     return STATE;
   }
   const state = () => STATE;
@@ -479,18 +477,21 @@ window.PT = (function () {
       return 2;                                                             // idle / all cash
     };
     const retOf = (s) => Math.max(0, ...sizesOf(s).map(p => Math.abs(cumRet(p) || 0)));
-    const others = Object.keys(by).filter(s => s !== "benchmark");
+    const others = Object.keys(by).filter(s => s !== "benchmark" && s !== "combined");
     others.sort((a, b) => (tierOf(a) - tierOf(b)) || (retOf(b) - retOf(a)) || a.localeCompare(b));
-    return (by.benchmark ? ["benchmark"] : []).concat(others);
+    return (by.benchmark ? ["benchmark"] : []).concat(others, by.combined ? ["combined"] : []);
   }
 
   // ---- shared chart: normalized equity curves (start=100) ----
   function renderEquityChart(canvas, pfList, prevChart) {
     if (prevChart) { try { prevChart.destroy(); } catch (e) {} }
+    if (!window.Chart) return null;
     const usable = pfList.filter(x => (x.pf.equity_history || []).length >= 2);
     if (!usable.length) return null;
     const dates = new Set();
     usable.forEach(x => (x.pf.equity_history || []).forEach(e => dates.add(e[0])));
+    // Include known missing sessions even if every series lacks that day.
+    usable.forEach(x => (x.pf.history_status?.missing_equity || []).forEach(day => dates.add(day)));
     const labels = Array.from(dates).sort();
     const palette = ["#60a5fa", "#2ecc71", "#e67e22", "#9b59b6", "#e74c3c", "#1abc9c", "#f1c40f", "#f472b6"];
     const datasets = usable.map((x, i) => {
@@ -499,7 +500,7 @@ window.PT = (function () {
       return {
         label: x.label, data: labels.map(d => m.has(d) ? +(m.get(d) / base * 100).toFixed(2) : null),
         borderColor: x.color || palette[i % palette.length], backgroundColor: x.color || palette[i % palette.length],
-        borderWidth: 2, pointRadius: 0, tension: .15, spanGaps: true
+        borderWidth: 2, pointRadius: 0, tension: .15, spanGaps: false
       };
     });
     return new Chart(canvas, {
@@ -562,6 +563,9 @@ window.PT = (function () {
     // the cash movement. Money that left the cash balance to BUY shares is invested,
     // not lost, so a fully-invested portfolio (little cash, lots of positions) must
     // never read as a near-total loss. "מזומן" stays the real cash BALANCE.
+    const status = PTStatus.evidence(p, STATE);
+    if (PTStatus.historical(p)) return "מזומן רשום " + sn(money(p.cash)) + status;
+    if (PTStatus.blend(p)) return "יתרת הקצאה " + sn(money(p.cash)) + status;
     const eqNow = lastEq(p);
     const today = eqNow - prevEq(p);
     const since = eqNow - (p.account_size || 0);
@@ -569,16 +573,26 @@ window.PT = (function () {
     const s = col(since, signedMoney(since));
     // Plain text + colour spans; applyRtl() sets the line dir=rtl and LTR-isolates
     // the $ balance and the signed deltas so the sign sits on the left.
-    return `מזומן: ${sn(money(p.cash))} (יומי ${t} · מאז התחלה ${s})`;
+    const daily = PTStatus.daily(p) ? `יומי ${t} · ` : "";
+    return `מזומן: ${sn(money(p.cash))} (${daily}מאז התחלה ${s})` + status;
   }
 
   // ---- holdings table ----
   function holdingsHTML(p, closes, opts) {
     opts = opts || {};
     const pos = positionsOf(p), eq = lastEq(p), scan = SCAN[p.strategy];
+    if (PTStatus.historical(p)) {
+      const saved = Object.entries(pos).map(([tk, q]) => tk + " × " + q.shares);
+      return '<div class="muted">החזקות שמורות · ' + esc(saved.join(", ") || "—") + '</div>';
+    }
+    // Never infer a current shortlist or social rank from legacy positions or a BUY.
+    const screener = p.strategy === "screener_track";
+    const members = screener && !PTStatus.frozen(p, STATE) ? p.screener_status.members : null;
+    const rank = tk => screener ? members?.[tk]?.rank :
+      p.strategy === "twitter_track" ? null : pos[tk].rank;
     // Order by the strategy's rank when positions carry one (momentum's rank, or a
     // screener shortlist rank), else alphabetically. Keeps #1 at the top.
-    const tks = Object.keys(pos).sort((a, b) => (_rankKey(pos[a].rank) - _rankKey(pos[b].rank)) || a.localeCompare(b));
+    const tks = Object.keys(pos).sort((a, b) => (_rankKey(rank(a)) - _rankKey(rank(b))) || a.localeCompare(b));
     if (!tks.length) return "";
     const head = opts.detailed
       ? "<tr><th>טיקר</th><th>כמות</th><th>שווי</th><th>משקל</th><th>רו״ה</th></tr>"
@@ -587,7 +601,7 @@ window.PT = (function () {
     for (const tk of tks) {
       const q = pos[tk], close = closes[tk];
       const mv = close != null ? q.shares * close : null;
-      const pnl = (mv != null && q.cost_basis) ? (mv - q.cost_basis) / q.cost_basis : null;
+      const pnl = (!PTStatus.blend(p) && mv != null && q.cost_basis) ? (mv - q.cost_basis) / q.cost_basis : null;
       const wt = (mv != null && eq) ? mv / eq : null;
       // Per-holding sub-line: its OWN rank (FIX 5) + entry & current price (FIX 4),
       // then the scan-only momentum annotations. One plain run; applyRtl isolates
@@ -600,10 +614,11 @@ window.PT = (function () {
         if (src.length > 1) bits.push(`מוחזק ע״י ${src.length} אסטרטגיות (${src.join(" · ")})`);
         else if (src.length === 1) bits.push(`מ-${src[0]}`);
       } else {
-      const rk = (q.rank != null) ? q.rank : holdingRank(p.strategy, tk);
+      const rk = screener || p.strategy === "twitter_track" ? rank(tk) :
+        rank(tk) ?? holdingRank(p.strategy, tk);
       if (rk != null) bits.push("דירוג " + rk);
       bits.push("כניסה " + money(q.avg_price));
-      bits.push("נוכחי " + (close != null ? money(close) : "—"));
+      bits.push("במועד הדיווח " + (close != null ? money(close) : "—"));
       if (scan) {
         const m = q.momentum_6_1 != null ? q.momentum_6_1 : (q.mom != null ? q.mom : null);
         if (m != null) bits.push(MOM_LABEL + " " + pct(m, 1));
@@ -614,7 +629,7 @@ window.PT = (function () {
       const sub = `<span class="sub">${sn(bits.join(" · "))}</span>`;
       // Screener quality track badge (A/B) — shown only when the data carries it.
       let badge = "";
-      if (p.strategy === "screener_track") { const tr = trackOf(q); if (tr) badge = trackBadge(tr); }
+      if (screener) { const tr = members?.[tk]?.track; if (tr) badge = trackBadge(tr); }
       const wtTxt = wt == null ? "—" : (wt * 100).toFixed(1) + "%";
       const cellsCommon = `<td class="num">${sn(numf(q.shares))}</td>`;
       if (opts.detailed) {
@@ -745,6 +760,7 @@ window.PT = (function () {
     return sn(`= ${(pctv).toFixed(2)}% לחודש · הקלט על $10k`);
   }
   function targetEditorHTML(strategy) {
+    if (strategy === "combined") return "";
     const pctv = getTarget(strategy), mode = getMode(strategy);
     const val = mode === "%" ? round1(pctv) : Math.round(pctv / 100 * REF_SIZE);
     const btn = (mode === "%" ? "% לחודש" : "$ לחודש (על $10k)") + " ⇄";
@@ -757,7 +773,7 @@ window.PT = (function () {
   }
   function paceTargetInner(pf, pctv) {
     const size = pf.account_size, tFrac = pctv / 100, tDollarM = tFrac * size;
-    const pc = pace(pf), sp = spyPace(sizeTag(size));
+    const pc = pace(pf), sp = spyPace(sizeTag(size), pf);
     const lines = [];
     // Natural Hebrew labels; applyRtl isolates SPY/numbers and keeps signs left.
     lines.push(`<div>יעד: ${sn(`${(tFrac * 100).toFixed(1)}% לחודש ≈ $${_fmt(tDollarM)} לחודש`)}</div>`);
@@ -770,7 +786,7 @@ window.PT = (function () {
     let badge = "";
     if (ratio != null) badge = ratio >= 1.1 ? `<span class="bd up">🚀 מקדים</span>`
       : ratio >= 0.9 ? `<span class="bd ok">✅ בקצב</span>` : `<span class="bd down">⚠️ מאחור</span>`;
-    const spTxt = sp.ok ? sn(` · SPY ${pctPlain(sp.paceM)} לחודש`) : "";
+    const spTxt = sp.ok ? sn(` · ${PTStatus.benchmark(sizeTag(size))} ${pctPlain(sp.paceM)} לחודש`) : "";
     const cumTarget = size * (Math.pow(1 + tFrac, pc.months) - 1);
     lines.push(`<div>בפועל: ${col(pc.paceM, `${pct(pc.paceM, 1)} לחודש ≈ $${_fmt(pc.paceDollar)} לחודש`)}${spTxt}</div>`);
     // PACE vs the user-set monthly target — NOT a return. Reworded from the old
@@ -786,6 +802,7 @@ window.PT = (function () {
     return lines.join("");
   }
   function paceTargetHTML(pf, strategy) {
+    if (PTStatus.historical(pf) || PTStatus.blend(pf)) return "";
     return `<div id="tgt-${strategy}-${sizeTag(pf.account_size)}" class="pace">${paceTargetInner(pf, getTarget(strategy))}</div>`;
   }
   // live handlers (do NOT rebuild the input -> keep focus)

@@ -1,3 +1,106 @@
+# Paper Trader · Operational acceptance · December 28, 2026
+
+## Current release record
+
+Codex · funzi7 · 07:57 UTC. The private repository remains on
+`fix/screener-consumer-v2` tracking origin at
+`a3050eedfa0f35417c1f4c133f614897975d0072`.
+[PR 27](https://github.com/funzi7/paper-trader/pull/27) is open, with
+auto-merge off. Main remained `459ca1a0079cb99632b44f1e25fa38db358cd2e6`.
+No production simulation, workflow dispatch, historical report delivery,
+trading, change to the publisher or change to original state. Only the
+maintained frontend and this handoff are authorized for Pages.
+
+- [CI 52247464337](https://github.com/funzi7/paper-trader/actions/runs/52247464337)
+  and independent Codex QA passed on the full SHA above. The authentic
+  [Codex review request](https://github.com/funzi7/paper-trader/pull/27#issuecomment-8142785605)
+  completed on that same SHA with no findings or unresolved threads.
+  The only listed PR check is consumer. No additional gate is claimed.
+- The review of `9401a4f` caught two old comparison-label assertions.
+  Those failed CI. The final revision corrected them and aligned monthly
+  pace, excess returns and chart baselines to each book's dates.
+  $100 uses its funded SPYM reference and $10,000 uses its SPY reference.
+- One owner-authorized, state-free private TEST received three distinct
+  Telegram API confirmations, including a nonfinancial chart. Replaying
+  the confirmed journal issued zero requests. Authorization is spent.
+  No human read, prior report success or fault-free network guarantee
+  follows. Uncertain submissions remain blocked pending reconciliation.
+  Do not publish or log private journals or identifiers.
+- X content acquisition is **SUPERSEDED — owner-approved cancellation**.
+  This includes the replacement requirement and PR 26 adoption. No source
+  recovery is claimed. Keep the disabled strategy visible, preserve the
+  cursor, valuations, history and both order sides. Never resume signals
+  from cached information or liquidate because acquisition ended.
+- The isolated TECH accounting statement uses the owner-approved terms.
+  Recognize only eligible pre-close holdings as non-spendable rights at
+  the issuer's cash consideration, with fee-inclusive economic basis.
+  Reverse the impossible later simulated purchase and its fee in the
+  separate statement only. Gross entitlement is distinct from settlement.
+  No verified payment date or withholding, production booking or history
+  rewrite. See the private TECH statement and ADR 003.
+- The audit covers all 24 current and derived accounts. Missing ledgers,
+  delayed evidence, repeated marks and the post-halt fill constrain the
+  daily samples. The funded benchmark differs from the underlying quote.
+  Neither the available forward observations nor the costs establish
+  robust outperformance. No optimization or change of thresholds.
+  Missing dates include November 24, 25, 27 and 30, December 2 and 18.
+  Preserve these gaps. Do not backfill decisions from present-day prices,
+  constituents or selections.
+
+## Final local verification
+
+The queued local rerun on the reviewed commit passed all **776 self-checks**
+and **99 additional tests**, synthetic preview, workflow lint and whitespace
+checks. Three paired offline audits were byte-identical across reruns.
+Five isolated snapshots ran twice across 24 accounts. No duplicate trades,
+sends or changes to any original protected input. The fresh free quote
+probe returned 32 symbols with the final TECH observation on December 1.
+The alternate CSV endpoint returned HTTP 404 for both TECH and QQQ.
+
+Chromium passed 16 private views and 16 views of the actual archived
+public data at desktop and mobile widths, including Hebrew RTL,
+viewport overflow, expiry in an open tab, service worker migration,
+offline state, digest mismatch, recovery, per-size benchmark differences
+and monthly comparison dates. The reviewed eight-file frontend matched
+the private candidate exactly. The three existing public data files were
+verified by digest and are unchanged. Only the maintained assets and this
+handoff are included in this Pages release. No journal, receipt, personal
+identifier, simulated correction or private report was copied.
+
+## Operational boundaries and remaining work
+
+Inspect the independent stages in the private run record, including runner,
+market, simulation, ledger persistence, generation, publication, screener,
+news and delivery. A green workflow is insufficient. The last archived
+December 24 send lacks per-part evidence. December 25 was a holiday.
+The scheduled candidate still needs a separately authorized release.
+The reviewed shell reads a dated three-file digest for legacy evidence.
+A partial or offline snapshot withholds live valuations and instructions.
+Read back the eight reviewed assets and three existing data digests after
+this Pages build. Never upload an entire local preview or private report.
+
+Keep the weekly consumer fail-closed. The quality-screener production
+integration remains disabled. The next publisher task requires matching
+schema_version 2 positions and ranked A/B picks, full metadata, timezone
+bounds through the next weekly scan, a trusted latest successful workflow
+and independent readback of the exact bytes, run and full source SHA.
+Fail closed on a later transfer failure, replay, missing proof or stale
+data. Empty scans do not liquidate. Preserve holdings and both order sides
+until revalidation. Validate at the exchange open for fills and actual
+close for signals. Keep CORE, monthly timing and the QQQ filter. Annual
+values stay separate from TTM. Do not publish a candidate with incomplete
+required TTM inputs. Joint producer acceptance remains separate.
+
+Further work needs new authorization or evidence for rollout, verified
+settlement, historical reconstruction and a sufficiently complete frozen
+forward interval. Preserve the separate native read-only Android APK
+backlog with all transactions beyond the public 300-row tail. Previous
+frontend exclusion and one-time test restrictions were superseded only
+for this release. The earlier notes below are historical.
+
+---
+
+
 # Paper Trader · P1 handoff · 28 December 2026
 
 ## Scope and current head

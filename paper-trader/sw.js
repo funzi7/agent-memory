@@ -1,86 +1,59 @@
-/* Paper Trader dashboard — minimal, robust service worker.
- *
- * Strategy:
- *   - SHELL (html, manifest, icons, Chart.js CDN): cache-first, refreshed in the
- *     background so the app opens instantly and survives offline.
- *   - DATA (*.json, *.csv): network-first, falling back to the last cached copy,
- *     so the numbers are always as fresh as the network allows but still render
- *     offline. Read-only: the SW never writes anything anywhere.
- * If anything here throws, the page still works — registration failure in the
- * page is caught and ignored.
- */
+// Scoped Paper Trader offline fallback. Never cache reports or other Pages apps.
 "use strict";
-
-const VERSION = "pt-dash-v19";
+const VERSION = "pt-dash-v20";
 const SHELL_CACHE = VERSION + "-shell";
 const DATA_CACHE = VERSION + "-data";
+const SCOPE = self.registration.scope;
+const SHELL = [
+  "dashboard.html", "strategy.html", "app.js?v=20", "screener-status.js?v=20",
+  "style.css?v=20", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+  "apple-touch-icon.png", "icon.svg"
+].map(name => new URL(name, SCOPE).href);
+const CHART = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js";
+const DATA = ["portfolios.json", "closes.json", "trades.csv", "archived-status.json", "operations.json"]
+  .map(name => new URL(name, SCOPE).href);
 
-// Relative to the SW scope (paper-trader/), so it works under the Pages subpath.
-const SHELL_ASSETS = [
-  "./dashboard.html",
-  "./strategy.html",
-  "./app.js",
-  "./style.css",
-  "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon.svg",
-  "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then((c) => c.addAll(SHELL_ASSETS))
-      .catch(() => {})          // a CDN hiccup must not break install
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL_CACHE);
+    await cache.addAll(SHELL.map(url => new Request(url, {cache: "reload"})));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))
-      ))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const old = keys.filter(k => /^pt-dash-v\d+-(shell|data)$/.test(k) &&
+      k !== SHELL_CACHE && k !== DATA_CACHE);
+    await Promise.all(old.map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-function isData(url) {
-  return /\.(json|csv)(\?|$)/.test(url.pathname);
+async function networkFirst(req, key, data) {
+  const cache = await caches.open(data ? DATA_CACHE : SHELL_CACHE).catch(() => null);
+  try {
+    const response = await fetch(req, {cache: "no-store"});
+    if (response.ok || (key === CHART && response.type === "opaque"))
+      await cache?.put(key, response.clone()).catch(() => {});
+    return response;
+  } catch (error) {
+    const saved = await cache?.match(key);
+    if (!saved) throw error;
+    if (!data) return saved;
+    const headers = new Headers(saved.headers);
+    headers.set("X-Paper-Cache", "offline");
+    return new Response(saved.body, {headers});
+  }
 }
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-
-  // DATA: network-first, fall back to cache.
-  if (isData(url)) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(DATA_CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // SHELL: cache-first, update in the background.
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(SHELL_CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
-  );
+  if (req.mode === "navigate") url.search = ""; // strategy.html?id=… shares one shell
+  const key = url.href;
+  if (DATA.includes(key) || SHELL.includes(key) || key === CHART)
+    event.respondWith(networkFirst(req, key, DATA.includes(key)));
 });

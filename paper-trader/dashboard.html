@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paper Trading — דשבורד חי</title>
+<title>Paper Trading — דשבורד סימולציה</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#0f1419">
 <meta name="color-scheme" content="dark">
@@ -14,13 +14,14 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=20">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="./app.js"></script>
+<script src="./screener-status.js?v=20"></script>
+<script src="./app.js?v=20"></script>
 </head>
 <body>
 <header>
-  <h1>📊 Paper Trading — דשבורד חי</h1>
+  <h1>📊 <bdi dir="ltr">Paper Trading</bdi> — דשבורד סימולציה</h1>
   <span class="grow"></span>
   <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.25">
     <span id="asof" class="muted"></span>
@@ -33,6 +34,7 @@
 </header>
 
 <main>
+  <section id="operations" class="panel ops-banner" aria-live="polite">ממתין לאימות נתוני הריצה</section>
   <div id="banner" class="empty panel" style="display:none"></div>
 
   <h2 class="sec">סיכום</h2>
@@ -62,7 +64,7 @@
 
   <div class="disclaimer" id="disclaimer"></div>
   <p class="foot">
-    תיאור נתונים בלבד, לא המלצת מסחר. קריאה-בלבד מ-state שמתפרסם אוטומטית.
+    תיאור נתונים בלבד, לא המלצת מסחר. קריאה בלבד מתוך נתוני הסימולציה השמורים.
     כל הנתונים הם סימולציה (‎paper trading‎) — אין כסף אמיתי.
     יעדי התשואה ניתנים לעריכה בכל כרטיס ונשמרים במכשיר זה (‎localStorage‎); לחצן ↺ מאפס לברירות המחדל.
     <span id="swstatus"></span>
@@ -91,29 +93,29 @@
 
   function summaryStrip(by) {
     const strip = $("strip");
-    const others = Object.keys(by).filter(s => s !== "benchmark");
-    const rets = others.map(s => by[s]["10k"]).filter(Boolean).map(P.cumRet).filter(x => x != null);
+    const others = Object.keys(by).filter(s => s !== "benchmark" && s !== "combined");
+    const rets = others.map(s => by[s]["10k"]).filter(Boolean)
+      .map(p => PTStatus.excess(p, by.benchmark?.["10k"])).filter(x => x != null);
     const avg = rets.length ? rets.reduce((a, b) => a + b, 0) / rets.length : null;
     const bench = by.benchmark && by.benchmark["10k"] ? P.cumRet(by.benchmark["10k"]) : null;
-    const beating = bench == null ? null : others.map(s => by[s]["10k"]).filter(Boolean)
-      .filter(p => { const r = P.cumRet(p); return r != null && r > bench; }).length;
+    const beating = rets.length ? rets.filter(r => r > 0).length : null;
     let best = null, worst = null;
-    for (const s of Object.keys(by)) { const p = by[s]["10k"]; if (!p) continue; const d = P.dayChg(p);
+    for (const s of others) { const p = by[s]["10k"]; if (!p) continue; const d = P.dayChg(p); if (d == null) continue;
       if (best == null || d > best.d) best = { s, d }; if (worst == null || d < worst.d) worst = { s, d }; }
     // title = full strategy name (tooltip) so an ellipsized long name stays readable.
     const card = (k, v, vc, s, title) => `<div class="stat"><span class="k">${k}</span>` +
       `<span class="v ${vc || ''}"${title ? ` title="${title}"` : ''}>${v}</span>` +
       `<span class="s">${s || ''}</span></div>`;
     strip.innerHTML =
-      card("‎SPY‎ (‎benchmark‎)", P.sn(P.pct(bench)), P.cls(bench), "תשואה מצטברת") +
-      card("ממוצע אסטרטגיות ‎$10k‎", P.sn(P.pct(avg)), P.cls(avg), beating == null ? "" : P.sn(beating + "/" + others.length) + " מנצחות את השוק") +
-      (best ? card("הטובה ביותר היום", P.w(best.s), "name", P.sn(P.pct(best.d, 2)), P.esc(best.s)) : "") +
-      (worst ? card("החלשה ביותר היום", P.w(worst.s), "name", P.sn(P.pct(worst.d, 2)), P.esc(worst.s)) : "");
+      card("תיק ייחוס SPY · $10k", P.sn(P.pct(bench)), P.cls(bench), "תשואה מצטברת") +
+      card("עודף ממוצע מול הייחוס · $10k", P.sn(avg == null ? "—" : (avg * 100).toFixed(2) + " נק׳"), P.cls(avg), beating == null ? "" : P.sn(beating + "/" + rets.length) + " מעל הייחוס בתקופן") +
+      (best ? card("הטובה ביותר ביום המדווח", P.w(best.s), "name", P.sn(P.pct(best.d, 2)), P.esc(best.s)) : "") +
+      (worst ? card("החלשה ביותר ביום המדווח", P.w(worst.s), "name", P.sn(P.pct(worst.d, 2)), P.esc(worst.s)) : "");
   }
 
   function sizeBlock(pf, strategy, benchRet, closes) {
     const eq = P.lastEq(pf), cr = P.cumRet(pf), tag = P.sizeTag(pf.account_size);
-    const ex = (cr != null && benchRet[tag] != null) ? cr - benchRet[tag] : null;
+    const ex = PTStatus.excess(pf, benchRet[tag]);
     const hold = P.holdingsHTML(pf, closes, { detailed: false });
     const pend = P.pendingHTML(pf, closes);
     const body = (hold || pend) ? (hold + pend) : `<div class="muted" style="margin-top:.35rem">‎—‎ במזומן</div>`;
@@ -121,8 +123,7 @@
       <span class="tag">${P.sizeLabel(pf.account_size)}</span>
       <div class="big">${P.sn(P.money(eq))}</div>
       <div class="cashline">${P.cashLineHTML(pf)}</div>
-      <div class="row"><span class="lbl">תשואה מצטברת</span><span class="num ${P.cls(cr)}">${P.sn(P.pct(cr))}</span></div>
-      <div class="row"><span class="lbl">עודף מול ${P.w("SPY")}</span><span class="num ${P.cls(ex)}">${P.sn(ex == null ? "—" : (ex >= 0 ? "+" : "") + (ex * 100).toFixed(2) + "% נק׳")}</span></div>
+      ${PTStatus.comparisons(pf, cr, ex)}
       ${body}
       ${P.paceTargetHTML(pf, strategy)}
     </div>`;
@@ -150,8 +151,8 @@
   }
 
   function renderChart(ports) {
-    const list = Object.entries(ports).filter(([id]) => id.endsWith("_10k"))
-      .map(([, p]) => ({ pf: p, label: p.strategy === "benchmark" ? "benchmark (SPY)" : p.strategy }));
+    const list = Object.entries(ports).filter(([id, p]) => id.endsWith("_10k") && !PTStatus.blend(p))
+      .map(([, p]) => ({ pf: p, label: p.strategy === "benchmark" ? "benchmark SPY $10k" : p.strategy }));
     const empty = $("chartEmpty"), cv = $("equityChart");
     chart = P.renderEquityChart(cv, list, chart);
     if (!chart) { empty.style.display = "block"; cv.style.display = "none"; }
@@ -166,30 +167,38 @@
     empty.style.display = rows ? "none" : "block";
   }
 
-  async function load() {
+  async function load(snapshot) {
+    const recheck = snapshot === P.state(), scroll = window.scrollY;
     const btn = $("refresh"); if (btn) btn.disabled = true;
+    let st;
     try {
-      const st = await P.loadAll();
+      st = recheck ? snapshot : await P.loadAll();
+      PTStatus.watch(st, () => load(st));
       $("banner").style.display = "none";
       $("asof").textContent = st.last ? "נכון לתאריך " + P.w(st.last) : "";
       $("ago").textContent = P.relTime(st.last);
       const by = P.groupByStrategy(st.portfolios);
       const strategies = P.activityOrder(by);
       const benchRet = {};
-      for (const p of Object.values(st.portfolios)) if (p.strategy === "benchmark") benchRet[P.sizeTag(p.account_size)] = P.cumRet(p);
+      for (const p of Object.values(st.portfolios)) if (p.strategy === "benchmark") benchRet[P.sizeTag(p.account_size)] = p;
       summaryStrip(by);
       renderCards(strategies, by, benchRet, st.closes);
       renderChart(st.portfolios);
       renderTrades(st.trades);
+      if (!window.Chart) $("chartEmpty").textContent = "רכיב הגרף לא נטען";
+      PTStatus.render(st, st.incomplete || !window.Chart ? "partial" : "rendered");
     } catch (e) {
+      PTStatus.render(st, "failed");
+      $("asof").textContent = ""; $("ago").textContent = "";
+      document.querySelector("#trades tbody").innerHTML = ""; $("tradesCards").innerHTML = "";
       $("banner").style.display = "block";
-      $("banner").textContent = "אין נתונים זמינים עדיין — ייטען אוטומטית לאחר ריצת המערכת הבאה.";
+      $("banner").textContent = "טעינת הנתונים נכשלה. ניתן לנסות שוב בלחיצה על רענון.";
       $("strip").innerHTML = `<div class="empty">אין נתונים זמינים עדיין</div>`;
       $("cards").innerHTML = ""; $("chartEmpty").style.display = "block";
       $("equityChart").style.display = "none"; $("tradesEmpty").style.display = "block";
     } finally {
       P.applyRtl(document.body);   // THE single bidi pass over everything just rendered
-      restoreScroll();             // land back at the prior position on "חזרה" (FIX 1)
+      if (recheck) window.scrollTo(0, scroll); else restoreScroll();             // land back at the prior position on "חזרה" (FIX 1)
       if (btn) btn.disabled = false;
     }
   }
@@ -201,8 +210,8 @@
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js")
-        .then(() => { const s = $("swstatus"); if (s) s.innerHTML = ' · <span class="ok">מותקן כאפליקציה ✓</span>'; })
+      navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"})
+        .then(() => { const s = $("swstatus"); if (s) s.innerHTML = ' · <span class="ok">רישום מטמון לא מקוון הושלם</span>'; })
         .catch(() => { const s = $("swstatus"); if (s) s.innerHTML = ' · <span class="warn">ללא מצב לא-מקוון</span>'; });
     });
   }
