@@ -16,8 +16,8 @@
   `099cefeba4bc72c806f21f6ac05911ac184b2286`; reviewed head
   `ce635db5c419bbcc26f64b7a9a8d04469ad5e165`.
 - Current project main at this handoff cutoff is
-  `376701a9ba17e21e9d62c88a4ef2b75be366fa05`, a normal fenced state-sync
-  descendant of #148. State-validation run `52239619286` passed. The exact
+  `318058041481078ea281a6a425f0876404111a1d`, a normal fenced state-sync
+  descendant of #148. State-validation run `52239883742` passed. The exact
   deployed code-bearing release remains `17447924...`; state/docs descendants
   were not needlessly redeployed.
 
