@@ -1,3 +1,180 @@
+# Quality Screener P0 · December 28, 2026
+
+## Current decision
+
+**Release blocked.** The live, read-only scan failed its approved data
+checks and published no active picks. Main lacks enforceable protection.
+Keep production delivery and independent live authorization disabled.
+
+03:06 UTC. Codex GPT-6 with four independent workers for source evidence,
+financial validation, consumer integration and QA. Project identity funzi7.
+[Quality Screener PR 5](https://github.com/funzi7/quality-screener/pull/5)
+is open on fix/validated-financials-v2 tracking origin/fix/validated-financials-v2.
+Resumed at 3d0970d32c155570455bb4b98ef0b905d2ca193d.
+The verified candidate is `dd5425d62f3b75e10a20c253479449b9bb3bc77b`. The original main commit
+731facf48cd346eff35556763be0c185005779bc and tracked outputs were preserved.
+[Consumer PR 27](https://github.com/funzi7/paper-trader/pull/27)
+was inspected read-only at `e12c714c1be414f012221a96ba19e0cfb5f559d0`.
+The six unrelated consumer edits and other memory work remain intact.
+
+## Coverage and operating policy
+
+The owner requires at least 80% of the unchanged universe and at least
+80% for applicable inputs on each populated route. Freeze if more than
+one fifth is missing. Keep all inactive entries in the denominator.
+**SUPERSEDED — owner approved** applies to the provisional 50% health rule.
+Investment thresholds, soft modes, warnings, exceptions and the single
+descending Rule of 40 ranking remain unchanged.
+
+[Full field matrix](https://github.com/funzi7/quality-screener/blob/dd5425d62f3b75e10a20c253479449b9bb3bc77b/docs/evidence/2026-12-28/coverage.csv)
+and [machine-readable counts and percentages](https://github.com/funzi7/quality-screener/blob/dd5425d62f3b75e10a20c253479449b9bb3bc77b/docs/evidence/2026-12-28/coverage.json)
+are in the owner's private repository. Preserve that access boundary.
+The [interpretation and methods](https://github.com/funzi7/quality-screener/blob/dd5425d62f3b75e10a20c253479449b9bb3bc77b/docs/coverage.md)
+include all source attempts, dates, field availability, fallbacks, exclusions,
+timings, affected issuers and limitations. No provider payloads, monitored
+contact, credentials, dashboard or portfolio files belong in public memory.
+
+| December 28 coverage | Complete | Measured | Minimum |
+| --- | ---: | ---: | ---: |
+| Active issuer identity | 104/107 | 97.20% | — |
+| SEC submissions and Companyfacts | 104/107 | 97.20% | — |
+| Nonempty fallback quarterly and annual responses each | 100/107 | 93.46% | — |
+| Dated quote observations | 104/107 | 97.20% | — |
+| Individually reconciled TTM SBC | 86/107 | 80.37% | — |
+| Core TTM, quarterly YoY, adjusted FCF and Rule of 40 | 53/107 | 49.53% | 86 |
+| Comparable dilution on core | 45/107 | 42.06% | — |
+| ROIC on core | 1/107 | 0.93% | soft |
+| Verified valuation, forecasts and PEG | 0/107 | 0% | — |
+| Track A required inputs | 0/45 | 0% | 36 |
+| Track B required inputs | 8/8 | 100% | 7 |
+| Overall eligible | 0/107 | 0% | no floor |
+
+The December 27 live baseline had zero validated TTM. Initial measure
+52208550522 returned 53 core. A stricter second check 52209811725
+returned 51. SEC filing review recovered AMD and TSLA, with AXON still
+excluded for an unresolved restatement. Fresh run
+[52210654067.1](https://github.com/funzi7/quality-screener/actions/runs/52210654067)
+on f7ff97c7acb955c3ab29580ff4cc9265a06b36a9 ended in failure as required.
+107 scanned, 88 evaluated, 19 unavailable, 53 TTM, four annual, 31 other
+incomplete evaluated rows, 80 data exclusions and eight investment
+rejections. All eight B names failed Rule of 40 and seven also failed
+positive adjusted FCF. Five systemic faults. INVALID with empty lists, generated
+02:42:58 UTC and expiring January 3 at 09:00 UTC. The field counts and
+53 rolling windows were checked independently, including all B dilutions.
+The unsent console, Telegram preview, research and state JSON agreed.
+
+## Providers and financial validation
+
+Identified EDGAR requests succeeded locally and in Actions, including
+registry, submissions and Companyfacts. The local INTU document and XBRL
+instance returned 200, as did HEAD on both bulk archives. Previous 403
+cause cannot be isolated with certainty. Keep the owner-approved SEC
+contact private. Use the existing Actions Finnhub key only within that
+environment. No new authentication credential or paid provider. Both
+free statement frequencies and quotes were measured with paced budgets.
+The primary contributed 51 validated cores, the complete reported
+fallback one and issuer 6-Ks one. The free sources investigated did not
+supply a qualified repeatable GAAP forecast and valuation feed. No new
+Yahoo collection. The pre-existing INTU comparison remains separate.
+
+Read the candidate's docs/providers.md, reported.md, statements.md,
+filings.md, valuation.md and financial ADR. All nine TSMC 6-K records
+matched submissions. MU's historical growth is ineligible for PEG.
+ALNY's filing fallback reconciled with the overlapping original amounts.
+Missing capital inputs remain soft warnings. NVDA and LRCX lack
+separated PP&E evidence. PAYX's newer quarter differs from December 4.
+FSLR and INTU match the equivalent fiscal quarters. AVGO, ADI and KEYS
+ROIC gaps are documented. Keep SQ, CFLT, ROKU and the WOLF comparability
+warning visible without adding replacements.
+
+## GitHub and consumer verification
+
+Two actual isolated GitHub transfers wrote the empty INVALID projection
+and receipt only to non-main publisher branches. First run 52209811725.1
+used qa-v2-destination-52209811725 and qa-v2-receipt-52209811725.
+The fresh destination commit f6ce5ad83cf24377df2ab55ad1e73b13fd623ba0 and
+receipt commit d94e2127a8de84e1108dc03f6a88abdada796cb1 use the corresponding
+52210654067 suffix. All 382 bytes including final LF matched SHA-256
+`e621b724a081f00de2307f44116c688610fbb4745e8983c2efddafc9743fda03`.
+[Separate read-only evidence](https://github.com/funzi7/quality-screener/actions/runs/52211713831)
+verified both blobs and the latest diagnostic identity. Recalculation
+matched all 107 decisions. The real consumer rejected the non-production
+workflow and the missing main receipt. No production success inferred.
+Temporary diagnostic workflows were removed.
+
+The shared queue ran five portfolio tests and ten isolated scenarios with
+540 archived market frames and copied states. The recorded INVALID and
+unaltered isolated receipt preserved all 14 pending instructions across
+both account sizes. A simulated empty list, newer failure and four separate
+quote gaps also froze orders. A simulated valid monthly control produced
+11 reconciled next-open fills. A stale TECH close left both combined
+valuations marked historical. No trades, production state or history changes,
+deployment or Telegram delivery.
+
+Chromium checked 40 status cards at desktop and mobile widths. A subsequent
+preview-only Hebrew direction change preserved the summary and all ten
+unsent report files byte for byte. Static inspection verified ten RTL
+wrappers. A supplementary browser recheck received SIGTERM while waiting
+in the device queue.
+
+## Final candidate verification
+
+The [exact-head verify job](https://github.com/funzi7/quality-screener/actions/runs/52213770423/job/161463497932)
+succeeded at 03:02 UTC with 169/169 self-checks and 111 tests, no skips,
+including the pinned consumer. Workflow lint and git diff --check passed.
+[Codex review](https://github.com/funzi7/quality-screener/pull/5#issuecomment-8125933711)
+completed at 03:03:32 UTC on the same SHA with no findings. Both review
+threads are resolved. No separate Gate check was reported.
+
+The [latest review finding](https://github.com/funzi7/quality-screener/pull/5#discussion_r5069946839)
+on 4c915d6 was reproduced on actual AMD at the February 4 cutoff. The fix
+applies reviewed nonfinancial amendments before selecting the latest
+statement on both provider paths. The original 0000002488-26-000018 now
+survives the same-day 0000002488-26-000021 with a note. Missing originals
+and unreviewed amendments remain blocked. Independent Codex QA verified
+the fix, both regressions and unchanged December AMD, TSLA, NET and AXON
+selection. This completes candidate QA. The live capture above retains
+its own calculation SHA. Release and positive authorization remain blocked.
+
+The 44-file change since 3d0970d includes provider routing, filing and
+period reconciliation, coverage, validation policy, workflow permissions,
+portfolio smoke tooling, tests and evidence. See PROJECT_STATE.md for the
+checkpoint sequence, HANDOFF.md and handoffs/CONTEXT.md for resumption.
+The working tree and index were clean at the verified upstream SHA.
+The memory helper must preserve other projects' local and remote changes.
+
+## Required follow-up
+
+1. Obtain authorized reporting evidence for at least 33 additional core
+   names and a dated issuer/class/FX and annual GAAP EPS source for A.
+   Do not lower the floors. Recalculate both route denominators on a
+   new private run, refresh dated issuer reviews, reassess exclusions and
+   retain only a genuine healthy zero-pass scan as VALIDATED_EMPTY.
+2. Despite admin access, GitHub returned 403 on protection, rulesets and
+   effective main rules, requiring Pro or a public repository. No upgrade
+   or visibility change. Require enforceable review of changes, protection
+   against historical reruns, current checks and verified narrow writes
+   under that policy. Weekly workflow 300108280 keeps Sunday 09:00 UTC.
+   Only the publication job requests Contents write. No overrides.
+   A manual dry run on main also supersedes previous evidence and freezes
+   authorization. Use isolated diagnostics.
+3. Keep PUBLISH_SCREENER_V2 disabled. Obtain separate owner approval for
+   any credential, canary, merge, activation or deployment. Recheck
+   independent read-only evidence and both main branches. Exercise genuine
+   valid, empty, failed and interrupted cases after approval. No actual
+   orders, sends, production transfer, dispatch or dashboard release.
+4. Keep the P2 Long-Term Compounders strategy separate with the complete
+   research list in TODO.md. Paper Trader P1/P2 work remains separate,
+   including frontend status, data QA, historical gaps, delivery receipts,
+   XFlux, operational statuses, benchmark audit and read-only Android.
+5. Resume by checking pwd, SHA, tracking, locks, writers, staged and
+   unstaged diffs, untracked files, project state and both handoffs.
+   Preserve unrelated work and use the shared job and memory helpers.
+
+---
+
+## Prior handoff retained as history
+
 # Quality Screener P0 and V2 publisher handoff
 
 ## Candidate
