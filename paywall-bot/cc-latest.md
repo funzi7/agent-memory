@@ -31,8 +31,9 @@
   `paywall-bot-themarker.service` is active as PID 869863 with `NRestarts=0`.
   Maintenance and health/monitor/daily-health/authority-compaction scheduling
   are enabled. RSS and Telegram discovery are healthy, extraction outage is
-  inactive, ready count is zero and the four remaining deferred rows are on
-  normal future schedules.
+  inactive, and the recovery backlog reached zero ready rows. Four deferred
+  rows remain on normal schedules and may become ready on later cycles; one was
+  ready at the final `06:30:19Z` audit.
 - A controlled restart stopped PID 860640 only after the publication in-flight
   set was empty. It retained one pending RSS trigger, waited for fenced
   maintenance, started PID 869863, completed a fresh poll/mirror and made no
