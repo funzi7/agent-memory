@@ -1,3 +1,88 @@
+# Quality Screener P0 · December 28, 2026 · private evidence review
+
+**Release blocked.** The latest live scan correctly returned INVALID.
+Keep both repositories private. Production authorization and publication
+remain disabled until every acceptance gate passes and the owner gives
+separate explicit approval.
+
+Updated 2026-12-28 05:10 UTC. Codex GPT-6 and four independent workers, funzi7 only.
+Started from b37891b48e614db6aacbbd2d979317154cd4cf8d. Verified
+[PR 5](https://github.com/funzi7/quality-screener/pull/5) open at
+`6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9` on `fix/validated-financials-v2` tracking
+`origin/fix/validated-financials-v2`. The pinned private consumer
+`e12c714c1be414f012221a96ba19e0cfb5f559d0` came from an independent
+export of [PR 27](https://github.com/funzi7/paper-trader/pull/27).
+Parallel consumer checkout read-only. Preserved unrelated local work.
+No private raw inputs, credentials or portfolio copies belong in memory.
+
+## Evidence and coverage
+
+* [Final calculations](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/final-measurement.md),
+  [107 rows](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/evidence/2026-12-28/acceptance/coverage.csv),
+  [field totals](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/evidence/2026-12-28/acceptance/coverage.json)
+  and [filing reconciliations](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/evidence/2026-12-28/acceptance/filing-checks.csv)
+  retain private period and source evidence. One authorized capture
+  52225198366. The corrected [diagnostic 52227814477.1](https://github.com/funzi7/quality-screener/actions/runs/52227814477)
+  at f8ac88da4ec0ebf014f2171214719c71f0c2bd20 used the same evaluator and
+  publisher as the final head. Discard intermediate run 52227285167.
+  A source-label discrepancy was fixed and cross-checked. Both
+  temporary workflows have been removed. No production dispatch.
+* 104 active SEC matches, 202 primary filings on 45 names, 100 Finnhub
+  statement pairs, 104 quotes and profiles. Keep all three inactive
+  rows in 107. Renewed three foreign disclosures for December 28 only.
+  One additional issuer via [revised revenue](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/additional-recovery.md).
+  86 SEC and three reviewed foreign records gave 89/107 (83.18%),
+  up from 88. Approved floors are 80% overall and per populated route.
+  Core needs 86. A 0/79 needs 64. B 10/10 needs eight, no investment
+  passes. One annual and 12 incomplete rows, five unavailable.
+  Four errors, exit 2, no active picks. No change to routing or gates.
+* [Valuation research](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/capital-research.md) covers 104 active
+  names, class and action evidence, dated quotes and 75 single-price
+  scenarios. None replaced same-date capitalization. No comparable
+  verified diluted EPS consensus pairs. [Provider checks](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/providers.md)
+  identify alternatives and licensing gaps. No paid sources or automated
+  Yahoo. Keep private request ledgers intact. Alpha Vantage remains
+  25/25 with no new calls. [SimFin V3](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/simfin-v3.md) reached 11/12
+  reservations. Eight sampled names had dated rows. Identity, shares
+  and quarterly requests errored. Ratios untested after consecutive
+  failures. No calls before December 29 at 04:54:28.712414 UTC. Check entitlement,
+  schema, latest ledger, holds and budget before any new measurement.
+  Never replay earlier requests or assume fresh eligibility.
+
+## Quality and remaining approvals
+
+* Local queue passed 169/169 self-checks, 227/227 tests with no skips
+  and the dry run. Fixed the earlier BILL provenance finding in
+  f8ac88d and verified that live and matrix decisions agree. Independent workers rechecked statement reconciliation,
+  provider conflicts, ledger safety, valuation and authority. BILL annual
+  verification used the hashed SEC snapshot without a second raw HTML parse.
+  Actionlint, local links and diff checks passed. [CI 52229167748](https://github.com/funzi7/quality-screener/actions/runs/52229167748)
+  passed the same 169 and 227 checks at this exact head. [Codex review](https://github.com/funzi7/quality-screener/pull/5#issuecomment-8125933711) completed at 2026-12-28T05:09:57Z for the same commit with no findings or unresolved threads. GitHub exposed the verify check. No separate native required gate was evidenced.
+* [Isolated GitHub delivery](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/joint.md#corrected-december-28-trial)
+  matched 383 bytes including the final newline before receipt creation.
+  Two non-production publisher branches only. Independent authenticated
+  reader 52228037613 rejected the diagnostic workflow and missing main
+  receipt. Positive cases and failure injection used controlled evidence.
+  [Portfolio smoke and physical RTL](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/portfolio-smoke.md#corrected-december-28-trial)
+  passed with ten copied cases and 540 market frames. Chromium at 1120
+  and 390 CSS pixels checked ten reports at both widths. Console and
+  Hebrew message preview inspected. No production edits, trades,
+  notifications, dashboard deployment, activation or merge.
+* Main has no native protection. [Offline authority](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/docs/authority-prototype.md)
+  passed eight design and fifteen prototype tests with disposable inputs.
+  No live proof. VPS access deliberately unverified at owner direction.
+  Require separate owner review before trust, hosting, identity, schedule,
+  cross-repository or consumer changes. Prove independent administration,
+  exact review, recomputation, durable revocation, narrow writes and fresh
+  authorization at mutation before any real release.
+* Next qualify dated issuer capitalization and annual GAAP diluted forecasts,
+  renew dated reviews and rerun the full private scan. No approved change
+  to the same-date rule. Recheck both floors and independent grant evidence.
+  Any later commit needs fresh matching review and CI. Keep P1/P2 consumer
+  work and Long-Term Compounders separate in the [ledger](https://github.com/funzi7/quality-screener/blob/6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9/TODO.md).
+
+---
+
 # Quality Screener P0 recovery · December 28, 2026
 
 **Release blocked.** The private run cleared the core and Track B coverage
