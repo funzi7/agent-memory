@@ -1,3 +1,122 @@
+# Quality Screener · December 29, 2026 · offline acceptance
+
+**Release blocked, scan INVALID, production disabled.** Both repositories
+remain private. No merge, deployment, production publication, messages,
+portfolio changes or trades. The owner chose existing evidence and
+keyless sources while Actions-only API keys remain inaccessible locally.
+
+Updated 2026-12-29T10:24:05.765133+00:00.
+Codex GPT-6 with four independent workers; funzi7 identity. Continued
+from 6f929f0a21eda892cbaed1f4dc4fe2d13bdd92e9 without resetting or hiding
+work. Final publisher candidate **81fa3bed959a084489ebd1f0296efc366fa2c5fb**,
+tree c6eef6e809f3ac0322ff9999351d8b2f751d0021, branch
+fix/validated-financials-v2 tracking origin. [PR 5](https://github.com/funzi7/quality-screener/pull/5)
+remains open. Pinned read-only Paper Trader candidate
+**c2aa3ea82ed1be589c89d8404118281b98e956e5**, [PR 27](https://github.com/funzi7/paper-trader/pull/27).
+No consumer checkout or repository changes.
+
+## Current measured evidence
+
+* [Acceptance](https://github.com/funzi7/quality-screener/blob/81fa3bed959a084489ebd1f0296efc366fa2c5fb/docs/dec29-acceptance.md),
+  [107-row coverage](https://github.com/funzi7/quality-screener/blob/81fa3bed959a084489ebd1f0296efc366fa2c5fb/docs/evidence/2026-12-29/coverage.csv)
+  and [independent audit](https://github.com/funzi7/quality-screener/blob/81fa3bed959a084489ebd1f0296efc366fa2c5fb/docs/evidence/2026-12-29/measurement-audit.json):
+  core **89/107 (83.18%, minimum86)**, A **0/79 (minimum64)**,
+  B **10/10 (minimum8)**, zero eligible. Same as December28. All107 retained,
+  including SQ/CFLT/ROKU. 102 evaluated, one annual, twelve evaluated
+  incomplete, five unavailable. Four systemic errors; zero active picks.
+  No thresholds, route definitions, ranking or same-date valuation policy changed.
+* Fresh SEC:104 active issuers,202 primary filings,411 initial requests
+  including registry, plus9 bounded source rechecks =420. Independent
+  recomputation checked2136 TTM quarters and3290 source inputs. Nine
+  ALNY/BILL documents were reviewed after terminal script markup changed;
+  all financial values unchanged. Complete alternative byte sets are
+  date/CIK bound; mixed, missing or unknown sets remain rejected.
+  Dated ASML, SPOT and TSM reviews renewed. Regression cases retained.
+* [Providers](https://github.com/funzi7/quality-screener/blob/81fa3bed959a084489ebd1f0296efc366fa2c5fb/docs/dec29-providers.md):
+  authorized raw IEX prices for104 universe names plus GOOG are research
+  observations, not verified issuer capitalization. Selected historical
+  actual-share concepts on94 rows yielded zero same-date shares, caps
+  or qualified annual EPS forecast pairs. Official issuer, exchange and
+  central-bank evidence did not remove the missing prerequisites. IBKR
+  capability request failed; follow-up aborted before dispatch. No new
+  IBKR observation. No automated Yahoo retrieval.
+* Finnhub current local calls explicitly unattempted:312 for104 active
+  issuers. No stale observation received a fresh retrieval timestamp.
+  SimFin11 recorded attempts and Alpha25 preserved; no new keyed calls,
+  quota resets or ledger replacement. SimFin service hold elapsed
+  December29 04:54:28.712414 UTC, but available current quota and keys
+  remain unverified. Ratios untested. Preserve ledgers and obtain current
+  entitlement/budget before any future request. No paid access or billing.
+* [Compounders research](https://github.com/funzi7/quality-screener/blob/81fa3bed959a084489ebd1f0296efc366fa2c5fb/docs/compounders.md)
+  is operational and separate from A/B:523 annual observations across100
+  names, with all107 rows retained. Revenue/EPS/FCF growth overlap across
+  3/4/5-year horizons is27/25/20. Availability matrix and196 field counts
+  independently reconciled. Normalized ROIC, historical valuations and
+  general business-risk reviews remain unavailable or pending research.
+  No scores, thresholds, interpolation or automatic execution added.
+
+## Tests, review and release status
+
+* Final local run completed10:16:13 UTC:169 self-checks,276 tests with no
+  skips, dry run, annual measurement and browser passed. All73 tested
+  files matched the committed tree. Independent full-task Codex QA found
+  no unresolved defect; all523 annual observations and706 CAGRs checked.
+* [Integration](https://github.com/funzi7/quality-screener/blob/81fa3bed959a084489ebd1f0296efc366fa2c5fb/docs/dec29-integration.md):
+  51 focused tests,41 tests from pinned consumer, ten copied-portfolio
+  scenarios,23 offline authority tests (included in the suites). The
+  373-byte INVALID wire used explicit unverified local run1.1. Independent
+  disposable readback and five-field offline receipt matched bytes.
+  Consumer rejected production authorization. Valid, empty, invalid,
+  malformed, replay, receipt, interruption, newer failure, missing price,
+  pending orders, monthly rebalance and both account sizes exercised.
+* Physical Chromium149 at1120/390:10 Hebrew reports,40 statuses,736
+  numeric cells and36 signed cash amounts passed. Visual inspection caught
+  a preview cash-sign issue; scoped CSS fixed it and a glyph-position
+  regression passed. Final screenshots manually inspected. Exact wire,
+  receipt, summary and six archived inputs unchanged. All previews remain
+  private. Local tests do not establish live release authority.
+* Authentic [Codex review](https://github.com/funzi7/quality-screener/pull/5#issuecomment-8125933711)
+  by chatgpt-codex-connector[bot] completed at2026-12-29T10:21:31.176648Z
+  on81fa3bed959a084489ebd1f0296efc366fa2c5fb, no findings or unresolved
+  findings. Three prior review threads resolved. Independent local QA
+  also confirmed the exact committed tree; no review override used.
+* Automatic [CI run52499454409](https://github.com/funzi7/quality-screener/actions/runs/52499454409)
+  on exact final SHA failed without starting verify. GitHub annotation:
+  “The job was not started because an Actions budget is preventing further use.”
+  Read actual status once and inspected failure evidence; no dispatch,
+  retry, CI polling or wait for reset. Successful CI/Gate remains missing.
+* Shared heavy-build lock respected. One final waiter exited143 before
+  running; no result claimed. Replacement waited on the same lock and
+  completed. All final task jobs ended. Unrelated work preserved.
+
+## Exact remaining steps
+
+1. Recover verified same-date issuer-wide capitalization and comparable
+   current/next fiscal-year diluted GAAP EPS consensus. Preserve original
+   currency, ADR/classes, outstanding shares, dates and corporate actions.
+   No stale-share substitution or historical-growth forecast proxy.
+2. Keep at least86/107 core and80% each populated route. Recompute actual
+   route denominators on every fresh scan. Missing names stay in107.
+   Continue free authorized sources only; provider access and reservations
+   must be checked before requests. Renew dated foreign reviews for a later day.
+3. Resolve independently administered live authority without paid or public
+   infrastructure. Native private main protection remains unavailable.
+   VPS remains unverified; offline prototype has no production permission.
+   Cross-repository trust changes, credentials and infrastructure require
+   separate approval. Never weaken Codex Gate or self-authorize from main.
+4. When Actions capacity returns, obtain successful exact-head CI and
+   authentic review/Gate evidence. Any new code commit requires renewed
+   tests and review. Complete authorized live joint evidence only after
+   required approvals. Do not infer it from the offline receipt.
+5. Obtain explicit owner approval before merge, deployment, publication or
+   Paper Trader activation. Keep Long-Term Compounders data/policy gaps and
+   Paper Trader P1/P2 backlog separate; no research-to-execution integration.
+
+Final memory update uses only agent-memory-finalize. Other memory paths
+and their untracked work remain untouched. Prior dated handoff follows.
+
+---
+
 # Quality Screener P0 · December 28, 2026 · private evidence review
 
 **Release blocked.** The latest live scan correctly returned INVALID.
