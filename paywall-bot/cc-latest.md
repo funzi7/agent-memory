@@ -1,3 +1,90 @@
+# Current handoff — Telegram Instant View investigation (2026-12-29)
+
+## Verified task state
+
+- Project is exclusively `funzi7/paywall-bot`.
+- Task branch: `fix/telegram-instant-view-verification-20261229`.
+- Final pushed project HEAD: `e17d87112d394a48a2bb85d2e6c67aedc0c82869`.
+- PR #149 is open, not merged, targeting `main`:
+  https://github.com/funzi7/paywall-bot/pull/149
+- Exact-head CI run `52458943493` and Codex Gate run `52458943603` both
+  terminated before a runner was assigned. Their job annotations say, “The
+  job was not started because an Actions budget is preventing further use.”
+  Both had runner ID 0 and no execution steps. This is an external budget
+  blocker, not a passing check and not evidence that the tests failed. Do not
+  bypass it. Trusted review, protected merge, deployment, physical bot-auth
+  inspection and natural follow-up remain unverified.
+- No production Telegram message or Telegraph page was created, edited,
+  deleted, or reposted. No production deployment was claimed.
+
+## Production evidence and diagnosis
+
+- Read-only VPS state at fetched commit
+  `de20cf562de4d4843abb21c9d1b3978ae068622a` reported latest poll
+  `2026-12-29T05:36:41.569812Z`; latest publication remained Telegram message
+  1816 at `2026-12-29T04:24:22.989512Z`. Direct systemd read-only inspection at
+  05:28 found PID 869863 active with `NRestarts=0`. No later direct systemd
+  observation was made.
+- Message 1791 (Dec 28 12:12 UTC) had a Telegram preview pointing to the exact
+  existing Telegraph URL from its successful-publication event, but no
+  `cached_page` around 17 hours later. The existing Telegraph endpoint
+  returned HTTP 200 to a read-only HEAD request. This is a real Telegram IV
+  absence, not a missing preview or wrong target.
+- A small metadata-only sample found `cached_page` on 5/12 TheMarker and 3/6
+  Tech Feed IL posts. No-IV results occurred before and after Dec 28. This
+  does not establish a channel-wide count, owner-reported ~99% baseline, or a
+  single deployment change point.
+- The fetched Tech Feed IL ledger had 35 `inspection_unavailable`, 62
+  unchecked `pending`, and 3 `not_applicable`; these are not proven missing-IV
+  results. The Tech poll workflow lacked `TELEGRAM_API_ID` and
+  `TELEGRAM_API_HASH`, while the previous inspector required user-session
+  credentials. The fix uses each tenant's existing bot token with a fresh
+  ephemeral Telethon `MemorySession`. Tech Actions must never receive or open
+  TheMarker's long-lived VPS `TELETHON_SESSION_STRING`.
+- Telegram metadata showed a missing server-generated `cached_page`. The
+  documented edit/preview APIs do not force IV generation; an edit ack is not
+  proof. No safe edit was justified. There is deliberately no automatic edit,
+  delete, repost, duplicate Telegraph page, or fake IV success.
+
+## Implementation and local validation
+
+- Added bounded post-poll verification for both tenants. It checks existing
+  Telegram message ID, resolved peer and exact Telegraph destination, and
+  distinguishes IV present, preview/no IV, pending/no preview, mismatch and
+  unavailable. Rechecks are capped at five per poll, spaced by 20 minutes,
+  limited to 48 hours, and honor bounded Retry-After. TheMarker uses a
+  separate `iv_verification` map seeded only from exact successful
+  `publication_events`; Tech publication ledger/accounting remains intact.
+- Added the body-free owner-only read-only inspection CLI/workflow; fixed the
+  Telegraph doctor to resolve environment-configured channels; updated both
+  tenants and the Tech Poll's bot-auth configuration. Article content,
+  extraction, quality floors, titles, publication accounting and sends were
+  not changed.
+- Local full suite after fetched state commits: 3,310 tests passed, 3 skipped.
+  `tests.test_message_format`, compileall, 24 workflow YAML parses, tracked
+  shell `bash -n`, all 21 Codex Gate Node tests and `git diff --check` passed.
+  Tracked production state was unchanged by tests. Physical bot-auth
+  inspection could not yet run because the diagnostic workflow is available
+  only on protected `main` and the PR is not merged.
+
+## Exact continuation
+
+1. Keep PR #149 open and do not merge while Actions budget blocks exact-head
+   CI/Gate. Resolve the budget through the repository owner/admin's normal
+   process, then verify CI and trusted current-head review on the exact pushed
+   SHA. Address any real P1/P2 and rerun all checks.
+2. Merge only via the repository's protected Merge Bot after green exact-head
+   CI and trusted review. Do not create Telegram or Telegraph writes.
+3. Once merged, dispatch the read-only Instant View inspection workflow for
+   known-good and known-missing-IV controls in both channels. Record actual
+   bot-auth result and exact `cached_page` outcomes, then verify first
+   post-merge poll telemetry and natural follow-up for message 1791. Do not
+   claim production remediation or guaranteed IV generation.
+4. Update this memory only after actual merge/CI/physical evidence and finalize
+   via `/root/work/bin/agent-memory-finalize`.
+
+---
+
 # paywall-bot handoff — 2026-12-28 UTC (TheMarker VPS recovered)
 
 ## Final repository and review state
