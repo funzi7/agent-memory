@@ -1843,3 +1843,16 @@ No broker/provider QA or manual device DB write; network-capable physical UI rem
 - Final head `5870eba`: PR Build Gate and Workflow Scripts Tests passed; Codex exact-head receipt
   `6816115535` "Didn't find any major issues. Reviewed commit: `5870eba121`" (2026-11-12 06:07 UTC);
   `check-codex-status` green. PR #19 OPEN and unmerged (`no-automerge`, `needs-owner`).
+
+### 2026-12-29 11:45 UTC — coordinated OPT repair round, CI budget blocked
+- OPT final pushed HEAD: `d69d80b66c657c5e6344f16af5454937d13d5de7`; source commit `ffc25c8d01110a0c644b66d0bf92813e00e45ca9`; same PR19 OPEN/unmerged.
+- Local full2719/225classes/0fail/0error/8skip; corrected focus104/0; Node84/Python4; compile/APK pass.
+- APK1.0.0 67224196bytes SHA256 `937a7f8a6d1e91b84d2b6e5792b1548b85d73188d3c5d66935f5c27bf81243d8`, original signer verified,
+  delivered version-named Download, NOT installed. No live provider/broker/device QA or settings changes.
+- Flex durable same-reference recovery, buyer math/lifecycle/targets, CC scenarios, responsive/bidi UI,
+  issuer news, Buy-Write page/cache/fees/daily ownership, market evidence/sessions implemented and tested.
+- Actions budget prevents all required jobs from starting; native7 and Samsung layout remain unverified.
+- Review: github_codex / clean exact-head receipt; required Gates still budget-blocked; reviewed head d69d80b66c657c5e6344f16af5454937d13d5de7.
+- Sep1–28 remains4844.09 vs4741.75,residual102.34; WDCX92.93; September/YTD/November parity and
+  projection-authority decision remain open. No historical accounting changes or offsets.
+- Full current/future backlog and exact review/gate/artifact evidence: replacement cc-latest.md.

@@ -339,3 +339,24 @@ These are the same R1-R5 in `roadmap.md`.
 - Real-time streaming quotes — use polling only
 - Auto-trading / order placement — read-only by design
 - Tax filing automation beyond form generation — only generate, user files manually
+
+### 2026-12-29 11:45 UTC — coordinated OPT repair round, CI budget blocked
+- OPT final pushed HEAD: `d69d80b66c657c5e6344f16af5454937d13d5de7`; source commit `ffc25c8d01110a0c644b66d0bf92813e00e45ca9`; same PR19 OPEN/unmerged.
+- Local full2719/225classes/0fail/0error/8skip; corrected focus104/0; Node84/Python4; compile/APK pass.
+- APK1.0.0 67224196bytes SHA256 `937a7f8a6d1e91b84d2b6e5792b1548b85d73188d3c5d66935f5c27bf81243d8`, original signer verified,
+  delivered version-named Download, NOT installed. No live provider/broker/device QA or settings changes.
+- Flex durable same-reference recovery, buyer math/lifecycle/targets, CC scenarios, responsive/bidi UI,
+  issuer news, Buy-Write page/cache/fees/daily ownership, market evidence/sessions implemented and tested.
+- Actions budget prevents all required jobs from starting; native7 and Samsung layout remain unverified.
+- Review: github_codex / clean exact-head receipt; required Gates still budget-blocked; reviewed head d69d80b66c657c5e6344f16af5454937d13d5de7.
+- Sep1–28 remains4844.09 vs4741.75,residual102.34; WDCX92.93; September/YTD/November parity and
+  projection-authority decision remain open. No historical accounting changes or offsets.
+- Full current/future backlog and exact review/gate/artifact evidence: replacement cc-latest.md.
+
+- December architecture: private durable Flex pending references and pacing; Room33 nullable planned
+  close price plus frozen CAS V1/current V2; buyer-specific pure money/risk; hypothetical CC scenarios.
+- Instrument sessions, broker eligibility and quote entitlement/freshness are separate evidence types.
+  Market brief renders cached facts/unknown causes; report enrichment is explicit-owner refresh.
+- Buy-Write uses one canonical process collector/lifecycle with durable completed-attempt metadata,
+  optional signed fee estimates, bounded shared option budget and explicit unavailable exact evidence.
+- Independent OpenAI service remains plan-only and separate; no deployed API or scheduled automation.

@@ -1338,3 +1338,30 @@ Do not claim a clean exact-head review/gate until that placeholder is replaced w
   the loop after one row. Use `con.execute` for the inner query.
 - A doc edit sent through the shell whose text contains build or device words is wrapped by the
   heavy-build or ADB hook and waits in that queue. Edit documents with the file tools.
+
+### 2026-12-29 11:45 UTC — coordinated OPT repair round, CI budget blocked
+- OPT final pushed HEAD: `d69d80b66c657c5e6344f16af5454937d13d5de7`; source commit `ffc25c8d01110a0c644b66d0bf92813e00e45ca9`; same PR19 OPEN/unmerged.
+- Local full2719/225classes/0fail/0error/8skip; corrected focus104/0; Node84/Python4; compile/APK pass.
+- APK1.0.0 67224196bytes SHA256 `937a7f8a6d1e91b84d2b6e5792b1548b85d73188d3c5d66935f5c27bf81243d8`, original signer verified,
+  delivered version-named Download, NOT installed. No live provider/broker/device QA or settings changes.
+- Flex durable same-reference recovery, buyer math/lifecycle/targets, CC scenarios, responsive/bidi UI,
+  issuer news, Buy-Write page/cache/fees/daily ownership, market evidence/sessions implemented and tested.
+- Actions budget prevents all required jobs from starting; native7 and Samsung layout remain unverified.
+- Review: github_codex / clean exact-head receipt; required Gates still budget-blocked; reviewed head d69d80b66c657c5e6344f16af5454937d13d5de7.
+- Sep1–28 remains4844.09 vs4741.75,residual102.34; WDCX92.93; September/YTD/November parity and
+  projection-authority decision remain open. No historical accounting changes or offsets.
+- Full current/future backlog and exact review/gate/artifact evidence: replacement cc-latest.md.
+
+- Robolectric4.16.1 LEGACY graphics has non-measuring text shadows; never claim layout proof from it.
+  Native runtime lacks LinuxARM64. The narrow pre-sandbox guard skips7 locally, while supported CI
+  must execute all7 without skips. Plain Application/offline fixture Conscrypt settings never change app TLS.
+- Hide only the exact rejected successful B-S helper; filtering by a Hebrew opening word hides real
+  below-tick refusal and makes Fill appear inert. BsFillStatusPresentation centralizes this distinction.
+- Quote price/day baseline/actual timestamp/provider proof move together; new unproven quotes must
+  remove stale proof. Macro scheduled-release clock is not publication time; social URL needs real permalink.
+- Room33 plan field requires every builder plus backup and CAS-version compatibility; planned price is
+  not execution evidence and a plan-only edit must not invalidate broker P&L.
+- Buy-Write completed metadata survives restart, transient rows do not; expose missing report and let
+  owner refresh. Disk loss can invalidate once-only guarantees; do not promise stricter behavior.
+- GitHub Actions budget startup failure gives zero-step jobs and no logs; inspect check annotations.
+  It does not prove Codex review quota failure and cannot authorize fallback or budget changes.
