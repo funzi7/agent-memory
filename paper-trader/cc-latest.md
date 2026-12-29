@@ -1,3 +1,100 @@
+# Paper Trader · Release hold · December 29, 2026
+
+Codex · funzi7 · UTC. The private [PR 27](https://github.com/funzi7/paper-trader/pull/27)
+remains open on `fix/screener-consumer-v2` tracking origin at
+`c2aa3ea82ed1be589c89d8404118281b98e956e5`.
+GitHub verified branch, PR and base. Main remains
+`459ca1a0079cb99632b44f1e25fa38db358cd2e6`. Auto-merge is off.
+This supersedes earlier release instructions below. No production release,
+new frontend deployment, Telegram submission, real trade or Screener activation.
+
+## Release evidence
+
+- [Daily 52400027904](https://github.com/funzi7/paper-trader/actions/runs/52400027904)
+  was created Dec 28 at 22:33:27 UTC. Job 162085819518 never started.
+  No runner steps, execution, report or artifact. Preserve this missed
+  session alongside Nov 24, 25, 27 and 30, Dec 2 and 18 and older gaps.
+- [Exact-head CI 52476012203](https://github.com/funzi7/paper-trader/actions/runs/52476012203)
+  failed on job 162338810187 before runner allocation. Both annotations
+  explicitly identify the Actions budget. No retries, billing changes,
+  dispatch or waiting for the monthly reset. No release acceptance.
+- Independent Codex QA covered the entire candidate against current main.
+  The final local review confirmed the fixes for timing, split references,
+  unheld bounded orders, dashboard rights, delivery privacy and evidence
+  continuity. The [hosted Codex review](https://github.com/funzi7/paper-trader/pull/27#issuecomment-8178554667)
+  completed on the exact SHA with no findings and no unresolved threads.
+  Verified at 07:52 UTC. Review does not satisfy the missing CI gate.
+- The verified private recovery baseline covers 14 main files and both
+  pinned refs, including state, configuration and workflows. Keep all
+  snapshot bytes, manifests, decision inputs and delivery records private.
+  The final snapshot name on this host is `20261229-c2aa3ea` in the
+  owner-only release store. Recapture and verify immediately before release.
+- Queued rerun passed 776 self-checks, 130 tests, synthetic dry run,
+  actionlint, whitespace checks and stable historical audit digests.
+  Four original state inputs and the legacy YAML retained their hashes.
+  Free data returned 540 of 553 series. The detached latest-close exercise
+  covered all 24 books, emitted no fills, prepared two unsent text parts
+  and a chart and repeated with no file changes. Both filters correctly
+  reported OFF on the Dec 28 QQQ close below a valid SMA200. No missing
+  session or trade was inserted into production.
+- Readback matched all three historical Pages data objects and eight
+  shell files. Chromium checked 50 desktop and mobile RTL views across
+  deployed assets, a staged shell and a private exercise. Only this
+  sanitized handoff changes here. Keep the reviewed local receivable
+  display staged until authorized frontend release.
+
+## Steps after the budget reset
+
+Read the private repository's `docs/rollout.md`, `docs/recovery.md`,
+`docs/acceptance.md`, ADR 004, `docs/tech-posting.md`, `docs/forward.md`
+and `docs/dashboard.md`. Treat historical instructions below as dated.
+
+1. Verify free capacity, job startup and exact-head PR CI once available.
+   No blind retry or production replay. Confirm current Codex review,
+   zero unresolved findings and all applicable gates. Check the live
+   refs and jobs again. Older Daily and Jan 1 quarterly refresh could
+   advance main before release. Reconcile changes, preserve latest
+   receipts, take a new snapshot and repeat validation. Every new head
+   requires fresh CI and review. Stop on changed accounting inputs.
+2. Verify the maintained shell update and reviewed merge tree under
+   release authority. Use the protected merge process only after the
+   hold clears. Verify actual main SHA and checks. Preserve the weekday
+   22:30 UTC schedule. Jan 1 is closed. No automatic producer activation.
+3. Observe the next eligible natural run. Verify dates, inputs, orders,
+   trades, ledger, cash, gross rights, both blends, private evidence,
+   public digest readback, Hebrew mobile and desktop views, legitimate
+   new report and chart with distinct durable receipts. Stop at any
+   ambiguity. Do not rerun trades, resend historical content or overwrite
+   new events from backup.
+4. Register the exact frozen methodology at release. Admit the first
+   snapshot only after independent operational acceptance. The prospective
+   study has zero accepted observations. Track 252 subsequent sessions,
+   matching funded SPYM and SPY to the corresponding sizes. Keep gaps,
+   stale data and fixed-notional allocations distinct. Monitor storage.
+
+## Backlog
+
+- DONE locally · reviewed scheduled controls, isolated TECH entry,
+  recovery tools, dashboard preview and prospective methodology.
+- Pending physical validation · budget, CI, release, scheduled accounting,
+  publication, private receipts and prospective observation. No verified
+  TECH settlement date, withholding or payment. The approved gross rights
+  remain non-spendable. Future settlement needs evidence and must avoid
+  a second gain. Keep the original impossible trade row.
+- SUPERSEDED — owner-approved cancellation · all Twitter/X acquisition
+  and replacements, including PR 26. Preserve disabled signal execution,
+  both order sides, holdings and history. No coverage claim.
+- Pending separately · Quality Screener free-source qualification,
+  SimFin, valuation, EPS forecasts, TTM completeness and independent
+  release authority. Keep annual data separate. No publisher activation
+  before a separate review and joint V2 acceptance. Preserve the consumer
+  protections and pending orders.
+- Future · missing historical inputs, prospective research and a native
+  read-only Android APK with full history beyond 300 transactions.
+  No strategy changes, threshold tuning, paid services or trading.
+
+---
+
 # Paper Trader · Operational acceptance · December 28, 2026
 
 ## Current release record
