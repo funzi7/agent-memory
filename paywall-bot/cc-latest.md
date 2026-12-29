@@ -14,6 +14,9 @@
   blocker, not a passing check and not evidence that the tests failed. Do not
   bypass it. Trusted review, protected merge, deployment, physical bot-auth
   inspection and natural follow-up remain unverified.
+- The follow-up Codex Auto-Fix workflow run `52459101946` also failed before
+  starting its archive job for the same Actions-budget reason; it made no
+  branch change. PR head remains `e17d87112d394a48a2bb85d2e6c67aedc0c82869`.
 - No production Telegram message or Telegraph page was created, edited,
   deleted, or reposted. No production deployment was claimed.
 
