@@ -1,3 +1,213 @@
+# Verified free-account qualification and release hold · December 30, 2026
+
+Quality Screener HEAD: **a2ebc1cc6024a7f78fcfb794151ff49bb032ac25**.
+Branch fix/validated-financials-v2 tracks origin/fix/validated-financials-v2.
+Normal push and private/open PR5 head verified. Tree
+0c0ee2b4fcc2018a8b1e7d48a3c6fbb3192f4406. Sole parent is previous candidate
+377bc71fd9d1dd88bca43ea54ff520f461767aea. Only funzi7 identity; clean tree.
+Paper Trader remains read-only at reviewed candidate
+c2aa3ea82ed1be589c89d8404118281b98e956e5, private/open PR27. Neither PR
+has auto-merge enabled. No merge, deployment, production write, message,
+order, trust activation, billing change or agent credential provisioning occurred.
+
+**Global validation: FAILED.** Core TTM90/107 (84.11%, minimum86),
+Track A0/80 (minimum64), Track B10/10 (minimum8); no eligible picks,
+scan INVALID. Same-date issuer capitalization, P/S, comparable annual
+diluted GAAP EPS, forward P/E and PEG remain unqualified. Native private
+main protection remains unavailable; independently administered live
+release authority is unverified. V2 authorization remains disabled.
+Existing legacy scheduled workflows were left unchanged, not disabled.
+
+## Real free-account evidence
+
+Owner supplied secure local FMP/Equibles configuration and confirmed free
+accounts, usage0/250 and0/100 daily. No secrets or restricted response
+values were committed or exposed. Credentials remain outside Git.
+FMP23/23 authenticated requests returned HTTP200,83,383 response bytes;
+227 requests remain by local subtraction only. Server remaining allowance
+and rolling500MB bandwidth are unverified. Equibles13/13 returned HTTP200,
+109,151 bytes; headers show87/100 remaining and reset2026-12-31T00:00:00Z.
+No quota reset, retry or107-symbol expansion. Both durable private ledgers
+remain preserved; re-read actual ledgers/account allowance before new calls.
+No automatic assumption that a calendar date restores capacity.
+
+The12-listing sample represents11 universe issuers plus auxiliaryGOOG:
+TSM,MU,ALNY,NVDA,PAYX,FSLR,LRCX,INTU,ASML,SPOT,GOOGL,GOOG.
+FMP tested12 profiles and11 NVDA endpoint observations (price, shares,
+current/historical cap, annual estimates, quarterly statements, ratios/EV).
+Equibles used one12-symbol annual-estimate batch and12 listing requests.
+All returned response-level access, not qualified financial coverage.
+Zero incremental validated TTM, caps or forward forecast pairs.
+
+NVDA vendor shares match earlier SEC December7 observations, not the
+December29 valuation date. Internal price-times-shares arithmetic does not
+prove same-date outstanding shares. Equibles EPS pairs include9 non-GAAP,
+3 GAAP listings; onlyFSLR/GOOGL align GAAP,USD and requested security, but
+all24 EPS labels lack verified dilution and publication provenance.
+TSM/ASML currency/share bases require unresolved conversion; SPOT isEUR.
+FMP NVDA estimates lack currency/publication and an exact currentFY pair.
+Combined tangible/intangible CapEx and debt amounts numerically matching
+differing lease additions remain inadmissible as standalone PP&E or
+verified borrowing; no documented vendor accounting classification is inferred.
+Five annual EV calculations internally reconcile but fail point-in-time
+historical-valuation evidence. ASML official analyst roster and results
+provide no qualifying current/next annual diluted GAAP consensus.
+
+Previous SimFin/Alpha/Finnhub reservations and holds remain preserved;
+no keyed calls without verified credentials/allowance. Retained104IEX
+prices do not supply admissible issuer cap. No Yahoo automated retrieval.
+See docs/provider-acceptance.md and107-row
+ docs/evidence/joint-acceptance/coverage-plus-providers.csv.
+
+## Financial and research gains
+
+Fresh isolated evaluation reuses valid original same-day official receipts,
+without relabeling them new network observations. Original491 official
+requests retained;20 targeted additional primary filings returned200.
+All107 issuer dispositions preserved. Sea adds reconciled optional current
+and prior assets,parent equity,cash/STI and goodwill from52 original cells
+and26 annual anchors; no inferred debt or diluted quarterly shares.
+Latest cash42→43,equity96→97,assets100→101. Core/routing unchanged.
+Independent weekly audit:2160 flow observations,3324 inputs plus partial
+observations,92growth and90 adjustedFCF/Rule40 recalculations.
+
+Compounders546 annual observations across102 issuers;102partial,5invalid,
+zero complete. Three/four/five-year revenue/EPS/FCF intersections30/27/24
+unchanged. Latest debt30→34,net debt25→29,average capital19→24,
+NOPAT64→72,observedROIC15→18,interest coverage43→50; principal schedules
+32latest/166historical. Capital scope reconciles minority/redeemable
+interests without invented mappings. ORCLFY25–26 returns withdrawn where
+scope remains unresolved. Economically normalized ROIC and qualified
+historical valuation remain0. Owner option4 remains: defer scoring/ranking
+until capital/valuation evidence is complete. No weights, new thresholds,
+A/B changes, allocation or Paper Trader integration.
+
+Annual independent audit:15001 source inputs,106 reviewed original
+accessions (103 original source files plus3 earlier fiscal-focus reviews;
+112 total primary receipts include9 amendment files),15 amendment notes,
+123 signed tax lines,918 growth computations,15564 window results.
+All47508 public availability flags across107rows×444columns match;
+20771 measured values include2688 explicit zeros,26737 remain unavailable.
+Normalization adjustment ledgers remain descriptive/unapplied.
+
+Research-only stale-share comparison:57 TrackA one-price illustrations,
+55 positive-growth,34 P/S condition passes using earlier counts. Historical
+factor extremes yield34/31 passes;171 flags independently verified using
+exact rational arithmetic. These are scenarios, not uncertainty bounds or
+admissible valuation. Maximum age14/30/60/90 days retains0/8/26/56.
+No alternative capitalization or adjusted-EPS policy was adopted.
+
+## Actual acceptance and interruptions
+
+Publisher169 self-checks passed. Full suite ran357:356passed, one negative
+fixture failed after stronger normalization validation. Two
+lines were added to the fixture: one comment and one assignment updating
+the normalization copy. All16 focused annual-audit tests then passed0.485s.
+84/85 measured runtime/reference/test/workflow hashes unchanged; no source
+module changed after the successful source/financial audits. Dry run,
+pinned dependency check, actionlint and git diff --check passed.
+A complete green357 rerun is still PENDING, not inferred from focused PASS.
+
+Real focused consumer41tests passed without Python network events. Current
+local transfer stopped before any copy/receipt because the private launcher
+used an unsupported identity mode; guard correctly rejected it. Corrected
+launcher is prepared, guard unchanged. Current transfer/readback,ten copied
+portfolio scenarios and producer1120/390browser checks remain PENDING.
+Three shared-hook queued reservations exited143 before execution: one
+before measured suite, two after. Final wrapper directly loggedSIGTERM15
+at08:44:28.524500Z. Cause unknown; no hook timeout found, no worker claims
+sending it. Owner coordination question remains pending. No lock bypass or
+unrelated process cancellation. No active task heavy jobs or CI waiter.
+
+Read-only full Paper Trader acceptance separately PASSED776self/130tests,
+50 Chromium checks at desktop/mobile1280/390 with visual inspection of
+samples, four repeat
+historical audits and five additional copied-portfolio scenarios. Existing
+historical authentic canary evidence retained, no resend/newlive message.
+No synthetic missed-session settlements or performance observations.
+Both production ref/tree/file inventories matched at07:33 and08:08UTC
+(receipt inventory
+SHA05ac23cba911026f5aabc9f774b0feaaba2b988ebe93f95a21f56ebc97cdb8fa),
+consumer checkout clean; five protected publisher files independently
+rechecked unchanged after push. Current producer pending checks cannot be
+replaced by the consumer or older producer pass.
+
+Offline authority regression protections remain passed in the measured
+suite. No verified owner-controlled VPS path/admin boundary, enrollment,
+least-privilege live identity, independent recomputation or live revocation
+service exists. Local prototype PASS is not live enforcement. No cross-repo
+trust-contract or automation-core change, new credential or installation.
+
+## Exact-head review and hosted checks
+
+Independent Codex complete-diff SOURCE QA passed all36 committed paths,
+171-path predicted tree and85 candidate source hashes. No unresolved source
+P1/P2 finding. Runtime acceptance remains conditional as stated above.
+Authentic GitHub Codex review completed at2026-12-30T08:58:12.312144Z
+for a2ebc1cc6024a7f78fcfb794151ff49bb032ac25, no findings and no unresolved
+findings. Bot chatgpt-codex-connector[bot], comment8125933711 updated
+08:58:13Z. Verified directly through authenticated GitHub API.
+https://github.com/funzi7/quality-screener/pull/5#issuecomment-8125933711
+No newer project commit, acknowledgement override or fabricated Gate pass.
+Native required-gate enforcement remains unavailable separately.
+
+Automatic publisher run52716121985, job/check163150072355, source
+ a2ebc1cc6024a7f78fcfb794151ff49bb032ac25 failed before any runner step.
+Annotation: Actions budget preventing further use. No dispatch or retry.
+Consumer exact-head run52476012203/job162338810187 remains budget-blocked
+atc2aa3ea. Its authentic review comment8125018829 is unchanged at that SHA.
+Both candidates lack successful hosted acceptance; no calendar-reset
+assumption or attempt to bypass missing CI. Dec29 Paper Trader scheduled
+run52628398840/job162860254567 also never ran; preserve missed session.
+
+## Resume and owner actions, in order
+
+1. Recheck Git, remote heads, applicable instructions, processes/locks and
+   this checkpoint. Preserve all work and other projects' memory changes.
+   Resolve unknown queued-run termination before another heavy reservation;
+   do not blindly retry or bypass shared lock. Prepared private final runner
+   is /tmp/qs-acceptance.20e7ycqj/final.py; inspect its assertions and any
+   existing outputs before use. It has not executed. It rotates original
+   private outputs and writes tracked evidence; preserve the original
+   manifest and dates, inspect any resulting diff, and obtain fresh exact-
+   head review if a new commit follows. Do not use an alternate checkout
+   to bypass local changes. Private scratch is resumable evidence, not
+   durable published production state.
+2. Qualify actual same-date cap and annual dilutedGAAP forecasts or obtain
+   explicit approval of measured alternative policies. No broader provider
+   crawl is justified without a concrete missing-field target. Preserve
+   current free ledgers and restricted evidence; no further key request now.
+3. Complete pending full publisher runtime and real producer/consumer local
+   transfer/portfolio/browser checks. Preserve source manifests and exact
+   consumer SHA, then rerun only checks affected by genuine changes.
+4. Verify genuine Actions capacity and safe diagnostic exact-head workflows
+   before hosted execution for both repositories. No legacy schedules,
+   historical report/transaction reruns, automatic merge/deploy or paid
+   upgrades. Existing schedules can independently resume when capacity
+   returns; their state was not changed by this task.
+5. Obtain owner approval for concrete independent private authority
+   enrollment, administration, credentials/trust contract and installation
+   before any live change. Preserve no-self-authorization, immutable review,
+   fresh verification, monotonic revocation and fail-closed receipt checks.
+6. Preserve Compounders descriptive research; normalized capital returns,
+   historical valuation/business risks remain data-limited. No scoring until
+   owner-approved policy. Paper TraderP1/P2 and authentic historical
+   reconstruction remain separate pending work. AlternativeTwitter/X is
+   SUPERSEDED — owner approved; do not restore it.
+7. Acceptance must remain FAILED until financial readiness, all runtime,
+   authentic exact-head review, hosted CI and live authority are satisfied.
+   Activation requires separate explicit owner approval after acceptance.
+
+Final project report: docs/joint-financial-acceptance.md; detailed provider,
+compounders, independent QA and joint acceptance reports linked there.
+Checkpoint finalized at 2026-12-30T08:58:57.533504+00:00.
+Final memory transaction must use agent-memory-finalize exclusively.
+No direct state-changing Git operation is authorized inside agent-memory.
+
+---
+
+# Historical handoffs retained below
+
 # Final verified handoff · 2026-12-30T07:04:54.232535+00:00
 
 Quality Screener HEAD: **377bc71fd9d1dd88bca43ea54ff520f461767aea**.
