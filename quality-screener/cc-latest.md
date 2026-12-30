@@ -1,3 +1,168 @@
+# Final verified handoff · 2026-12-30T07:04:54.232535+00:00
+
+Quality Screener HEAD: **377bc71fd9d1dd88bca43ea54ff520f461767aea**.
+Normal branch push and GitHub remote SHA verified. PR5 is open and private;
+Paper Trader PR27 remains private at reviewed consumer
+c2aa3ea82ed1be589c89d8404118281b98e956e5. No consumer or production changes.
+
+**Validation: FAILED for release.** Core TTM is 90/107 (84.11%, minimum86),
+Track A 0/80 (minimum64), Track B 10/10 (minimum8). Required issuer
+capitalization and comparable annual diluted GAAP forecasts remain missing.
+FMP_API_KEY exists in Actions secrets but is unavailable locally. Actual
+FMP entitlement was not tested. Hosted CI was automatically queued by the
+normal push, then failed before starting because of the Actions budget.
+No retry, dispatch or wait for reset. Independent live release authority
+is still unverified and production authorization stays disabled.
+
+**Local acceptance and exact-head review passed.** 169 self-checks and
+327 tests passed again on the committed SHA; final suite36.195s. Independent
+Codex QA verified all52 changed Git objects and83 source manifest entries.
+Authentic GitHub Codex review completed at07:02:14Z with no findings or
+unresolved findings for the same SHA. Weekly/annual independent financial
+audits, all107 records, 41 consumer tests, ten copied-portfolio cases and
+physical desktop/mobile Chromium checks passed. State, pending orders,
+market input hashes and all production artifacts were preserved.
+
+Compounders research improved to546 annual observations across102 issuers,
+with revenue/EPS/FCF growth histories for30/27/24 issuers over3/4/5 years.
+The owner selected option4: **defer ranking until capital and valuation
+evidence is complete**. No scoring, weights, economic thresholds or new UX
+was approved. Alternative Twitter/X coverage is canceled, marked
+SUPERSEDED — owner approved. Other P1/P2 work remains separate.
+
+All task changes are committed; worktree clean; no active task jobs.
+Agent-memory finalization uses only the approved helper, preserving other
+projects' untracked files. Exact final memory SHA is verified externally
+after its successful push, avoiding a self-referential memory commit.
+
+# Quality Screener · December 30, 2026 · financial recovery
+
+**Release FAILED; scan INVALID; production disabled.** Final project HEAD
+377bc71fd9d1dd88bca43ea54ff520f461767aea, tree bf3244cd35ea7ac6ccd0fcb6cafc8cdb707bca29,
+branch fix/validated-financials-v2 tracking origin/fix/validated-financials-v2.
+Normal push succeeded; PR5 remains open and private. Only funzi7 identity.
+Read-only Paper Trader candidate c2aa3ea82ed1be589c89d8404118281b98e956e5,
+PR27, unchanged. Root Codex with four independent GPT-6.3 Astra persistent
+workers. Updated 2026-12-30T07:01:03.176331+00:00.
+
+## Approved scope and owner decisions
+
+Continue all eight December 30 parts without rebuild or lost local work.
+Free authorized sources; no Actions dispatch/retry/reset wait, no paid data,
+public conversion, cross-repository writes, production sends, state changes,
+trades, merge or deployment. Preserve strict same-date issuer capitalization,
+annual diluted GAAP consensus, all A/B gates and 80% health floors.
+Owner selected Compounders option4: defer ranking until capital and valuation
+evidence is complete. No scores, weights, economic filters or UX changes.
+Alternative Twitter/X search is SUPERSEDED — owner approved. Other P1/P2
+consumer work remains outside this repository and separate research.
+
+## Actual financial and provider evidence
+
+[Consolidated report](https://github.com/funzi7/quality-screener/blob/377bc71fd9d1dd88bca43ea54ff520f461767aea/docs/dec30-acceptance.md),
+[107 rows](https://github.com/funzi7/quality-screener/blob/377bc71fd9d1dd88bca43ea54ff520f461767aea/docs/evidence/2026-12-30/coverage.csv),
+[fields and percentages](https://github.com/funzi7/quality-screener/blob/377bc71fd9d1dd88bca43ea54ff520f461767aea/docs/evidence/2026-12-30/coverage.json).
+Core89→90/107 (84.11%, minimum86); A0/79→0/80 (minimum64); B10/10
+(minimum8), zero eligible, INVALID. 86 normalized SEC plus four reviewed
+issuer records. All107 retained including inactive SQ/CFLT/ROKU. 102
+evaluated,12 incomplete,five unavailable, four systemic A errors, no active
+picks. Required cap/P/S/annual EPS/forwardPE/PEG counts allzero. WeeklyROIC4,
+SBC100/107 observations; preserve missing versus reportedzero.
+
+Sea's eight original 6-K reports reconcile116 sourcecells and nine PP&E
+narratives to annual20-F; 16 source hashes verified. TTM revenue30,319.420M,
+prior21,037.037M, OCF5,541.140M, PP&E1,205M, SBC538.516M,
+ordinary NI1,756.615M; adjustedFCF3,797.624M, Rule40 56.6493884953.
+Preserve ±1M capex precision and configured-gate endpoint decisions.
+No inferred debt, nine-month diluted quarters or annual valuation accepted.
+ASML/SPOT/TSM dated evidence renewed. ALNY/BILL nine financial bodies
+unchanged apart from one exact empty terminal SEC delivery-script element;
+raw hashes retained, canonical fingerprints fail closed on other changes.
+
+491 actual SEC identified requests succeeded. 104 current issuer fact and
+submission captures,202 primary Inline documents. 312 Finnhub requests
+explicitly unattempted without local key. SimFin11 reservations and Alpha25
+remain intact; no elapsed hold treated as reset. FMP_API_KEY repository
+Actions secret exists, created/updated2026-12-30T06:21:24Z. GitHub cannot
+return its value. No local credential supplied, no authenticated FMP call,
+actual entitlement UNKNOWN. Bounded offline plan/classifier prepared; no
+production/network transport added. Owner offered local file path but has
+not supplied it. Never request the value in chat or extract Actions secrets.
+
+Authorized IEX104universe closes+GOOG, officialCBC/ECBFX andTWSEshare
+observations qualified for research, not same-date cap. 73single-price
+illustrations (57of80A) add zero admissible valuations. 21of55 historical
+share comparisons differ>0.5%; 53within-filing comparisons also measured.
+Three targeted8Ks include Axon's323,975share delivery, not a netbalance.
+IBKR capabilitycall succeeded; targeted MU/TSMearnings search failed
+UNAVAILABLE/connectionfailed, no retry. No annual forecasts recovered.
+Equibles documented semantics investigated, no account/liveentitlement.
+
+## Compounders and independent arithmetic
+
+546annualperiods/102issuers vs523/100; all107 rows. Revenue/EPS/FCF CAGR
+intersection30/27/24 over3/4/5years vs27/25/20. Latestdebt14→30,netdebt7→25,
+averagecapital4→19,observedROIC2→15,interestcoverage0→43,EPS98→102,
+FCF83→90,adjustedFCF80→90. 55annualobservedROIC,40incrementalreturns.
+102partial,fiveinvalid,zerocomplete: economicnormalization,historical
+valuations and full businessrisk review remain missing. No hidden scoring.
+Independent audit:11,721sourceinputs,42directreviewedcolumns,84original
+filingreviews,15amendmentreviews,918CAGRs,15,231windowresults. Independent
+48-digitDecimal verification matched546periods,395taxbases,282rates,
+265NOPAT,66averagecapitals,55ROIC and40incrementalROIC. All43,442 public
+availability flags match private data. Stripped/substituted primaryreview
+and invalid scope/schema now reject;12separatemutations rejected.
+
+## Validation and review checkpoint
+
+169selfchecks and327tests passed, no skips; fullsuite31.290s. Final weekly
+output audit reconstructs2,160completequarters/3,324inputs plus40partial
+quarters/60inputs. Dryrun,pipcheck,actionlint anddiffcheck passed; seven
+exactdependency pins, immutableworkflowusesunchanged. Firstaudit failures
+(6-K deliverydate versusquarterend; timestamp versusdate) fixed and final
+remeasure+audit+consumer pass.83runtime/reference/test manifestentries match.
+Independent localQA verified52changedGitobjects and83manifestentries for
+exactHEAD 377bc71fd9d1dd88bca43ea54ff520f461767aea; no unresolved findings. Additional exact-head repeat passed 169/169 self-checks and 327 tests
+in 36.195 seconds. The committed worktree remained clean.
+
+41pinnedconsumer tests,10copiedportfolio scenarios, physicalChromium1120/390
+passed;40statuses,736numericcells,36signedamounts perviewport. Holdings,
+pendingBUY/SELL,missingprices,monthlycases andalloriginalinputhashes protected.
+Final373-byte localwire SHA256024fb7ddd89a6646004b23e88f9df3cea7365df9656ccbc6226b36cd64840a0d.
+Local receipt is disposable/offline only, no realActionsrunidentity.
+Authorityprototype fixes restartadmincontinuity,revocationbetweenwrites,
+blankCIjobs andnonintegerowner/repo IDs. No liveadministration claim.
+
+Authentic Codex comment8125933711 completed at 2026-12-30T07:02:14Z
+for exact HEAD377bc71fd9d1dd88bca43ea54ff520f461767aea. Both findings flags
+are false. Author chatgpt-codex-connector[bot], verified through GitHub.
+Review URL: https://github.com/funzi7/quality-screener/pull/5#issuecomment-8125933711 Automatic hosted run52699026635.1,
+check163093677386 verify, failed beforestart: Actionsbudgetpreventinguse.
+No dispatch/retry/poll/waitreset. Successful hostedCI/Gate remainsBLOCKED.
+No productionauthority,nativeprivateprotection oractivation enabled.
+
+## Next permissible actions and private replay
+
+Exact-head local repeat and authentic review are complete and passed.
+Finalize this project memory exclusively with agent-memory-finalize, then
+verify both remote SHAs. Preserve unrelatedmemoryuntrackedwork. No project
+edits pending;52taskfiles pushed, cleanworktree. No active task jobs or CI waiter; all four assigned workers finished.
+Privatecapture /tmp/qs-dec30.giee0MhL, frozenconsumer/archives under
+/tmp/qs-dec30-integration.Z3P0ct4u. Source metadata, logs and screenshots
+stay private; public numeric SEC references and coverageflags are committed.
+Never reuse localdiagnosticrun1.1 forauthorization. Onresume recheckGit,
+locks,processes,ledger andhandoffs. Preserve all historicalcheckpointdocuments.
+
+Remaining release steps: securelocalFMPaccess+verifiedfreeallowance;
+qualifiedsame-datecap andannualGAAPforecasts for≥80%routedA; preserve≥86core;
+reviewliveauthorityadministration andobtainexplicittrustchangeapproval;
+when capacityreturns successful exactheadCI/Gate and renewedauthenticreview;
+actualauthorizedisolatedlivejointacceptance; separateapproval for anymerge,
+deployment oractivation. Compoundersranking remainsdeferred pendingcomplete
+capitalandvaluationevidence. No paid orvisibility workaround.
+
+---
+
 # Quality Screener · December 29, 2026 · offline acceptance
 
 **Release blocked, scan INVALID, production disabled.** Both repositories
