@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "guard": 0,
+    "joint": 0,
+    "measure": 2,
+    "weekly-audit": 0
+  },
+  "complete": "Complete 2027-01-01T09:57:46.112437+00:00 /tmp/qs-jan01.jyflr4oz/integration/pt-d6d8f454e1d1/accept-z3ppmx_j/preview",
+  "consumer": "d6d8f454e1d19ef51b783975a8ede959de777ff3",
+  "consumer_tree": "dd69799a68fb4e987aa3dbf68ef820ac060074ee",
+  "generated": "2027-01-01T09:57:30+00:00",
+  "hashes": {
+    "copy": "68a1b9a8c73d71a0ba29da3064650ba3b9be30082ddbfdedc52ed740f869de4a",
+    "identity": "7c572085da693177c9a159de51fcdaba05eadc091047670fbb898715fd833191",
+    "manifest": "53a5d7d673d1b536d8046d98546878acf93e762e9cc7ff33709eed66b5ee058f",
+    "receipt": "4b5f6654a4a33a37310e2c732d80977475414794da99547886c58d1046b9f099",
+    "source": "68a1b9a8c73d71a0ba29da3064650ba3b9be30082ddbfdedc52ed740f869de4a",
+    "summary": "ac338cad6abf8143d2b8163c93beb8516e0988e284d76423165b641b533dfdee",
+    "workflow": "237c5deb576f46d0ad3f90cffc3332a93ee0770bd7e46ba81baa4af806bd43f2"
+  },
+  "preview": "/tmp/qs-jan01.jyflr4oz/integration/pt-d6d8f454e1d1/accept-z3ppmx_j/preview",
+  "producer": "e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4"
+}

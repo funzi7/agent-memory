@@ -1,0 +1,61 @@
+{
+  "date": "2027-01-01",
+  "repository": "funzi7/paper-trader",
+  "remote": {
+    "repo": "paper-trader",
+    "head": "d6d8f454e1d19ef51b783975a8ede959de777ff3",
+    "tree": "dd69799a68fb4e987aa3dbf68ef820ac060074ee",
+    "main": "459ca1a0079cb99632b44f1e25fa38db358cd2e6",
+    "main_tree": "9814ec6e1b9e835cb5a176fe7fa1c6bc5869fa8a",
+    "private": true,
+    "pr_state": "open",
+    "auto_merge": null,
+    "proposed_merge": "5748c938033e4fbd2ebff9bcf970335443fb9a3b"
+  },
+  "acceptance": {
+    "repo": "paper-trader",
+    "sha": "d6d8f454e1d19ef51b783975a8ede959de777ff3",
+    "ci": [
+      {
+        "id": 53116541154,
+        "name": "Paper consumer tests",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "d6d8f454e1d19ef51b783975a8ede959de777ff3",
+        "path": ".github/workflows/consumer-ci.yml"
+      }
+    ],
+    "review": [
+      {
+        "id": 8125018829,
+        "url": "https://github.com/funzi7/paper-trader/pull/27#issuecomment-8125018829",
+        "state": {
+          "code_review": {
+            "commit_sha": "d6d8f454e1d19ef51b783975a8ede959de777ff3",
+            "has_any_findings": false,
+            "has_unresolved_findings": false,
+            "status": "completed"
+          },
+          "security_review": {
+            "commit_sha": null,
+            "has_any_findings": null,
+            "has_unresolved_findings": null,
+            "status": null
+          }
+        }
+      }
+    ]
+  },
+  "production_authorization": false,
+  "global_validation": "FAILED",
+  "legacy_workflow_states": {
+    "quality-screener/300108280": "disabled_manually",
+    "paper-trader/293680311": "disabled_manually",
+    "paper-trader/300574817": "disabled_manually"
+  },
+  "limitations": [
+    "Native private branch protection unsupported; live independent authority unverified.",
+    "Screener strict same-date capitalization and annual comparable GAAP diluted EPS forecasts remain unavailable.",
+    "Paper Trader fresh authorized market/news capture and final production go/no-go pending."
+  ]
+}
