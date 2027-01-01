@@ -1,10 +1,24 @@
-# Current handoff — Instant View follow-up and production blockers (2027-01-01 08:44 UTC)
+# Current handoff — ambiguous-send recovery, monitor and IV blockers (2027-01-01 10:34 UTC)
 
 ## Verified repository and PR state
 
 - Project identity is only `funzi7/paywall-bot`.
-- Current `origin/main` and local `main` are the same exact HEAD:
-  `29d5b837c4df9963482921a20469ad27a056b42a`. The project worktree is clean.
+- Project `origin/main` advanced normally to state commit
+  `752e63f861169edae7e8545b6049cf26053eb771`. The task branch
+  `fix/themarker-ambiguous-publication-monitor-iv-recovery-20270101` was
+  created from `29d5b837c4df9963482921a20469ad27a056b42a` and safely
+  fast-forwarded. The latest pushed task HEAD is
+  `0133193b31203a95adafdd06a4e32b6fae5de288`.
+- PR #155 is OPEN, targets `main`, and is not merged. At pushed HEAD 013 Codex
+  exact-head review found two P1s: wrong D-Bus timer object path and quarantine
+  health preventing safe deploy readiness. Both are fixed in the current
+  staged project worktree, including a corrected encoded path and red exit-10
+  degraded readiness only after all runtime/authority checks. These fixes are
+  NOT committed or pushed yet. The commit hook has waited behind the shared
+  `/root/work/.locks/heavy-build.lock` since 10:20 UTC, held by another
+  project's validation. Do not bypass the lock. Current staged work must be
+  committed/pushed normally when it releases; then obtain new exact-head CI,
+  trusted Codex review, and Gate. Do not merge before those are green.
 - Existing PR #149 was already merged by protected Merge Bot at
   `2d6d16a30e121e441e78d180ec8625912b8fd937` (reviewed branch head
   `fece8dbad11ea50a92a3b087519f8674e9fd8fe9`). Its trusted exact-head CI and
@@ -42,15 +56,23 @@
   returned the same unavailable-to-this-observer result. Both workflows exited
   2 by design because requested inspection was unavailable/missing. No current
   IV availability is established for either tenant.
-- TheMarker mirrored state still has poll `2026-12-29T15:02:55.467430Z`, last
-  acknowledged publication message 1828 at `2026-12-29T12:00:46.379998Z`, 3
-  deferred and 111 terminal rows. Independent read-only VPS audit identified
-  fail-closed exit 78 at 15:04:45 UTC after a Telegram `TimedOut` send at
-  15:04:38.821 UTC. The private journal retains an in-flight RSS trigger and
-  a pending trigger; private state has 5 deferred rows vs 3 mirrored. The
-  timeout lacks durable receipt proof. Generation 2 and Actions drain remain
-  in effect. Do not restart, sync, clear the journal, reconcile by guess, or
-  replay; do not deploy while destination/checkpoint ambiguity remains.
+- Independent read-only VPS audit confirms publisher exit 78, Health failed,
+  monitor.timer active/elapsed with `NextElapseUSecMonotonic=infinity`,
+  generation-2 VPS owner and Actions drain. Latest mirrored TheMarker poll is
+  `2026-12-29T15:04:39.104939Z`; latest acknowledged publication is message
+  1828 at `2026-12-29T12:00:46.379998Z`. Private state SHA-256 is
+  `ad05d73177df3c6c57554c0d0580cf939fffa2fa2f432b5f5723ecfccb41de9e`, journal
+  SHA-256 is `ef7467b8e4340b920f2e7685a6aaac5e92cd911de946758edd5d47b66e192beb`,
+  owner SHA is `eacd68f784ebb01314efd189ab5f1f3310dc92691825309b4dd0354bed588f91`,
+  health SHA is `388f549539f2f4c13c15089385f4463d6a33bf99a7d9e390dbe6353f3ed2493d`.
+  Exact URL `https://www.themarker.com/news/macroeconomics/2026-12-29/ty-article/.premium/000001a2-c21d-df37-aff6-dbbfc3790000` had retry 1, `telegram_send_failed:TimedOut` after `send_started_at`; no publication event/receipt exists. `message_missing` is not proof of non-delivery. No service/state mutation has been performed.
+- PR #155 implements body-free per-identity quarantine, exact journal archive,
+  generation/state/receipt fencing, mirrored identity marker and a private
+  sidecar digest; it prevents retry/replay and lets unrelated work proceed only
+  with durable proof. A versioned migration matches only the exact audited
+  fingerprints, restores one retry, archives the journal, and never resends or
+  claims delivery. It is synthetic-tested only, not applied to production.
+  It also fixes the monitor timer's first and failure-relative schedule.
 - VPS Health unit was failed; monitor timer was active/elapsed without a next
   firing (`OnBootSec` and `OnUnitActiveSec`, no `OnActiveSec`). Pre-outage
   cgroup memory peak was 193,662,976 bytes below `MemoryHigh=201,326,592`;
@@ -66,37 +88,63 @@
 - No artificial Telegram post/DM, existing-message edit/delete/repost,
   Telegraph create/edit, Backfill, manual production-state edit, TheMarker
   Poll dispatch, or VPS deployment occurred. Scheduled Tech production polling
-  continued normally.
+  continued normally. Current Tech IV is not established: run 53113209099 was
+  Tech and 53113205629 TheMarker, and both bot-auth jobs returned WebPageEmpty.
+  TheMarker runtime user-session read-only sample found cached pages with
+  expected targets at 1734/1816/1828; 1750/1791 returned WebPageEmpty and
+  1829/1830 were missing. No Tech user-session observation is authorized or
+  available; message 3060's current IV remains unknown.
 
 ## Validation actually completed
 
 - `.venv/bin/python -m tests.test_message_format` passed.
-- `.venv/bin/python -m unittest discover -v`: 3,316 passed, 3 skipped.
+- `.venv/bin/python -m unittest discover -v` on pushed HEAD 013: 3,334 passed,
+  3 skipped. The newest staged P1 fixes were covered by focused
+  `RuntimeMonitorTests` plus `DeploymentAssetsTests`: 31/31 passed; a full
+  suite rerun after these staged changes is pending because the shared heavy
+  lock remains held.
 - `.venv/bin/python -m compileall -q .` and `-m compileall core sites tests`
   passed; 24 tracked workflow YAML files parsed; `bash -n` passed for all 9
   tracked shell scripts; Node `--check` passed and `--test` passed 21/21;
   `git diff --check` passed.
-- All tracked state SHA-256 values were identical before and after tests.
-  Both exact-head hosted CI runs passed, and final-main CI passed on the final
-  SHA above. No unsupported provider or IV success was claimed.
+- All tracked state SHA-256 values matched the pre-test snapshot. At pushed
+  HEAD 013, hosted `test-message-format` passed, but Codex Gate is red on the
+  two then-unfixed P1s; the current staged fixes have no CI/review yet. Local
+  `systemd-analyze verify` was attempted and cannot resolve the deployment-only
+  `/opt/paywall-bot/current/.venv/bin/python` ExecStart path, so physical unit
+  validation remains pending. No unsupported provider or IV success was
+  claimed.
 
 ## Exact continuation
 
-1. Keep TheMarker stopped/drained under generation 2 while the in-flight send
+1. Do not terminate the queued project commit or bypass the global heavy-build
+   lock. Wait for lock release; it should commit the staged P1 fixes and push
+   to the same branch/PR #155. Verify project `git status`, exact remote head,
+   then run the full local suite and all canonical validations.
+2. Wait for exact-head CI, Codex review and Gate. Address any real current-head
+   P1/P2, push normally, and repeat. Do not use an override label or paid
+   fixer; the repo's automatic Claude fixer reported billing_error with 0
+   tokens on earlier heads.
+3. Keep TheMarker stopped/drained under generation 2 while the in-flight send
    is ambiguous. Use only conclusive authenticated read-only destination and
    receipt evidence plus reviewed controlled reconciliation; fail closed if
    the outcome cannot be proven. Preserve private checkpoint and journal.
-2. Do not repair existing Telegram/Telegraph objects. `WebPageEmpty` is
+4. Do not repair existing Telegram/Telegraph objects. `WebPageEmpty` is
    unavailable to this bot observer, not a no-IV verdict. Do not infer IV from
    a Telegraph URL or an API acknowledgement.
-3. Observe the first natural Tech poll after #152 and record IV statuses. For
+4. Observe the first natural Tech poll after #152 and record IV statuses. For
    TheMarker, first resolve safe runtime ownership/delivery state and monitor
    first-fire recovery through approved review/deployment gates. No natural
    TheMarker publication/latency acceptance is currently available.
-4. Project main is `29d5b837c4df9963482921a20469ad27a056b42a`; final-main CI
-   passed. No further project commit is needed for this handoff. Agent-memory
-   must only be finalized with `/root/work/bin/agent-memory-finalize`; preserve
-   unrelated dirty memory files/directories.
+5. Project main remains at the normal fetched state commit above; PR #155 must
+   remain open/unmerged until protected gates are green. Deploy only through
+   the approved path, then observe timer first-fire, safe migration, actual
+   service/poll/state continuity, natural publication and IV metadata for both
+   tenants. No such post-change physical acceptance exists yet.
+6. Agent-memory contains unrelated untracked `.lock` and reset-wiring scratch
+   directories. Preserve them. Finalize this update only with
+   `/root/work/bin/agent-memory-finalize`; do not run direct Git mutations in
+   agent-memory.
 
 ---
 
