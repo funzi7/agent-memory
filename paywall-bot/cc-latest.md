@@ -1,4 +1,106 @@
-# Current handoff — Telegram Instant View investigation (2026-12-29)
+# Current handoff — Instant View follow-up and production blockers (2027-01-01 08:44 UTC)
+
+## Verified repository and PR state
+
+- Project identity is only `funzi7/paywall-bot`.
+- Current `origin/main` and local `main` are the same exact HEAD:
+  `29d5b837c4df9963482921a20469ad27a056b42a`. The project worktree is clean.
+- Existing PR #149 was already merged by protected Merge Bot at
+  `2d6d16a30e121e441e78d180ec8625912b8fd937` (reviewed branch head
+  `fece8dbad11ea50a92a3b087519f8674e9fd8fe9`). Its trusted exact-head CI and
+  review passed; the Tech bot-token environment mismatch was corrected there.
+- Evidence exposed a separate observer bug: bot-auth Telegram reads returned
+  `WebPageEmpty` even for Tech message 3060, previously observed with a
+  `cached_page` through a user-session diagnostic. Treating this as pending or
+  no-IV was not a valid user-visible verdict. PR #152 changed
+  `WebPageEmpty` and context-free `WebPageNotModified` to
+  `inspection_unavailable` with unknown booleans, while keeping `WebPagePending`
+  distinct and preserving true `WebPage`/no-cached-page as `preview_no_iv`.
+  PR #152 merged as `732aee67b41572707946bdcbb1de1f2f827a232b`.
+- PR #152 exact-head CI run `53112747471` passed; trusted Codex review on exact
+  head `274f9f18563c265048ce445cff9cb32dd2797a4d` said “Didn't find any major
+  issues”; Gate run `53112961326` logged
+  `current_head_signal_no_active_findings`; Merge Bot merged through policy.
+- PR #154 reconciled project docs to actual post-merge evidence. Exact-head CI
+  `53114259031` passed on `537e04ec5829a6befea3132aac55cb244db07517`; trusted
+  review said no major issues on that exact head; manual exact PR Gate
+  `53114493014` passed and logged `current_head_signal_no_active_findings`;
+  Merge Bot run `53114532741` completed successfully and merged as final HEAD
+  `29d5b837c4df9963482921a20469ad27a056b42a`.
+- Final-main CI run `53114534121` passed on `29d5b837c4df9963482921a20469ad27a056b42a`.
+  No task changes were pushed directly to `main`; both follow-ups used normal
+  branches, exact-head review/CI/Gate and protected Merge Bot.
+
+## Physical production evidence and limits
+
+- Read-only post-#152 inspection workflow run `53113209099` (TheMarker) queried
+  message IDs 1791, 1828, 1829 and 1830. IDs 1791/1828 returned
+  `telegram_web_page_empty`, status `unavailable`, with preview/cached-page
+  booleans unknown. IDs 1829/1830 returned `message_missing`; this cannot
+  distinguish never delivered from later deleted and does not settle the
+  ambiguous send. Run `53113205629` (Tech Feed IL) queried 3060/3083/3129; all
+  returned the same unavailable-to-this-observer result. Both workflows exited
+  2 by design because requested inspection was unavailable/missing. No current
+  IV availability is established for either tenant.
+- TheMarker mirrored state still has poll `2026-12-29T15:02:55.467430Z`, last
+  acknowledged publication message 1828 at `2026-12-29T12:00:46.379998Z`, 3
+  deferred and 111 terminal rows. Independent read-only VPS audit identified
+  fail-closed exit 78 at 15:04:45 UTC after a Telegram `TimedOut` send at
+  15:04:38.821 UTC. The private journal retains an in-flight RSS trigger and
+  a pending trigger; private state has 5 deferred rows vs 3 mirrored. The
+  timeout lacks durable receipt proof. Generation 2 and Actions drain remain
+  in effect. Do not restart, sync, clear the journal, reconcile by guess, or
+  replay; do not deploy while destination/checkpoint ambiguity remains.
+- VPS Health unit was failed; monitor timer was active/elapsed without a next
+  firing (`OnBootSec` and `OnUnitActiveSec`, no `OnActiveSec`). Pre-outage
+  cgroup memory peak was 193,662,976 bytes below `MemoryHigh=201,326,592`;
+  there is no post-exit resource measurement. Runtime/monitor recovery and
+  production acceptance remain FAILED/BLOCKED, not a successful deployment.
+- Tech Poll `53112486993` completed before #152 merged: 2 official Telegram
+  sources read; six natural articles posted; 3 bumped, 1 permanent failure;
+  latest successful acknowledgement was message 3135 at
+  `2027-01-01T08:24:17.389743Z`, poll checkpoint at 08:24:28Z. This confirms a
+  normal Tech publishing cycle, but it used pre-#152 observer code, so it is
+  not post-fix IV telemetry. Wait for a natural post-fix poll; do not send a
+  test publication.
+- No artificial Telegram post/DM, existing-message edit/delete/repost,
+  Telegraph create/edit, Backfill, manual production-state edit, TheMarker
+  Poll dispatch, or VPS deployment occurred. Scheduled Tech production polling
+  continued normally.
+
+## Validation actually completed
+
+- `.venv/bin/python -m tests.test_message_format` passed.
+- `.venv/bin/python -m unittest discover -v`: 3,316 passed, 3 skipped.
+- `.venv/bin/python -m compileall -q .` and `-m compileall core sites tests`
+  passed; 24 tracked workflow YAML files parsed; `bash -n` passed for all 9
+  tracked shell scripts; Node `--check` passed and `--test` passed 21/21;
+  `git diff --check` passed.
+- All tracked state SHA-256 values were identical before and after tests.
+  Both exact-head hosted CI runs passed, and final-main CI passed on the final
+  SHA above. No unsupported provider or IV success was claimed.
+
+## Exact continuation
+
+1. Keep TheMarker stopped/drained under generation 2 while the in-flight send
+   is ambiguous. Use only conclusive authenticated read-only destination and
+   receipt evidence plus reviewed controlled reconciliation; fail closed if
+   the outcome cannot be proven. Preserve private checkpoint and journal.
+2. Do not repair existing Telegram/Telegraph objects. `WebPageEmpty` is
+   unavailable to this bot observer, not a no-IV verdict. Do not infer IV from
+   a Telegraph URL or an API acknowledgement.
+3. Observe the first natural Tech poll after #152 and record IV statuses. For
+   TheMarker, first resolve safe runtime ownership/delivery state and monitor
+   first-fire recovery through approved review/deployment gates. No natural
+   TheMarker publication/latency acceptance is currently available.
+4. Project main is `29d5b837c4df9963482921a20469ad27a056b42a`; final-main CI
+   passed. No further project commit is needed for this handoff. Agent-memory
+   must only be finalized with `/root/work/bin/agent-memory-finalize`; preserve
+   unrelated dirty memory files/directories.
+
+---
+
+# Historical handoff checkpoint — Telegram Instant View investigation (2026-12-29)
 
 ## Verified task state
 
