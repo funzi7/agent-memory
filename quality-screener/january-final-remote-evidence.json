@@ -1,0 +1,61 @@
+{
+  "date": "2027-01-01",
+  "repository": "funzi7/quality-screener",
+  "remote": {
+    "repo": "quality-screener",
+    "head": "e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4",
+    "tree": "763ca74e052c73cd91c7b00a34409d818c5cbcd0",
+    "main": "731facf48cd346eff35556763be0c185005779bc",
+    "main_tree": "46a363abdc295a44877b1e2c08c24bf6fe919f63",
+    "private": true,
+    "pr_state": "open",
+    "auto_merge": null,
+    "proposed_merge": "37622c0220254f5892bbba8d9ddfda397f96db0b"
+  },
+  "acceptance": {
+    "repo": "quality-screener",
+    "sha": "e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4",
+    "ci": [
+      {
+        "id": 53120410782,
+        "name": "Screener acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4",
+        "path": ".github/workflows/pr.yml"
+      }
+    ],
+    "review": [
+      {
+        "id": 8125933711,
+        "url": "https://github.com/funzi7/quality-screener/pull/5#issuecomment-8125933711",
+        "state": {
+          "code_review": {
+            "commit_sha": "e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4",
+            "has_any_findings": false,
+            "has_unresolved_findings": false,
+            "status": "completed"
+          },
+          "security_review": {
+            "commit_sha": null,
+            "has_any_findings": null,
+            "has_unresolved_findings": null,
+            "status": null
+          }
+        }
+      }
+    ]
+  },
+  "production_authorization": false,
+  "global_validation": "FAILED",
+  "legacy_workflow_states": {
+    "quality-screener/300108280": "disabled_manually",
+    "paper-trader/293680311": "disabled_manually",
+    "paper-trader/300574817": "disabled_manually"
+  },
+  "limitations": [
+    "Native private branch protection unsupported; live independent authority unverified.",
+    "Screener strict same-date capitalization and annual comparable GAAP diluted EPS forecasts remain unavailable.",
+    "Paper Trader fresh authorized market/news capture and final production go/no-go pending."
+  ]
+}

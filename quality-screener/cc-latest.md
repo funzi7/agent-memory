@@ -1,3 +1,394 @@
+# FINAL VERIFIED STATE · 2027-01-01T09:59:48.165570+00:00
+
+This heading supersedes stale current-status text in all earlier TODO,
+state/handoff and memory checkpoints. Historical records below are retained.
+Codex root and independent Codex workers completed the authorized January
+scope and documented genuine external/data blockers. Identity funzi7 only.
+
+## Final candidates, CI and review
+
+Quality Screener e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4, tree
+763ca74e052c73cd91c7b00a34409d818c5cbcd0, existing tracked branch
+fix/validated-financials-v2, private PR5 open/no auto-merge, clean and pushed.
+Hosted53120410782 passed169 self-checks/395 tests14.023s. Authentic direct
+Codex summary8125933711 completed exact-head no findings/no unresolved.
+Paper Trader d6d8f454e1d19ef51b783975a8ede959de777ff3, tree
+ dd69799a68fb4e987aa3dbf68ef820ac060074ee, existing tracked branch
+fix/screener-consumer-v2, private PR27 open/no auto-merge, clean and pushed.
+Hosted53116541154 passed776/132; authentic direct Codex8125018829 exact-head
+no findings/no unresolved. Independent complete-task and exact-commit QA
+passed both. Security-review fields null; no security-review/native Gate
+PASS claimed. No overrides. Proposed merge trees equal candidates; no merge.
+Sanitized remote facts are in january-final-remote-evidence.json.
+
+## Actual final joint and local acceptance
+
+Final source e5b6517 and consumer d6d8f45 generated09:57:30 and completed
+09:57:46UTC. Canonical heavy-run continuation11744 completed0. Guard0,
+scanner expectedINVALID exit2, weekly audit0 and joint0.41 consumer checks
+with zero Python network events,10 paired scenarios/20 copied accounts,
+11 historical fixture fills only, all original state protected. Actual
+local byte transfer/readback/receipt and actual consumer verified. Full
+107-row96-column matrix and every research field match corrected09:29
+scientific results; only head/time/timing differ. Physically inspected390
+and1120 Chromium:10 Hebrew reports each,736 numeric/36 signed values,
+zero misplaced/wrapped/clipped. Correct final head, INVALID/unverified1.1,
+frozen9/5 pending, missing TECH, social disabled, Telegram unsent.
+All5 QS protected/7 PT protected/15 recovery/15 maintained files,129-file
+exports,6 archives and214 corrected inputs unchanged. Both worktrees clean.
+
+Wire373 bytes/source=destination SHA256 68a1b9a8c73d71a0ba29da3064650ba3b9be30082ddbfdedc52ed740f869de4a.
+Receipt 4b5f6654a4a33a37310e2c732d80977475414794da99547886c58d1046b9f099.
+Summary ac338cad6abf8143d2b8163c93beb8516e0988e284d76423165b641b533dfdee.
+Manifest 53a5d7d673d1b536d8046d98546878acf93e762e9cc7ff33709eed66b5ee058f.
+Proof in january-final-joint-evidence.json; target offline:disposable only,
+run1.1 explicitly unverified. This is not a production receipt or permission.
+Earlier09:05 wire belongs to e789;09:29 to e789 plus working correction.
+Only the09:57 proof binds final e5. Both independent QA agents verified
+hashes, arithmetic, real screenshots and preserved state; no pending QA.
+
+QS full395 tests32.480s/169self, dry/dependencies/workflow lint/diff passed;
+independent weekly and annual-final audits passed. PT full776/132 and
+scheduled-copy regressions, offline audits, stale-clock control and50
+browser views passed. No history/settlement/forward observation fabricated.
+
+## Financial recovery and unresolved release requirements
+
+Core90/107(84.11%,minimum86),A0/80(minimum64),B10/10(minimum8),eligible0,
+INVALID4 systemic errors. Canonical SEC interest correction verified65/104
+raw issuers,41 trailing series,24 EBITDA,4 net-debt/EBITDA. AMZN/SNAP
+leverage flags become passes; final eligibility unchanged.255 inputs/206
+quarters and Adobe10,307USDm EBITDA independently reconciled. All original
+retrieval dates preserved; no generic-interest substitution or gate change.
+
+FMP retained23 authenticated free requests, zero new January requests because
+rolling bandwidth unverified. Equibles January3 bounded data calls used6
+units,94/100 remaining per last header untilJan2 00UTC;104 active issuers
+covered. Prior13 authenticated calls retained. Recheck actual allowance,
+never assume reset. Strict capitalization/P/S/annual comparable GAAP diluted
+EPS/forward P/E/PEG remain zero. Alternative age/basis policy is research
+only, not adopted. No Yahoo automation or paid provider.
+
+Compounders546 periods/102 issuers; growth30/27/24 over3/4/5years; debt39,
+net debt34,average capital27,observedROIC20,interest coverage55.116 recovered
+measurements; normalizedROIC0,qualifiedhistoricalvaluation0;102partial,
+5invalid,0complete. All546 annual scientific values unchanged after correct
+projection;65 snapshot hashes updated.398 valuation operands/42 share dates
+verified. Ranking remains owner-deferred option4. Separate P1/P2 research.
+X alternatives SUPERSEDED — owner approved; do not restore.
+
+All3 legacy workflows verified disabled_manually: QS300108280,PT293680311,
+PT300574817. PR CI active, spending controls unchanged, no paid usage/budget
+increase. Production mains remain QS731facf48cd346eff35556763be0c185005779bc
+and PT459ca1a0079cb99632b44f1e25fa38db358cd2e6, original trees unchanged.
+No merge/deployment/production dispatch/publication/message/trade/state write.
+QS integration remains disabled. Keep original-state rollback inventory,
+never automatically restore unsafe legacy schedules.
+
+Native private protection unavailable403;26 offline authority tests pass
+but independent live administration/enrollment/recovery/credentials/trust
+approval unverified. Local prototypes cannot confer permission. PT code
+acceptance is independent of QS failure, but fresh authorized adjusted
+market/corporate-action/news path, complete QQQ/held inputs and final owner
+go/no-go remain required. Current-clock holiday/stale control passed with
+QQQ UNKNOWN,no mutation; zero accepted forward observations.24 books last
+Dec24,476 ledger rows lastDec21, four zero-quantity pending BUY previews,
+unposted TECH1825 and historical gaps/settlement remain pending. No invented
+trades/returns. Final global validation **FAILED**.
+
+## Next actions and evidence
+
+Owner decisions: qualified valuation/forecast data or separate measured
+policy approval; FMP bandwidth confirmation before more requests; independently
+administered free authority path and explicit trust/infrastructure approval;
+authorized fresh PT inputs then bounded new-session acceptance and final
+go/no-go. Keep both PRs private/open and QS disabled regardless of PT readiness.
+
+Private /tmp/qs-jan01.jyflr4oz/interest-pin-current/proof.json and
+integration/pt-d6d8f454e1d1/accept-z3ppmx_j/preview; annual-final,interest-checks,
+remote-status and final-remote-heads; sanitized project docs/january-*.md.
+Earlier annual interruption143 preserved/excluded;35392 completed annual
+continuation.57915 exited143 while queued, no test start; cause unknown.
+11744 waited correctly and completed0. No lock bypass/duplicate job/unrelated
+termination. No active task shell/heavy job/CI waiter. Canonical memory helper
+finalization pending immediately after this note; no project edits planned.
+
+---
+Historical checkpoints follow; current status above takes precedence.
+
+# Current checkpoint precedence · 2027-01-01T09:52:49.746682+00:00
+
+This heading supersedes earlier current-status paragraphs in TODO, handoffs
+and dated memory sections. Renewed free hosted capacity is verified; both
+final candidate CIs and authentic direct Codex code reviews passed. Separate
+security-review fields are null; no security-review or native Gate PASS is
+claimed. PT current-clock stale-market control passed; fresh accepted forward
+observations remain zero. QS financial and live-authority acceptance FAILED.
+
+Only task job is reservation11744, queued since09:47:18 through canonical
+heavy-run; no test started yet. Earlier57915 exited143 before runner start,
+separate from the earlier partial annual interruption. Continuation35392
+completed annual-final successfully. Never use the partial annual directory.
+09:05 joint wire binds e789 only;09:29 corrected scan binds e789 plus five
+working source changes. Neither is final e5 identity evidence. Pending
+interest-pin-current will bind e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4
+if it completes. Existing full395/169 and90-source hash match plus hosted
+exact-head395/169 are verified. No source edits, no additional requests,
+no production action. Next inspect actual final joint result and finalize
+scoped memory without changing reviewed project heads.
+
+# Shared queue interruption · 2027-01-01T09:47:18.378852+00:00
+
+Final reservation57915 exited143 before acquiring the heavy slot; interest-pin-current does not exist and no check started. Hook inspected: standard flock, no internal timeout. Cause unverified, no unrelated process killed or lock bypassed. No active task process remains. Final395/169 local+hosted and authentic review remain passed on unchanged e5b6517. Make one bounded continuation through canonical heavy-run, with a private launcher recording signal and exit; no repeated successful suites. Finalization waits for actual outcome or records exact residual acceptance failure.
+
+# Final remote review evidence · January 1, 2027
+
+Quality Screener e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4 hosted
+53120410782 passed169 self-checks/395 tests; authentic Codex summary
+8125933711 completed with no findings and no unresolved findings.
+Paper Trader d6d8f454e1d19ef51b783975a8ede959de777ff3 hosted53116541154
+passed776/132; authentic summary8125018829 likewise clear. Independent
+local complete-task and exact-commit reviews passed. These direct reviews
+do not create native branch protection or a live independently administered
+release authority. No Codex Gate bypass, override, merge or activation.
+Both repositories private/open PRs/no auto-merge and main trees unchanged.
+Sole root heavy reservation57915 waits for final clean-head local joint
+proof; CI watcher completed and exited. Existing successful suites retained.
+No project changes planned. Next inspect actual joint/Chromium/retained-state
+proof, update this handoff with final results and finalize via canonical helper.
+
+# Final identity wait · 2027-01-01T09:40:38.933909+00:00
+
+QS e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4 clean/pushed; hosted53120410782 succeeded169/395 (14.023s) with reviewed actual consumer d6d8f45. Authentic final Codex review8125933711 still running. SoleCIwatcher93779 and soleheavyreservation57915 (pin-interest.py) waiting behind shared lock; no duplicate or bypass. Both remote heads/private/open/no-auto-merge and production trees independently verified; all three legacy workflows disabled_manually. Next inspect clean-head weekly/joint/Chromium proof, final review, then canonical scoped memory finalizations. No further project change planned.
+
+# January 1 correction candidate · 2027-01-01T09:38:57.692409+00:00
+
+Quality Screener e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4, tree
+763ca74e052c73cd91c7b00a34409d818c5cbcd0, pushed normally on existing
+fix/validated-financials-v2. Independent full-task and exact-commit QA
+confirmed44 task paths,16 correction paths and all90 tested source hashes.
+No unresolved independent finding. Authentic GitHub review and hosted
+run53120410782 are in progress; do not call those passed yet.
+
+Full395 tests/169 self-checks, weekly audit, annual-final and independent
+annual audit, dry run, workflow lint and diff check passed. Annual546
+periods unchanged;65 compact snapshot digests updated with correct canonical
+interest. All398 valuation operands and42 share dates independently matched.
+Core90/107,A0/80,B10/10,INVALID unchanged.41 trailing interest/24 EBITDA
+recovered; AMZN and SNAP leverage flags become passes, no final eligibility
+change. No extra source request or changed capture date. Prior interrupted
+annual directory retained and excluded; sole continuation35392 completed0.
+
+Paper Trader d6d8f454e1d19ef51b783975a8ede959de777ff3 remains clean,
+reviewed and hosted776/132 passed. Three legacy workflows remain disabled.
+Next clean-head joint run, authentic final QS review/CI, independent final
+state/hash readback, then canonical project-scoped memory finalization.
+No source edits pending. Global acceptance remains FAILED for financial
+inputs, independent live authority, fresh authorized PT market/news path
+and final owner production go/no-go. Historical checkpoints below retain
+their original status and are superseded as current state by this heading.
+
+# January 1, 2027 · Review correction in progress
+
+QS e78917e hosted169/392 passed but authentic review6582356133, comment
+5115728763 identified a real capitalization typo in SEC interest taxonomy.
+The canonical InterestExpenseNonoperating occurs in65/104 preserved raw
+issuers; the incorrect capitalized-O variant occurs in none. Root authorized
+the shared acquisition/normalization fix, consistent annual/audit cleanup,
+real-source regressions and corrected projections of original captured raw
+responses. Preserve timestamps, inline facts and all prior evidence. No generic
+InterestExpense substitution, threshold change or validation weakening.
+Full weekly/annual recomputation and exact new-head acceptance are next.
+No active CI watcher or heavy job. PT d6d8f45 remains reviewed and CI passed.
+Do not finalize or report e78917e as accepted while this correction is pending.
+
+# January 1, 2027 · Final candidate, direct review pending
+
+Quality Screener **e78917e36b45c8d213861cda8128b9dcba69b8c3**, tree
+47d6ccf1051ca173e5c279cacffa5bc40be1eded, pushed normally on
+fix/validated-financials-v2 tracking origin. Private PR5 open, auto-merge off,
+worktree clean. Paper Trader final **d6d8f454e1d19ef51b783975a8ede959de777ff3**,
+tree dd69799a68fb4e987aa3dbf68ef820ac060074ee, private PR27 open and clean.
+Both remote candidate SHAs verified. GitHub proposed merge trees equal each
+tested candidate tree; no actual merge occurred. Project identity funzi7 only.
+
+## Acceptance and authentic remote evidence
+
+The owner explicitly confirmed renewed January free Actions allowance.
+Existing spending controls were not changed; no paid plan, budget increase,
+billing activation or infrastructure purchase. Actual PR jobs ran:
+
+- QS run53117079896, attempt1, exact e78917e, SUCCESS:169/169 self-checks,
+ 392 unit/regression tests, dry run, exact private consumer checkout d6d8f45,
+ source identity and clean-diff assertions. No skipped integration substitute.
+- PT run53116541154, attempt1, exact d6d8f45, SUCCESS:776 self-checks,
+ 132 tests, offline synthetic dry run and repeated historical audits.
+- PT authentic Codex receipt8277556205 and full-SHA summary8125018829
+ completed with no findings/unresolved findings. Initial68af review questioned
+ archive continuity. Two real scheduled-path regressions proved original raw
+ books reach the archive, while before_fills only verifies trades; the reviewer
+ reassessed successfully. Strict equality/runtime/protocol were not weakened.
+- QS authentic exact-head review requested8277603907, summary8125933711;
+ completion is still pending at this checkpoint. Independent complete-task
+ Codex working and exact-commit QA passed with no remaining local findings.
+ Never treat that local review as the remote receipt or an enforced Gate.
+
+## Financial and research results: global acceptance FAILED
+
+Fresh Jan1 capture and repeated committed producer measurement retain
+90/107 core TTM (84.11%, minimum86), Track A0/80 (minimum64), Track B10/10
+(minimum8). Eligible0, four systemic errors, INVALID with empty active lists.
+Qualified same-date cap/P/S/annual diluted GAAP forecast/forwardPE/PEG all0.
+No universe shrink, threshold/routing/ranking change, annual substitution,
+missing-to-zero fill, forecast relabeling or production policy adoption.
+
+Actual SEC104 issuers,209 initial200 responses and202 renewed primary200
+responses; original receipts retained, four explicit dated foreign reviews.
+Only NKE Companyfacts changed. The independent audit covers3324 core inputs,
+2160 core quarter contributions, five partial research flows and Sea balances.
+Finnhub312 entries are unattempted without a local key, not SEC failures.
+FMP23 prior authenticated free responses retained with December dates;
+zero new January requests, rolling bandwidth unverified. Equibles actual
+104 active issuers, two batches plus targeted FSLR detail:6 units,94 remaining,
+reset header Jan2 00:00 UTC. Three bounded authorized free IEX reads and
+official ECB/CBC dated FX support research only. Private credentials and raw
+restricted responses remain outside Git; no new key provisioning or Yahoo
+automation. All107 rows, provider entitlements and precise missing semantics
+are in docs/january-providers.md and sanitized evidence matrices.
+
+Age14/30/60/90/unlimited A share-price illustrations0/6/16/52/57;
+unexpired annual pair illustrations0/2/8/16/16, all non-GAAP, hypothetical
+all-gate passes0/1/2/3/3. Elapsed-year forecasts kept separate. No option
+achieves strict required64 readiness; uncertainty scenarios are not guarantees.
+No alternate policy is approved or connected to live eligibility.
+
+Compounders546 periods/102 issuers, growth3/4/5 years30/27/24 unchanged.
+Latest debt34→39, net debt29→34, average capital24→27, observedROIC18→20,
+interestcoverage50→55.116 additional measurements with no prior value lost.
+47,508 public flags independently reconciled;20,887 measured including2688
+reported zeros,26,621 missing. NormalizedROIC0/qualified historical valuation0;
+102 partial,5 invalid,0 complete. Six-issuer36 historical plus6 current
+estimated annual valuation scenarios preserve original filing availability;
+398 original operands independently matched. Adobe normalization sensitivity
+is unapplied. Owner option4 remains: defer ranking, weights and economic gates.
+
+## Joint runtime, protection and production hold
+
+All previously completed local392/169, official-source annual/current and
+historical arithmetic, provider/ledger/failure regressions,26 offline authority
+cases, dependency pins, workflow lint, dry run and diff checks passed.
+PT776/132 locally plus50 earlier physical browser views; only new tests changed
+after that rendered source.49 frozen protocol/42 consumer hashes unchanged.
+Real Jan1 clock control skipped the holiday and rejected old Dec28 data for
+requiredDec31, QQQ UNKNOWN, zero network/delivery/state changes.
+
+Final committed pin check13084 passed:12+8 focused QS tests,41 actual consumer
+checks, ten paired portfolio cases (20 accounts),1120/390 Chromium and weekly
+audit. Fresh09:05:59 wire373 bytes SHA256
+9c0f981041a153cc5dbfe24a99f55481872555ed67d7fc6dc2707e106981dd95;
+independent copied destination identical. Receipt SHA256
+8ed75cdc0b5d0088021a29669bb2ecc59458bd97799169930ba2acc23a8e856c;
+case summary28cd22a3431bf2fab2f047656c112e61e43773c076bb52a4a57a6900f05635f3.
+Localrun1.1 is explicitly unverified and target disposable, never production
+authority. Eleven simulated next-open fixture fills only; no real orders.
+90 source files/214 inputs/129 exported consumer files and protected bytes
+rechecked. All20 account outcomes match prior evidence. Historical08:20/08:30
+provider/source receipts remain distinct from this new09:05 source identity.
+
+Fresh authenticated readbacks: QS300108280, PT293680311/PT300574817 all
+disabled_manually. Main refs unchanged QS731facf48cd346eff35556763be0c185005779bc,
+PT459ca1a0079cb99632b44f1e25fa38db358cd2e6. Immutable main trees/state inventories
+and local protected hashes unchanged; no legacy restoration, production
+dispatch, Telegram, deployment, portfolio mutation, historical replay or trade.
+No native private branch protection or enrolled independent live authority.
+No Codex Gate/Merge Bot workflow installed here; direct authentic review is
+documented honestly, not represented as enforceable protection. Offline26
+tests do not establish independent administration or permission.
+
+## Remaining decisions and precise next action
+
+Finish QS authentic review, inspect findings if any, then finalize both project
+memory directories through agent-memory-finalize from their own contexts and
+verify pushed SHAs. No direct memory Git mutations. Code and CI are complete;
+production acceptance remains FAILED regardless of a clean final review.
+
+Owner next actions: resolve admissible capitalization/forecast evidence or
+approve a separately reviewed measured policy; qualify fresh authorized PT
+adjusted-market/news inputs without silently replacing Yahoo methodology;
+approve concrete independent live authority enrollment/administration/trust
+changes after review; then make separate PT production go/no-go. Screener stays
+disabled independently. Preserve historical settlement/TECH reconciliation and
+zero prospective observations as pending. X alternatives are SUPERSEDED —
+owner approved. Compounders/P1/P2 remain separate research, no execution link.
+
+Private continuation: /tmp/qs-jan01.jyflr4oz/{pin-current,final-current,final-checks},
+integration/pt-d6d8f454e1d1, remote-status.json and hosted log files. One root
+CI/review watcher20002; no active heavy job or other writer in either project.
+
+---
+
+# January 1, 2027 · Hosted resumption checkpoint
+
+Owner confirmed renewed free Actions allowance, no spending-control change or
+paid use. Paper Trader68af6c683add59ca1241bef2bb5431fc605bf58f pushed normally;
+actual exact-head hosted run53115527157 passed776/130 plus offline steps.
+Authentic Codex review is running. QS remains intakea2ebc1c with all task work
+preserved; next pin the genuinely reviewed consumer and run only affected
+joint/identity checks, then normal QS commit/push/CI/review. One root watcher,
+no heavy task active. Both private PRs open, auto-merge off, three legacy
+workflows disabled. No production activation. Earlier allowance hold is now
+resolved by the owner's explicit confirmation and actual runner evidence.
+
+# January 1, 2027 · In-progress checkpoint, not finalized
+
+At 08:32 UTC root Codex resumed and completed January local acceptance.
+HEAD remains a2ebc1cc6024a7f78fcfb794151ff49bb032ac25 on
+fix/validated-financials-v2 tracking origin. Task-only work is unstaged/new;
+no January commit or push yet. Preserve all changes and private evidence.
+Paper Trader c2aa3ea82ed1be589c89d8404118281b98e956e5 has an authorized
+three-file preview RTL correction plus January docs, also uncommitted.
+
+Owner-authorized workflow pause succeeded and fresh independent/read-only
+readbacks confirm disabled_manually: QS300108280, PT293680311/PT300574817.
+Both production mains and state inventories are unchanged. Do not restore
+legacy schedules. No production publication, messages, portfolio mutation,
+merge, deployment, real trades or live authority activation occurred.
+
+Fresh Jan1 official scan: core90/107, A0/80, B10/10, INVALID; thresholds
+86/64/8 unchanged. Real Equibles104 active coverage consumed6 units with94
+remaining; no qualified caps or forecasts. FMP prior23 responses preserved,
+no new requests because rolling bandwidth is unverified. Research policies
+remain unapproved and cannot enter active eligibility. Annual546 periods,
+102 issuers, growth30/27/24; latest debt39/net34/averagecapital27/observedROIC20/
+interestcoverage55, normalizedROIC0/strictvaluation0. Ranking deferred.
+
+Shared-hook final batch4056 completed0: self169, full392 tests, current and
+historical independent audits, dry run, dependency check, workflow lint,
+actual local producer/consumer transfer,41 checks,10 copied-portfolio cases,
+1120/390 Chromium and diff checks passed. PT proposed code passed776/130,
+50 browser views and historical copies; Jan1 holiday/stale-input negative
+also passed, both QQQ stale UNKNOWN, no network/delivery/state mutations.
+Independent complete-diff source and arithmetic QA passed; final authentic
+exact-head review and hosted CI remain pending. Local tests are not release.
+
+Private continuation: /tmp/qs-jan01.jyflr4oz/final-checks/status.json and
+final-current contain frozen90-file manifest and actual new wire373 bytes,
+SHA539705905d84d7de034e906a1470f1f814ea03a5085fa8961d145f014e23ec82.
+Earlier08:20 provider research retains its original input digests; numerical
+outputs match final08:30, timestamps/timings intentionally differ. No active
+task heavy process or CI waiter. All four workers frozen except final docs.
+
+Blocking owner response: actual free Actions allowance and charge-preventing
+spending controls. Owner said they will check, not yet confirmed. No hosted
+run or push that queues CI until that confirmation. Complete docs/QA first;
+then PT commit/push/review/safe exact-head CI, pin reviewed PT identity in QS,
+repeat affected joint checks, QS commit/push/review/CI, update both handoffs
+and invoke canonical memory helper separately from each project. No direct
+memory Git mutations. Fresh authorized PT market data and independently
+administered live authority remain separate blockers. Final go/no-go required.
+
+---
+
 # Verified free-account qualification and release hold · December 30, 2026
 
 Quality Screener HEAD: **a2ebc1cc6024a7f78fcfb794151ff49bb032ac25**.
