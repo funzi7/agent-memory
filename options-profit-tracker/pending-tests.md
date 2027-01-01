@@ -741,3 +741,52 @@ not silently promoted to PASS.
 - Prior local assertions/native-environment/DNS failures were corrected or explicitly blocked, never
   converted into physical PASS. Older device proofs remain historical, not current acceptance.
 - Preserve all September/YTD/November evidence/policy blockers and non100 Flex import refusal.
+
+### 2026-12-30 physical acceptance repair — eaa2d1fe8c6ce5ea099319fa0298c792633b574f
+
+- OPT task code/tests/docs pushed on existing PR19 branch; only owner local.properties and prior
+  scripts/__pycache__ excluded. No merge/main push/version bump or accounting-policy changes.
+- Native paragraph market-brief fix physically checked on Samsung with synthetic production
+  composables at font1.0/1.6; complete error prose, ticker/expiry rows, closing50/100chips and centered
+  Add label readable. Debug fixture intentionally has inert navigation; closed after owner confusion.
+  Normal launcher resolves MainActivity. This does NOT prove ordinary page navigation or live scans.
+- Full JVM2800/229classes/0fail/0err/16skip; focused655/50/0/0/15; compile/assembly BUILD SUCCESSFUL
+  with zero compilererrors; Python27OK/Node84pass.15native cases await supportedCI,1brokerfixturemissing.
+- Original-signer APK1.0.0 SHA256c795cede111c636f0bd0e4478f1458c07ceab324c119ac0ec8f4a524bb122d27
+  delivered automatically through native Termux/MediaScanner and verified via Android public-storage
+  SHA; installed -rSuccess without data wipe. Destination Download/OptionsProfitTracker/OptionsProfitTracker-1.0.0.apk.
+- Typed Flex/Massive diagnostics, request coverage/manual retry/stale retention and rollback-safe
+  delivery validated offline. Exactly one authorized Massive diagnostic returned403 NOT_AUTHORIZED
+  for the prior key. Owner then entered NEW key; it remains UNVERIFIED, no new calls authorized/performed.
+  Preserve owner settings and legacycooldown; no paid activation/quota bypass/free-source claim.
+- Official IBKR anonymous DNS/TLS succeeded, zeroHTTP/Flex/authenticatedsync; historicalWiFicausepending.
+  Live operational scanner/Long previews/navigation/Flex acceptance still pending.
+- Independent exact-head local review found noP1/P2 in repairedpaths; cosmeticP3 punctuation in
+  synthetic HTTP503 probe remains (semicolon visual placement), not financialvalue/error truncation.
+  Trusted GitHub completePRreview requested; state is recorded in cc-latest. All3exactheadGates refused
+  beforestartup by Actionsbudget. No bypass/rerunstorm/Claude fallback.
+- Sep28offlineaudit49canonical4844.09vs4741.75,residual102.34unchanged; September/YTD/November
+  broker/policy gaps and completefuturebacklog retained in cc-latest. No standaloneagent implementation.
+
+### 2026-12-30T09:27:37.140205+00:00 — coordinated repair final source checkpoint
+
+- OPT pushed HEAD d10a81bf098bf81f8b8539e2eb285bf42d2b6f58; PR19 remains open/unmerged on the authorized branch. Owner local.properties/cache excluded. No version bump.
+- Manual Alpaca indicative research panel/settings added by explicit owner approval. Modified quotes excluded from executable rankings/prefills; no auto calls, portfolio transmission, new account or paid activation. Existing providers not duplicated.
+- Trusted SUMMARY/LOT P2 corrected with14regressions; six additional local-review P2s corrected. Historical financial policy unchanged. Independent inspected-path review found no remaining P1/P2.
+- Final focused664/51classes/0fail/0err/19skip; full2855/236/0/0/20skip, compile/assembly successful; Python27/Node84pass; diff checks clean. Native19 cases need supported CI; one broker fixture unavailable.
+- APK1.0.0 hash5fb271228a5953a2229db24332fa3b4062aed2b05a48612d83a3ba5c763c523f, original signer, automatic native public-Downloads delivery independently verified; installed in place. Samsung synthetic brief/error/chips and Alpaca font1.6 screenshots inspected, fixture closed, settings hash unchanged. No full live-app/provider acceptance claim.
+- Only one consumed old-Massive-key diagnostic returned403 entitlement; replacement owner key and Alpaca untested. Historical Wi-Fi cause unproven. No agent-triggered authenticated IBKR sync/import or broker mutation.
+- Final exact-head trusted review requested8216405399, pending. All3finalheadGates budget-refused before startup; no rerun/bypass. Overall acceptance blocked.
+- Sep28 canonical4844.09 vs4741.75 residual102.34 unchanged; September/YTD/November evidence and projection policy remain open. Preserve all financial fixtures/backlog and separate future OpenAI market-agent plan.
+- No root heavy job or device lease. Next: trusted review response, resolve valid findings if any, canonical project-scoped memory finalizer and verify both pushes.
+
+### 2027-01-01T09:09:43.564770+00:00 — OPT repair final exact-head verification
+- OPT final pushed HEAD: d377125b6dd0aea283fdad1cdcfdd58a89314cda; PR19 OPEN/unmerged, no auto-merge.
+- Trusted Codex CLEAN8277587073; authoritative Codex164483480234, Build164482253359, scripts164482253259 SUCCESS.
+- Local134focused/2898full, zero failures/errors, full22documentedskips; supportedCI2898/239classes/0fail/0err/2missingbrokerfixture skips; all21native cases pass. Compile/APK pass; Python27/Node84pass.
+- Installed and real Android Downloads verified APK1.0.0 SHA256920332ddbfb7345eb6c5fcc613dec8f27cc73fb4b5ef33bf2ef428a234a4ef68, original signer, settings unchanged; lease released.
+- Raw stock presence/exactflat proof protects unsupported quantities; allsevenabsence paths and pruning enforce completeness; malformed rows fail closed. Default quantities/historicalP&L unchanged. Quote proof race, SUMMARY/LOT/unlabelled evidence and native clock fixes are regression-tested.
+- DONE: reviewed engineering changes, automatic host storage delivery, stated synthetic Samsung UI checks. Not DONE: newMassive/Alpaca live acceptance, fullordinaryapp/broker runtime, historical Wi-Fi cause, Sep/YTD/Nov parity/policy. Overall acceptance remains incomplete, not release PASS.
+- Sep28 residual102.34 and all historical broker-evidence gaps retained. No new broker/provider calls or financial data mutation.
+- Future backlog retained in complete cc-latest: TradingTrackerSPEC_ONLY, conditionaldailyreport, Phase3learning, SOFI/ibOrderID/stockcoverage, PR20infrastructure, migration/exacttick/quote/session proof, standalone privatefunzi7/opt-market-agent/OpenAI direction with separate pilot/budget/schedule approval.
+- Owner local.properties/priorcache excluded. No rootbuild/ADBlease/waiter. Canonical memory finalizer only; unrelated project edits preserved.
