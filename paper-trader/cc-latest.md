@@ -1,3 +1,95 @@
+# Paper Trader independent readiness · 2027-01-01 11:00 UTC
+
+**Overall validation failed. Production is paused.** This entry supersedes
+earlier current-status statements for Paper Trader only. Preserve all prior
+evidence. No merge, activation, dispatch, historical send, replay, public
+market-data release or change to the maintained frontend. Paper only.
+
+## GitHub evidence
+
+* funzi7/paper-trader PR 27 is private, open and unmerged with auto-merge
+  off. Candidate bcb80be475c4276c94287f79a5ef7d775c07469f on
+  fix/screener-consumer-v2 matches origin. Main remains
+  459ca1a0079cb99632b44f1e25fa38db358cd2e6. Proposed merge
+  21e670e3e33b0e4b81090817fe728b8026290697 had the exact base and head
+  as parents and shared tree 9bc5bb8d9555001b917f1b09dbf0e0e7f6f42c4a
+  with the candidate.
+* Hosted CI 53128711818, job 164520103655, first attempt completed
+  10:58:34 UTC. Verified checkout and logs, 776 checks and 148 tests.
+  Independent Codex QA passed for private testing after six corrections.
+  Direct Codex summary 8125018829 completed on that SHA at 10:59:38 UTC
+  without findings. All five review threads resolved. The last older P2
+  was closed after checking consecutive scheduled archives and rejection
+  of changed opening books. Security review fields null. No Codex Gate
+  verdict or independent release enforcement. No override.
+* Readback at 11:00 UTC confirmed Daily 293680311, quarterly refresh
+  300574817 and Screener weekly 300108280 manually disabled. No active
+  Paper Trader jobs observed. Quality Screener remained read-only, PR 5
+  e5b651731945b89cbd8d1d4056b11ad7b6a6ebd4. The prior joint evidence
+  applies to the earlier consumer revision. No publisher activation.
+
+## Verified work and limits
+
+* See the private candidate's docs/independent-acceptance.md,
+  docs/market-evidence.md, docs/session-audit.md, docs/independent-release.md
+  and ADR 005. Recovery snapshot of 14 pinned production files recaptured
+  and verified. State, history, queue, picks and configuration unchanged.
+  The last production close is December 24. No production decision archive
+  or current delivery journal, no TECH posting or proof of settlement.
+* Both queued local suites passed the self-checks and automated tests.
+  Dependency check, workflow lint, diff checks, synthetic cycle, five
+  repeated statements, holiday and stale controls and five historical
+  fixture exercises passed. Corrected the browser assumption about grouped
+  full sales and the RTL provider name. Chromium verified all 24 books on
+  the private previews at 390 and 1280 pixels, report, history, balances,
+  order sides, benchmarks, offline/cache states and warnings. Served
+  historical data and shell matched all 11 checked files.
+* Bounded interactive data checks covered 553 requested instruments.
+  529 complete windows qualified for the private exercise. Independent
+  controls checked distributions, splits and the 200-session decision.
+  Both QQQ filters were intentionally OFF. Older data produced UNKNOWN.
+  Two December 31 isolated exercises matched across all 24 accounts,
+  including the provisional non-spendable TECH rights and fee reversal.
+  Zero fills. Each repeat changed no file. Missing candidates and unavailable
+  news were reported. No copied output was published or sent.
+* Owner-authorized fresh private TEST job 164507763998 on run 53124745267
+  verified two text parts, one chart, three distinct receipts and zero
+  replay requests on the intake delivery code. Trigger retired. Later
+  conflicting-ID controls passed offline. No human read or production
+  delivery claim. Never repeat that TEST or resend uncertain parts.
+* The original ledger and all 24 books preserve ten absent sessions in
+  November and December, including four December no-starts. Historical
+  comparisons remain incomplete. No imputed fills, repaired history,
+  demonstrated robust advantage or accepted prospective observations.
+
+## Next authorized steps
+
+Keep PR 27 on hold. No source qualifies for automated Daily and public
+redistribution. Secure a free permitted route, complete symbol identity,
+corporate income, fresh data and news checks. Confirm free remaining
+capacity and independent release enforcement. Native private protections
+returned 403 and central Gate controls are absent. The free alternative
+requires separate trust and infrastructure approval. Do not alter shared
+automation or use a local exception. Keep Screener and social execution
+frozen. Preserve all existing holdings and pending instructions.
+
+After any new change repeat the full release evidence, recovery capture,
+exact-head CI and review. Verify both pushed revisions with the managing
+chat before deployment. Only after every gate, observe one genuinely new
+eligible scheduled paper session on the reviewed replacement path.
+Verify persistence, receipts, publication and public readback separately,
+then pause before another opportunity. Use docs/recovery.md for any
+conflict. No catch-up runs or rollback over newer events.
+
+X acquisition is SUPERSEDED — owner approved. Future work includes
+unresolved historical inputs, settlement, the preregistered forward
+window of 252 sessions after baseline and a native read-only Android APK
+with complete history beyond 300 transactions. Screener valuation,
+forecasts, SimFin, Compounders and independent publication authority
+remain separate. No source credentials or private raw records belong here.
+
+---
+
 # FINAL VERIFIED STATE · 2027-01-01T09:59:48.165570+00:00
 
 This heading supersedes stale current-status text in all earlier TODO,
